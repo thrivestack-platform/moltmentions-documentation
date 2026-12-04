@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Base URL, response shape, pagination, jobs, idempotency and errors for the MoltMentions API.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>API Overview | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/api/index.html">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="API Overview | MoltMentions Docs">
+    <meta property="og:description" content="Base URL, response shape, pagination, jobs, idempotency and errors for the MoltMentions API.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/api/index.html">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+    <link rel="stylesheet" href="../mcp/extra.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>API reference</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">API reference</span>
+                    <h1 class="doc-page-title">API overview</h1>
+                    <p class="doc-page-description">
+                        Base URL, response shape, pagination, jobs, idempotency and errors for the MoltMentions API.
+                    </p>
+                </header>
+
+                <section id="base" class="content-section">
+                    <h2>Base URL and format</h2>
+
+                    <p>Every route is under <code>https://api.thrivestack.ai/v1</code>. Requests and responses are JSON. Send <code>Content-Type: application/json</code> on every call with a body.</p>
+                    <blockquote class="note-callout"><i class="fa-solid fa-flask" style="margin-right: 4px;"></i>The API is in early access. Routes, limits and prices can change while it is. The <a href="https://www.moltmentions.com/pricing" target="_blank" rel="noopener noreferrer">pricing page</a> always shows the current prices.</blockquote>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl https://api.thrivestack.ai/v1/wallet/balance \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;</code></pre>
+</div>
+                </section>
+                <section id="envelope" class="content-section">
+                    <h2>Response shape</h2>
+
+                    <p>Every success response has the same envelope. A single result and a list differ only by <code>data</code> being an object or an array.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Single result</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;data&quot;: { &quot;id&quot;: &quot;...&quot; },
+  &quot;meta&quot;: {
+    &quot;request_id&quot;: &quot;req_01HV...&quot;,
+    &quot;cost&quot;: { &quot;amount&quot;: &quot;0.000000&quot;, &quot;currency&quot;: &quot;USD&quot;, &quot;state&quot;: &quot;charged&quot; }
+  }
+}</code></pre>
+</div>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">List</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;data&quot;: [ { &quot;id&quot;: &quot;...&quot; } ],
+  &quot;page&quot;: { &quot;limit&quot;: 25, &quot;next_cursor&quot;: &quot;...&quot;, &quot;total_count&quot;: null },
+  &quot;meta&quot;: { &quot;request_id&quot;: &quot;req_01HV...&quot;, &quot;cost&quot;: { &quot;amount&quot;: &quot;0.000000&quot;, &quot;currency&quot;: &quot;USD&quot;, &quot;state&quot;: &quot;charged&quot; } }
+}</code></pre>
+</div>
+                    <ul>
+                        <li><code>meta.request_id</code> is also sent as the <code>X-Request-Id</code> header. Quote it when you contact support.</li>
+                        <li><code>meta.cost</code> is what <em>this call</em> cost, as a decimal string in USD. A free call shows <code>"0.000000"</code>. On a job that has just started, <code>state</code> is <code>estimated</code>.</li>
+                        <li>New fields can appear in <code>meta</code> at any time. Ignore the ones you do not know.</li>
+                    </ul>
+                </section>
+                <section id="pagination" class="content-section">
+                    <h2>Pagination</h2>
+
+                    <p>List routes take <code>limit</code> (default 25, maximum 100) and <code>cursor</code>. When <code>page.next_cursor</code> is not <code>null</code>, pass it back as <code>cursor</code> to get the next page. <code>page.total_count</code> can be <code>null</code> where counting is slow.</p>
+                    <p>A cursor is opaque. Do not parse it. It works for 24 hours, only on the route and with the filters and <code>limit</code> it was issued for. Anything else returns <code>400 invalid_cursor</code>.</p>
+                </section>
+                <section id="jobs" class="content-section">
+                    <h2>Jobs: runs, audits and recommendations</h2>
+
+                    <p>Work that takes a while answers <code>202 Accepted</code> with an id and a status URL. Poll the status URL until the status is a finished one. A refused or failed start is never charged.</p>
+                    <table class="params-table"><thead><tr><th>Start</th><th>Poll</th></tr></thead><tbody>
+<tr><td><a href="runs.html#op-runs-start"><code>POST /v1/runs</code></a></td><td><a href="runs.html#op-runs-get"><code>GET /v1/runs/{id}</code></a></td></tr>
+<tr><td><a href="audits.html#op-audits-create"><code>POST /v1/audits</code></a></td><td><a href="audits.html#op-audits-get"><code>GET /v1/audits/{id}</code></a></td></tr>
+<tr><td><a href="recommendations.html#op-recommendations-content-generate"><code>POST /v1/recommendations/content/generate</code></a></td><td><a href="recommendations.html#op-recommendations-content-job"><code>GET /v1/recommendations/content/jobs</code></a></td></tr>
+</tbody></table>
+                </section>
+                <section id="idempotency" class="content-section">
+                    <h2>Idempotency</h2>
+
+                    <p>Routes that can charge you take an <code>Idempotency-Key</code> header. Send a new unique value for each action and reuse it only to retry that same action. A retry with the same key is answered from the stored response and charged once. Starting a run, an audit or a recommendation job requires the header.</p>
+                </section>
+                <section id="errors" class="content-section">
+                    <h2>Errors</h2>
+
+                    <p>Errors keep one shape on every route:</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Error</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;error&quot;: {
+    &quot;type&quot;: &quot;invalid_request&quot;,
+    &quot;code&quot;: &quot;invalid_cursor&quot;,
+    &quot;message&quot;: &quot;The cursor does not match this request.&quot;,
+    &quot;param&quot;: &quot;cursor&quot;,
+    &quot;request_id&quot;: &quot;req_01HV...&quot;
+  }
+}</code></pre>
+</div>
+                    <table class="params-table"><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>400</code></td><td>Malformed or invalid input. <code>param</code> names the field.</td></tr>
+<tr><td><code>401</code></td><td>No key, or a key that is unknown, expired or revoked.</td></tr>
+<tr><td><code>402</code></td><td>Not enough credit or another billing block. The message says what the call costs. Nothing was charged. See <a href="../get-started/billing.html">Billing and balance</a>.</td></tr>
+<tr><td><code>403</code></td><td>The key may not use that brand.</td></tr>
+<tr><td><code>409</code></td><td>The brand is not in a state where the call can go ahead, such as <code>run_in_progress</code>, <code>brand_kit_not_ready</code> or <code>prompts_not_ready</code>. Nothing was charged.</td></tr>
+<tr><td><code>429</code></td><td>Too many requests. Wait <code>Retry-After</code> seconds.</td></tr>
+<tr><td><code>503</code></td><td>A dependency is down. Nothing was done or charged. Retry after <code>Retry-After</code> seconds.</td></tr>
+</tbody></table>
+                </section>
+                <section id="routes" class="content-section">
+                    <h2>All routes</h2>
+
+                    <p>Routes are grouped by what you are doing. Each group has its own page with parameters and examples.</p>
+                    <table class="params-table"><thead><tr><th>Group</th><th>Routes</th></tr></thead><tbody>
+<tr><td><a href="brand.html">Brand</a></td><td>Build and read the brand profile</td></tr>
+<tr><td><a href="prompts.html">Prompts</a></td><td>Generate, save, list and tag the prompts you track</td></tr>
+<tr><td><a href="runs.html">Runs and answers</a></td><td>Measure the prompts on AI engines, read answers</td></tr>
+<tr><td><a href="metrics.html">Metrics and sources</a></td><td>Mention and citation rates, cited domains and URLs</td></tr>
+<tr><td><a href="recommendations.html">Recommendations</a></td><td>Content fixes from a finished run</td></tr>
+<tr><td><a href="audits.html">Audits</a></td><td>Check one site for AI readiness</td></tr>
+<tr><td><a href="wallet.html">Wallet</a></td><td>Balance, quote, ledger, usage and top-up</td></tr>
+</tbody></table>
+                </section>
+
+
+                <div class="page-nav">
+                    <a href="../get-started/billing.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Billing and balance</span></a>
+                    <a href="../api/brand.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Brand</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#base" class="toc-link active">Base URL and format</a>
+                    <a href="#envelope" class="toc-link">Response shape</a>
+                    <a href="#pagination" class="toc-link">Pagination</a>
+                    <a href="#jobs" class="toc-link">Jobs: runs, audits and recommendations</a>
+                    <a href="#idempotency" class="toc-link">Idempotency</a>
+                    <a href="#errors" class="toc-link">Errors</a>
+                    <a href="#routes" class="toc-link">All routes</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>

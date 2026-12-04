@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Five built-in prompts and a library of copy-ready prompts for assessing, comparing and fixing your brand&amp;rsquo;s AI visibility.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>MCP Prompts | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/prompts.html">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="MCP Prompts | MoltMentions Docs">
+    <meta property="og:description" content="Five built-in prompts and a library of copy-ready prompts for assessing, comparing and fixing your brand&amp;rsquo;s AI visibility.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/prompts.html">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+    <link rel="stylesheet" href="../mcp/extra.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">MCP</span>
+                    <h1 class="doc-page-title">Prompts</h1>
+                    <p class="doc-page-description">
+                        Five built-in prompts and a library of copy-ready prompts for assessing, comparing and fixing your brand&rsquo;s AI visibility.
+                    </p>
+                </header>
+
+                <section id="prompts-intro" class="content-section">
+                    <h2>About MCP prompts</h2>
+
+                    <blockquote class="note-callout">MCP prompts are named goals your AI tool can list and run. Pick one, fill in the brand&rsquo;s website, and the assistant does the rest. The prompt carries only the goal. The steps, the questions and the spend rules come from <a href="tools.html#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a>, so every assistant follows the same plan.</blockquote>
+                    <blockquote class="note-callout">Nothing here spends your balance without a yes. The assistant tells you the estimate first and waits.</blockquote>
+                </section>
+                <section id="built-in-prompts" class="content-section">
+                    <h2>Built-in prompts</h2>
+
+                    <p>The server registers five prompts. In Claude, they appear as one-click starters. Other clients list them in their prompt or slash-command menu.</p>
+                    <table class="params-table">
+<thead><tr><th>Prompt</th><th>What it does</th><th>Arguments</th></tr></thead>
+<tbody>
+<tr><td><code>run_brand_assessment</code></td><td>Assess how visible a brand is in AI answers: how often it is mentioned and cited, who wins instead, where it loses and what to do next.</td><td><code>domain</code> (required), <code>market</code> (optional), <code>topic</code> (optional)</td></tr>
+<tr><td><code>find_my_gaps</code></td><td>Find the prompts, topics and AI engines where a brand is losing, and who is named instead.</td><td><code>domain</code> (required)</td></tr>
+<tr><td><code>compare_with_competitors</code></td><td>See whether a brand is mentioned and cited in AI answers compared with its competitors.</td><td><code>domain</code> (required)</td></tr>
+<tr><td><code>recheck_visibility</code></td><td>Re-check a brand&rsquo;s AI visibility with the prompts already saved and see what changed since the last run.</td><td><code>domain</code> (required)</td></tr>
+<tr><td><code>check_my_spend</code></td><td>See what you have spent on MoltMentions, call by call, and what your balance is.</td><td>None</td></tr>
+</tbody>
+</table>
+                </section>
+                <section id="how-to-use" class="content-section">
+                    <h2>How to use them</h2>
+
+                    <ol>
+                        <li>Connect your AI tool to MoltMentions. See <a href="setup.html">Setup</a>.</li>
+                        <li>Open the prompt menu. In Claude, use the <strong>+</strong> button, then the MoltMentions connector. In Claude Code, type <code>/</code> and pick the prompt.</li>
+                        <li>Fill in the arguments. For <code>run_brand_assessment</code>, enter the website and, if you want, a market and a topic.</li>
+                        <li>Answer the assistant&rsquo;s questions, and say yes when it shows an estimate you accept.</li>
+                    </ol>
+                    <p>If your client has no prompt menu, copy a prompt from the library below. It works the same way.</p>
+                </section>
+                <section id="prompt-library" class="content-section">
+                    <h2>Prompt library</h2>
+                    <p>Copy-ready prompts for common goals. Replace anything in <code>[square brackets]</code>. Each one names the tools it needs, so you can see where every number comes from.</p>
+                    <h3 id="area-assessment" class="prompt-area">Assessment</h3>
+                    <h4 id="prompt-full-assessment">Full AI visibility assessment</h4>
+                    <p><strong>Use when:</strong> You want the whole picture for one brand and one market.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a>, <a href="tools.html#tool-get-assessment-status"><code>get_assessment_status</code></a>, <a href="tools.html#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a>, <a href="tools.html#tool-generate-prompts"><code>generate_prompts</code></a>, <a href="tools.html#tool-get-cost-estimate"><code>get_cost_estimate</code></a>, <a href="tools.html#tool-start-run"><code>start_run</code></a>, <a href="tools.html#tool-get-run-results"><code>get_run_results</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>Run an AI visibility assessment for [domain] in the [market] market.
+1. Call get_assessment_playbook first and follow it.
+2. Check what already exists with get_assessment_status. Reuse it.
+3. Ask me once for anything that is missing, such as competitors or the topics that matter.
+4. Show me the prompts you plan to run and the estimate from get_cost_estimate. Wait for my yes before anything uses my balance.
+5. Run it, then report how visible the brand is, who wins instead, where it loses, what to do next, what it cost and how long it took.
+Rules: use only numbers the tools returned. If something is missing, say so.</code></pre>
+</div>
+                    <h4 id="prompt-quick-gap-check">Quick gap check on saved prompts</h4>
+                    <p><strong>Use when:</strong> A run already exists and you only want the weak spots.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-get-latest-run"><code>get_latest_run</code></a>, <a href="tools.html#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a>, <a href="tools.html#tool-get-prompt-answers"><code>get_prompt_answers</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>Using the latest run for [domain], list the five prompts where the brand is least often mentioned or cited.
+For each one, give the mention rate, the engines that miss it, who is named instead, and one line from the answer that shows why.
+Do not start a new run.</code></pre>
+</div>
+                    <h3 id="area-competitors" class="prompt-area">Competitors</h3>
+                    <h4 id="prompt-share-of-voice">Share of voice against named competitors</h4>
+                    <p><strong>Use when:</strong> You want to know who AI engines prefer in your category.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-get-brand-preferences"><code>get_brand_preferences</code></a>, <a href="tools.html#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a>, <a href="tools.html#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>Compare [domain] with [competitor 1], [competitor 2] and [competitor 3] using the latest run.
+Show a table of share of voice and citation rate per engine. Then name the three prompts where a competitor beats us by the widest margin.
+If there is no recent run, tell me what a new one would cost and wait.</code></pre>
+</div>
+                    <h3 id="area-sources" class="prompt-area">Sources</h3>
+                    <h4 id="prompt-cited-sources">Where AI engines get their answers</h4>
+                    <p><strong>Use when:</strong> You want to know which sites to earn a mention on.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-get-cited-domains"><code>get_cited_domains</code></a>, <a href="tools.html#tool-get-cited-urls"><code>get_cited_urls</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>For [domain], list the 15 domains AI engines cite most often in our category and say which of them cite us.
+Then show the top 10 URLs, and flag any that are a review site, a forum or a publication where we could earn a mention.</code></pre>
+</div>
+                    <h3 id="area-fixes" class="prompt-area">Fixes</h3>
+                    <h4 id="prompt-content-fixes">Recommendations ranked by effort</h4>
+                    <p><strong>Use when:</strong> You have a run and want a to-do list.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-generate-content-recommendations"><code>generate_content_recommendations</code></a>, <a href="tools.html#tool-get-content-recommendation-job"><code>get_content_recommendation_job</code></a>, <a href="tools.html#tool-list-content-recommendations"><code>list_content_recommendations</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>Generate content recommendations for [domain] from the latest run.
+When the job finishes, group the recommendations by the prompt they would help, rank them by likely impact against effort, and give me the first three to do this week.</code></pre>
+</div>
+                    <h4 id="prompt-page-audit">Page audit for AI readiness</h4>
+                    <p><strong>Use when:</strong> You want one page checked before you publish it.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-start-audit"><code>start_audit</code></a>, <a href="tools.html#tool-get-audit"><code>get_audit</code></a>, <a href="tools.html#tool-get-audit-recommendations"><code>get_audit_recommendations</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>Audit [page URL] for AI readiness. Tell me the cost first and wait for my yes.
+Then give the score, what is stopping an AI engine from using the page, and the fixes in the order I should do them.</code></pre>
+</div>
+                    <h3 id="area-markets" class="prompt-area">Markets and languages</h3>
+                    <h4 id="prompt-local-market">Prompts as a local buyer would type them</h4>
+                    <p><strong>Use when:</strong> You sell in more than one country.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-generate-prompts"><code>generate_prompts</code></a>, <a href="tools.html#tool-add-prompts"><code>add_prompts</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>Build 15 prompts for [domain] as a buyer in [country] would type them, in [language].
+Show the list. Let me remove or change any. Save only the final set, and do not run anything until I say so.</code></pre>
+</div>
+                    <h3 id="area-spend" class="prompt-area">Spend</h3>
+                    <h4 id="prompt-spend-review">Spend review</h4>
+                    <p><strong>Use when:</strong> You want to see what each call cost.</p>
+                    <p><strong>Uses:</strong> <a href="tools.html#tool-get-wallet-balance"><code>get_wallet_balance</code></a>, <a href="tools.html#tool-get-usage"><code>get_usage</code></a>, <a href="tools.html#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a></p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Prompt</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>Show my MoltMentions balance, then every call I paid for in the last [period], with the cost of each and a total by tool.
+Point out the single most expensive call. Do not start anything that uses my balance.</code></pre>
+</div>
+                </section>
+
+
+                <div class="page-nav">
+                    <a href="../mcp/use-cases.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Use Cases</span></a>
+                    <a href="../mcp/tools.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">MCP: Tools</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#prompts-intro" class="toc-link active">About MCP prompts</a>
+                    <a href="#built-in-prompts" class="toc-link">Built-in prompts</a>
+                    <a href="#how-to-use" class="toc-link">How to use them</a>
+                    <a href="#prompt-library" class="toc-link">Prompt library</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>

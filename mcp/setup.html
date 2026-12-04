@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Step-by-step instructions for connecting the MoltMentions MCP server to Claude, Cursor and other AI tools. Need help? Email support@thrivestack.ai.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Setup Guide | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/setup.html">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="Setup Guide | MoltMentions Docs">
+    <meta property="og:description" content="Step-by-step instructions for connecting the MoltMentions MCP server to Claude, Cursor and other AI tools. Need help? Email support@thrivestack.ai.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/setup.html">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">MoltMentions · MCP</span>
+                    <h1 class="doc-page-title">Setup Guide</h1>
+                    <p class="doc-page-description">
+                        Step-by-step instructions for connecting the MoltMentions MCP server to Claude, Cursor and other AI tools. Need help? Email <a href="mailto:support@thrivestack.ai">support@thrivestack.ai</a>.
+                    </p>
+                </header>
+
+                <section id="server-url" class="content-section">
+                    <h2>Server URL</h2>
+                    <p>Every platform uses the same URL. This is the MoltMentions connector. ThriveStack citedby and ThriveStack Revenue Intelligence are separate connectors with their own addresses; to use more than one, add each as its own connector.</p>
+                    <div class="mcp-url-card">
+                        <div class="mcp-url-label">Server URL</div>
+                        <div class="mcp-url-row">
+                            <code>https://mcp.moltmentions.dev/moltmentions/mcp</code>
+                            <button type="button" class="mcp-btn" data-copy="https://mcp.moltmentions.dev/moltmentions/mcp"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <div class="mcp-chips">
+                            <span class="mcp-chip"><i class="fa-solid fa-bolt"></i> Streamable HTTP (Remote)</span>
+                            <span class="mcp-chip"><i class="fa-solid fa-shield-halved"></i> OAuth 2.1</span>
+                            <span class="mcp-chip"><i class="fa-solid fa-key"></i> API key</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="authentication-options" class="content-section">
+                    <h2>Authentication options</h2>
+                    <p>The server supports two authentication methods. Choose based on what your client supports, then select a method to see its config.</p>
+                    <div class="mcp-auth-grid mcp-auth-tabs" role="tablist" aria-label="Authentication method">
+                        <div class="mcp-auth is-recommended" role="tab" tabindex="0" id="auth-tab-oauth" aria-controls="auth-oauth" aria-selected="true">
+                            <div class="mcp-auth-head"><h3>OAuth</h3><span class="mcp-badge">Recommended</span></div>
+                            <p>The first connection sends you to MoltMentions to sign in and allow access. Your session persists across conversations.</p>
+                            <div class="best-for"><strong>Best for:</strong> Claude, Claude Code, Cursor, VS Code and other clients that support MCP OAuth.</div>
+                        </div>
+                        <div class="mcp-auth" role="tab" tabindex="-1" id="auth-tab-key" aria-controls="auth-key" aria-selected="false">
+                            <div class="mcp-auth-head"><h3>API key</h3><span class="mcp-badge muted">Alternative</span></div>
+                            <p>A key from your MoltMentions account, sent as an <code>Authorization: Bearer</code> header. It works only for the brand it was created for.</p>
+                            <div class="best-for"><strong>Best for:</strong> clients without OAuth support (such as Windsurf and Gemini CLI), headless setups and CI.</div>
+                        </div>
+                    </div>
+                    <div class="mcp-auth-panel" role="tabpanel" id="auth-oauth" aria-labelledby="auth-tab-oauth">
+                        <p>No key to paste. Add the server URL, and your client opens MoltMentions so you can sign in and allow access.</p>
+                        <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">mcp.json</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;
+    }
+  }
+}</code></pre>
+</div>
+                        <p class="mcp-auth-note">The file and the exact steps differ by client: see <a href="#implementation">Connect your client</a>. Claude takes just the URL in its connector settings.</p>
+                    </div>
+                    <div class="mcp-auth-panel" role="tabpanel" id="auth-key" aria-labelledby="auth-tab-key">
+                        <p>Send your key in an <code>Authorization</code> header. Replace <code>YOUR_API_KEY</code> with a key from <a href="#create-api-key">Create an API key</a>.</p>
+                        <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">mcp.json</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
+    }
+  }
+}</code></pre>
+</div>
+                        <p class="mcp-auth-note">Treat the key like a password. The file and the exact steps differ by client: see <a href="#implementation">Connect your client</a>.</p>
+                    </div>
+                </section>
+
+                <section id="implementation" class="content-section">
+                    <h2>Connect your client</h2>
+                    <p class="section-sub">Choose your AI tool. Each guide uses OAuth where your client supports it.</p>
+                    <div class="mcp-tabs">
+<div class="mcp-tablist" role="tablist" aria-label="Choose your AI client">
+<button type="button" class="mcp-tab" role="tab" id="tab-claude" aria-controls="client-claude" aria-selected="false" tabindex="-1"><span class="mcp-logo"><img src="clients/claude.png" alt="" width="26" height="26"></span><span>Claude</span></button>
+<button type="button" class="mcp-tab" role="tab" id="tab-claude-code" aria-controls="client-claude-code" aria-selected="false" tabindex="-1"><span class="mcp-logo"><img src="clients/claude.png" alt="" width="26" height="26"></span><span>Claude Code</span></button>
+<button type="button" class="mcp-tab" role="tab" id="tab-cursor" aria-controls="client-cursor" aria-selected="false" tabindex="-1"><span class="mcp-logo"><img src="clients/cursor.png" alt="" width="26" height="26"></span><span>Cursor</span></button>
+<button type="button" class="mcp-tab" role="tab" id="tab-vscode" aria-controls="client-vscode" aria-selected="false" tabindex="-1"><span class="mcp-logo"><img src="clients/vscode.png" alt="" width="26" height="26"></span><span>VS Code</span></button>
+<button type="button" class="mcp-tab" role="tab" id="tab-windsurf" aria-controls="client-windsurf" aria-selected="false" tabindex="-1"><span class="mcp-logo"><i class="fa-solid fa-wind"></i></span><span>Windsurf</span></button>
+<button type="button" class="mcp-tab" role="tab" id="tab-gemini-cli" aria-controls="client-gemini-cli" aria-selected="false" tabindex="-1"><span class="mcp-logo"><i class="fa-solid fa-terminal"></i></span><span>Gemini CLI</span></button>
+<button type="button" class="mcp-tab" role="tab" id="tab-other" aria-controls="client-other" aria-selected="false" tabindex="-1"><span class="mcp-logo"><i class="fa-solid fa-plug"></i></span><span>Other clients</span></button>
+</div>
+<div class="mcp-panel" role="tabpanel" id="client-claude" aria-labelledby="tab-claude" hidden>
+
+<p class="mcp-panel-intro">MoltMentions isn&rsquo;t in Claude&rsquo;s connector directory, so you add it as a <strong>custom connector</strong> using the server URL above. For more detail, see Claude&rsquo;s guide to <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer">custom connectors</a>.</p>
+<h3 class="mcp-option-title">Connect with OAuth <span class="mcp-badge">Recommended</span></h3>
+<ol class="mcp-steps">
+<li class="mcp-step">
+<h3>Open the connector menu</h3>
+<p>In Claude (the desktop app or <a href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a>), click <strong>+</strong> in the message box, then choose <strong>Add connector</strong> &rarr; <strong>Add custom connector</strong>. You can also manage connectors from <strong>Settings</strong> (or <strong>Customize</strong>) &rarr; <strong>Connectors</strong>.</p>
+</li>
+<li class="mcp-step">
+<h3>Enter the server details</h3>
+<p>Enter a name and the server URL, then click <strong>Continue</strong>:</p><ul><li><strong>Name</strong>: MoltMentions (or any name you like)</li><li><strong>MCP server URL</strong>: <code>https://mcp.moltmentions.dev/moltmentions/mcp</code></li></ul><p>The name is only a label in your connectors list.</p>
+</li>
+<li class="mcp-step">
+<h3>Sign in and allow access</h3>
+<p>Claude opens MoltMentions in your browser. Sign in, review the permissions, and click <strong>Allow access</strong>.</p>
+</li>
+<li class="mcp-step">
+<h3>Start asking questions</h3>
+<p>You&rsquo;re sent back to Claude and MoltMentions appears in your connectors. Try the question under <a href="#verify">Verify your connection</a>.</p>
+</li>
+</ol>
+<div class="mcp-callout warn"><i class="fa-solid fa-triangle-exclamation"></i><div class="mcp-callout-body"><p><strong>Using a Claude workspace?</strong> Only workspace admins can add custom connectors. If you can&rsquo;t, ask your admin.</p></div></div>
+<details class="mcp-more">
+<summary><i class="fa-solid fa-key"></i> Use an API key instead <i class="fa-solid fa-chevron-down mcp-chevron"></i></summary>
+<div class="mcp-more-body">
+<p>Add this to <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>, replacing <code>YOUR_API_KEY</code> with your key. <a href="#create-api-key">Need a key?</a></p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">claude_desktop_config.json</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;, &quot;mcp-remote&quot;, &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;,
+        &quot;--header&quot;, &quot;Authorization: Bearer YOUR_API_KEY&quot;
+      ]
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</details>
+
+</div>
+<div class="mcp-panel" role="tabpanel" id="client-claude-code" aria-labelledby="tab-claude-code" hidden>
+
+<p class="mcp-panel-intro">For general MCP setup, see the <a href="https://docs.anthropic.com/en/docs/claude-code/mcp" target="_blank" rel="noopener noreferrer">Claude Code MCP documentation</a>.</p>
+<h3 class="mcp-option-title">Connect with OAuth <span class="mcp-badge">Recommended</span></h3>
+<ol class="mcp-steps">
+<li class="mcp-step">
+<h3>Add the server</h3>
+<p>Run this once:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;</code></pre>
+</div><p></p>
+</li>
+<li class="mcp-step">
+<h3>Sign in</h3>
+<p>Start <code>claude</code>, run <code>/mcp</code>, and select <code>moltmentions</code> to sign in and allow access.</p>
+</li>
+</ol>
+<details class="mcp-more">
+<summary><i class="fa-solid fa-key"></i> Use an API key instead <i class="fa-solid fa-chevron-down mcp-chevron"></i></summary>
+<div class="mcp-more-body">
+<p>Replace <code>YOUR_API_KEY</code> with your <a href="#create-api-key">key</a>:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot; --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</code></pre>
+</div><p>Then start Claude Code:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>claude</code></pre>
+</div>
+</div>
+</details>
+
+</div>
+<div class="mcp-panel" role="tabpanel" id="client-cursor" aria-labelledby="tab-cursor" hidden>
+
+<p class="mcp-panel-intro">For general MCP setup, see <a href="https://www.cursor.com/docs/context/mcp" target="_blank" rel="noopener noreferrer">Cursor&rsquo;s MCP documentation</a>.</p>
+<h3 class="mcp-option-title">Connect with OAuth <span class="mcp-badge">Recommended</span></h3>
+<ol class="mcp-steps">
+<li class="mcp-step">
+<h3>Open MCP settings</h3>
+<p>Go to <strong>Cursor Settings</strong> &rarr; <strong>Tools &amp; Integrations</strong> &rarr; <strong>MCP</strong>.</p>
+</li>
+<li class="mcp-step">
+<h3>Add the server</h3>
+<p>Click <strong>Add Custom MCP</strong> and paste this configuration:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">JSON</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;
+    }
+  }
+}</code></pre>
+</div><p></p>
+</li>
+<li class="mcp-step">
+<h3>Sign in</h3>
+<p>When Cursor shows <code>moltmentions</code> as needing login, click <strong>Connect</strong>, sign in to MoltMentions, and click <strong>Allow access</strong>.</p>
+</li>
+</ol>
+<details class="mcp-more">
+<summary><i class="fa-solid fa-key"></i> Use an API key instead <i class="fa-solid fa-chevron-down mcp-chevron"></i></summary>
+<div class="mcp-more-body">
+<p>In the same MCP settings, click <strong>Add Custom MCP</strong> and paste this configuration, replacing <code>YOUR_API_KEY</code> with your <a href="#create-api-key">key</a>:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">JSON</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
+    }
+  }
+}</code></pre>
+</div><p>Set the transport type to <strong>Streamable HTTP</strong>.</p>
+</div>
+</details>
+
+</div>
+<div class="mcp-panel" role="tabpanel" id="client-vscode" aria-labelledby="tab-vscode" hidden>
+
+<h3 class="mcp-option-title">Connect with OAuth <span class="mcp-badge">Recommended</span></h3>
+<ol class="mcp-steps">
+<li class="mcp-step">
+<h3>Create the config file</h3>
+<p>Create <code>.vscode/mcp.json</code> in your project, or run <strong>MCP: Open User Configuration</strong> to edit your user-level config:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">.vscode/mcp.json</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;servers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;
+    }
+  }
+}</code></pre>
+</div><p></p>
+</li>
+<li class="mcp-step">
+<h3>Start the server and sign in</h3>
+<p>Start the server from the editor. When prompted, sign in to MoltMentions and click <strong>Allow access</strong>.</p>
+</li>
+</ol>
+<details class="mcp-more">
+<summary><i class="fa-solid fa-key"></i> Use an API key instead <i class="fa-solid fa-chevron-down mcp-chevron"></i></summary>
+<div class="mcp-more-body">
+<p>Use the same file and add your key, replacing <code>YOUR_API_KEY</code>. <a href="#create-api-key">Need a key?</a></p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">.vscode/mcp.json</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;servers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
+    }
+  }
+}</code></pre>
+</div>
+</div>
+</details>
+
+</div>
+<div class="mcp-panel" role="tabpanel" id="client-windsurf" aria-labelledby="tab-windsurf" hidden>
+
+<div class="mcp-callout "><i class="fa-solid fa-circle-info"></i><div class="mcp-callout-body"><p>Windsurf connects with an API key. If you don&rsquo;t have one yet, <a href="#create-api-key">create one first</a>.</p></div></div>
+<ol class="mcp-steps">
+<li class="mcp-step">
+<h3>Open MCP settings</h3>
+<p>Go to <strong>Windsurf Settings</strong> &rarr; <strong>MCP</strong>.</p>
+</li>
+<li class="mcp-step">
+<h3>Add the server</h3>
+<p>Click <strong>Add Server</strong> and paste this configuration (the same format as Cursor), replacing <code>YOUR_API_KEY</code> with your key:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">MCP config</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
+    }
+  }
+}</code></pre>
+</div><p></p>
+</li>
+</ol>
+
+</div>
+<div class="mcp-panel" role="tabpanel" id="client-gemini-cli" aria-labelledby="tab-gemini-cli" hidden>
+
+<p class="mcp-panel-intro">Gemini CLI connects with an API key. If you don&rsquo;t have one yet, <a href="#create-api-key">create one first</a>. For general MCP setup, see the <a href="https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html" target="_blank" rel="noopener noreferrer">Gemini CLI documentation</a>.</p>
+<ol class="mcp-steps">
+<li class="mcp-step">
+<h3>Add the server</h3>
+<p>Add this to <code>~/.gemini/settings.json</code>, replacing <code>YOUR_API_KEY</code> with your key:</p><div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">~/.gemini/settings.json</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;httpUrl&quot;: &quot;https://mcp.moltmentions.dev/moltmentions/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
+    }
+  }
+}</code></pre>
+</div><p></p>
+</li>
+<li class="mcp-step">
+<h3>Restart Gemini CLI</h3>
+<p>Restart Gemini CLI so it loads the MCP server.</p>
+</li>
+</ol>
+
+</div>
+<div class="mcp-panel" role="tabpanel" id="client-other" aria-labelledby="tab-other" hidden>
+
+<p class="mcp-panel-intro">The MoltMentions MCP server uses Streamable HTTP and works with any client that supports the MCP standard. If your client doesn&rsquo;t support OAuth, send an API key as an <code>Authorization: Bearer YOUR_API_KEY</code> header.</p>
+<ol class="mcp-steps">
+<li class="mcp-step">
+<h3>Set the server URL</h3>
+<p>Configure your client&rsquo;s MCP server URL to <code>https://mcp.moltmentions.dev/moltmentions/mcp</code>.</p>
+</li>
+<li class="mcp-step">
+<h3>Authenticate</h3>
+<p>If your client supports OAuth, sign in when prompted. Otherwise, make sure it can send custom HTTP headers and set <code>Authorization</code> to <code>Bearer YOUR_API_KEY</code>, using an <a href="#create-api-key">API key</a> from your MoltMentions account.</p>
+</li>
+<li class="mcp-step">
+<h3>Start asking questions</h3>
+<p>Connect if your client asks you to, then use the MoltMentions tools from your AI tool.</p>
+</li>
+</ol>
+
+</div>
+                    </div>
+                </section>
+
+                <section id="create-api-key" class="content-section">
+                    <h2>Create an API key</h2>
+                    <p class="section-sub">Needed for clients without OAuth support, and for headless or CI setups.</p>
+                    <ol class="mcp-steps">
+                        <li class="mcp-step"><h3>Open the API keys page</h3><p>In MoltMentions, go to <a href="https://app.thrivestack.ai/analyze/moltmentions/keys" target="_blank" rel="noopener noreferrer">API keys</a>.</p></li>
+                        <li class="mcp-step"><h3>Create a key</h3><p>Click <strong>Create key</strong>, give it a name you&rsquo;ll recognize later (for example &ldquo;Cursor laptop&rdquo;), and choose when it expires: 1 day, 7 days, 15 days, 30 days or 1 year (the default). The key is created for the brand you have selected.</p></li>
+                        <li class="mcp-step"><h3>Copy the key</h3><p>Copy it right away. It&rsquo;s shown only once and starts with <code>tsk_live_</code>. If you lose it, rotate the key to get a new one.</p></li>
+                    </ol>
+                    <div class="mcp-callout warn"><i class="fa-solid fa-triangle-exclamation"></i><div class="mcp-callout-body"><p><strong>Treat it like a password.</strong> Anyone with the key can use your prepaid balance for the brand it was created for.</p></div></div>
+                    <p>You can rotate or revoke a key at any time from the same page; a revoked key stops working on its next call. Personal Access Tokens from the other ThriveStack connectors are not accepted by this server.</p>
+                </section>
+
+                <section id="verify" class="content-section">
+                    <h2>Verify your connection</h2>
+                    <p>After setup, try asking your AI assistant:</p>
+                    <div class="mcp-prompts"><div class="mcp-prompt"><i class="fa-regular fa-comment"></i><span>&ldquo;Check my MoltMentions connection and show my balance.&rdquo;</span></div></div>
+                    <div class="mcp-callout ok"><i class="fa-solid fa-circle-check"></i><div class="mcp-callout-body"><p>Your assistant should confirm the connection and report your prepaid balance. If it does, you&rsquo;re all set. Checking the connection and the balance is free.</p></div></div>
+                    <div class="mcp-next-grid">
+                        <a class="mcp-next" href="tools.html"><i class="fa-solid fa-toolbox"></i><strong>Tools</strong><span>Everything the server can do.</span></a>
+                        <a class="mcp-next" href="introduction.html#usage-and-billing"><i class="fa-solid fa-wallet"></i><strong>Usage and billing</strong><span>Which tools use your balance.</span></a>
+                    </div>
+                </section>
+
+                <section id="troubleshooting" class="content-section">
+                    <h2>Troubleshooting</h2>
+                    <div class="mcp-faq">
+<details><summary>&ldquo;Authorization failed&rdquo; or &ldquo;Unauthorized&rdquo;<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>Make sure you signed in with the right MoltMentions account.</li><li>Remove the connector and add it again.</li><li>Clear your browser cookies for <code>app.thrivestack.ai</code> and try again.</li><li>Using an API key? Check that it has not expired or been revoked, and that your client sends the <code>Authorization: Bearer</code> header. A Personal Access Token from another ThriveStack connector does not work here.</li></ul></div></details>
+<details><summary>&ldquo;Insufficient credit&rdquo; on a tool<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>The tools that use your prepaid balance refuse to run when it is too low. Nothing is charged. Add funds in your MoltMentions account, then ask again.</li><li>Ask your assistant to run <code>get_wallet_balance</code> to see where you stand. Reading your data never needs a balance.</li></ul></div></details>
+<details><summary>A paid tool timed out<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>It is safe to ask again. A repeat of a call that timed out is answered from the first call and charged once.</li><li>A call that fails or is refused is not charged.</li></ul></div></details>
+<details><summary>&ldquo;Key limit reached&rdquo;<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>With OAuth, the server keeps one API key for you named <strong>ThriveStack MCP (managed)</strong>. You will see it in your list of API keys. Please leave it in place.</li><li>A brand can have a limited number of active API keys. When the brand is full, the server replaces its own idle key, but never one you created. If that is not possible, revoke API keys you no longer use on the API keys page and try again.</li></ul></div></details>
+<details><summary>&ldquo;Brand domain not allowed&rdquo;<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>An API key works only for the brand it was created for. Pass that brand&rsquo;s domain, or create a key for the other brand.</li></ul></div></details>
+<details><summary>Tool not found<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>Available tools depend on the server version. See <a href="tools.html">Tools</a> for the current list, then reconnect your client to refresh its tool list.</li></ul></div></details>
+<details><summary>Connection timeout<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>Check your internet connection.</li><li>Make sure the URL is exactly <code>https://mcp.moltmentions.dev/moltmentions/mcp</code>.</li></ul></div></details>
+</div>
+                    <p style="margin-top: 1rem;">Still stuck? Email <a href="mailto:support@thrivestack.ai">support@thrivestack.ai</a>.</p>
+                </section>
+
+                
+
+                <div class="page-nav">
+                    <a href="../mcp/introduction.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Introduction</span></a>
+                    <a href="../mcp/use-cases.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">MCP: Use Cases</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#server-url" class="toc-link active">Server URL</a>
+                    <a href="#authentication-options" class="toc-link">Authentication options</a>
+                    <a href="#implementation" class="toc-link">Connect your client</a>
+                    <a href="#create-api-key" class="toc-link">Create an API key</a>
+                    <a href="#verify" class="toc-link">Verify your connection</a>
+                    <a href="#troubleshooting" class="toc-link">Troubleshooting</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>

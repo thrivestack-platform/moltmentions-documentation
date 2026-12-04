@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connect Claude, Cursor and other MCP-compatible AI tools to MoltMentions: build a brand profile, write prompts, run them on AI engines and read how they answer.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>MCP Server | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/introduction.html">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="MCP Server | MoltMentions Docs">
+    <meta property="og:description" content="Connect Claude, Cursor and other MCP-compatible AI tools to MoltMentions: build a brand profile, write prompts, run them on AI engines and read how they answer.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/introduction.html">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">MoltMentions · MCP</span>
+                    <h1 class="doc-page-title">MCP Server</h1>
+                    <p class="doc-page-description">
+                        Connect Claude, Cursor and other MCP-compatible AI tools to MoltMentions: build a brand profile, write prompts, run them on AI engines and read how they answer.
+                    </p>
+                </header>
+
+                <section id="overview" class="content-section">
+                    <h2>Overview</h2>
+                    <p class="lede">
+                        Add one URL to your AI tool, sign in once, and work with MoltMentions from your assistant: build a brand profile, write prompts, run them on the AI engines and read how the engines answer.
+                    </p>
+
+                    <div class="mcp-url-card">
+                        <div class="mcp-url-label">Server URL</div>
+                        <div class="mcp-url-row">
+                            <code>https://mcp.moltmentions.dev/moltmentions/mcp</code>
+                            <button type="button" class="mcp-btn" data-copy="https://mcp.moltmentions.dev/moltmentions/mcp"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <div class="mcp-chips">
+                            <span class="mcp-chip"><i class="fa-solid fa-bolt"></i> Streamable HTTP</span>
+                            <span class="mcp-chip"><i class="fa-solid fa-shield-halved"></i> OAuth 2.1</span>
+                            <span class="mcp-chip"><i class="fa-solid fa-key"></i> API key</span>
+                        </div>
+                    </div>
+
+                    <div class="mcp-cta">
+                        <a class="mcp-btn primary" href="setup.html">Set up your client <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="mcp-btn" href="tools.html">Browse the tools</a>
+                    </div>
+                </section>
+
+                <section id="what-you-can-do" class="content-section">
+                    <h2>What you can do</h2>
+                    <p class="section-sub">Works with Claude, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI and any other MCP-compatible tool.</p>
+                    <div class="mcp-feature-grid">
+                        <div class="mcp-feature">
+                            <div class="mcp-feature-icon"><i class="fa-solid fa-id-card"></i></div>
+                            <h3>Build the brand profile</h3>
+                            <p>Build a profile from your website: details, buyers, competitors, personas and topics. Save your preferences.</p>
+                        </div>
+                        <div class="mcp-feature">
+                            <div class="mcp-feature-icon purple"><i class="fa-solid fa-pen-to-square"></i></div>
+                            <h3>Write prompts</h3>
+                            <p>Generate the questions your buyers ask, for one topic or several at once, and save them to your library. Add new topics as you go.</p>
+                        </div>
+                        <div class="mcp-feature">
+                            <div class="mcp-feature-icon green"><i class="fa-solid fa-play"></i></div>
+                            <h3>Run on AI engines</h3>
+                            <p>Ask your prompts on ChatGPT, Google AI Overview, Gemini, Google AI Mode, Bing AI Mode, Meta AI, Google Search, Bing Search and Google News. Run all your prompts, or only one topic or language.</p>
+                        </div>
+                        <div class="mcp-feature">
+                            <div class="mcp-feature-icon orange"><i class="fa-solid fa-comments"></i></div>
+                            <h3>Read the answers</h3>
+                            <p>Read every answer of a run, the answers to one prompt over time, visibility metrics per prompt, per topic and overall, and the websites and pages the engines cite.</p>
+                        </div>
+                        <div class="mcp-feature">
+                            <div class="mcp-feature-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3>Get recommendations</h3>
+                            <p>Generate content recommendations from the gaps in the answers. Audit your site and get recommendations to fix what it finds.</p>
+                        </div>
+                        <div class="mcp-feature">
+                            <div class="mcp-feature-icon green"><i class="fa-solid fa-chart-pie"></i></div>
+                            <h3>Plan and report</h3>
+                            <p>See what a plan will cost before you run it, find out where a brand stands, and present the results as a report.</p>
+                        </div>
+                        <div class="mcp-feature">
+                            <div class="mcp-feature-icon purple"><i class="fa-solid fa-wallet"></i></div>
+                            <h3>Track your balance</h3>
+                            <p>See your prepaid balance, what each call cost, and what you spent over a period.</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1.25rem;">See <a href="tools.html">Tools</a> for the full list.</p>
+                </section>
+
+                <section id="how-it-works" class="content-section">
+                    <h2>How it works</h2>
+                    <ol class="mcp-steps">
+                        <li class="mcp-step">
+                            <h3>Connect</h3>
+                            <p>Add the server URL to your AI tool. The <a href="setup.html">setup guide</a> covers each platform.</p>
+                        </li>
+                        <li class="mcp-step">
+                            <h3>Sign in</h3>
+                            <p>Authorize with your MoltMentions account using OAuth. Clients without OAuth support use an API key instead. You only do this once.</p>
+                        </li>
+                        <li class="mcp-step">
+                            <h3>Ask a question</h3>
+                            <p>Ask in plain language. For example:</p>
+                            <div class="mcp-prompts">
+                                <div class="mcp-prompt"><i class="fa-regular fa-comment"></i><span>&ldquo;Build a brand profile for acme.com and show me the competitors it found.&rdquo;</span></div>
+                                <div class="mcp-prompt"><i class="fa-regular fa-comment"></i><span>&ldquo;Generate 10 prompts about CRM software for acme.com, then run them on ChatGPT and Gemini.&rdquo;</span></div>
+                                <div class="mcp-prompt"><i class="fa-regular fa-comment"></i><span>&ldquo;How did the engines answer in my latest run, and which prompts mention us?&rdquo;</span></div>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section id="usage-and-billing" class="content-section">
+                    <h2>Usage and billing</h2>
+                    <p>MoltMentions is pay as you go, from a prepaid balance. Reading your data and checking your balance is free. A few tools do work for you and use the balance:</p>
+                    <ul>
+                        <li><strong>Brand profile:</strong> <code>enrich_brand_kit</code></li>
+                        <li><strong>Prompts and topics:</strong> <code>add_prompts</code>, <code>generate_prompts</code>, <code>generate_prompts_for_topics</code>, <code>add_topics</code></li>
+                        <li><strong>Runs:</strong> <code>start_run</code></li>
+                        <li><strong>Recommendations:</strong> <code>generate_content_recommendations</code></li>
+                        <li><strong>Audits:</strong> <code>start_audit</code></li>
+                    </ul>
+                    <p><code>get_cost_estimate</code> prices a plan before you run any of these, and it is free.</p>
+                    <div class="mcp-kv">
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Before it runs</div>
+                            <div class="mcp-kv-val">These tools say they use your balance, so your AI client can ask you to confirm first.</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">What it cost</div>
+                            <div class="mcp-kv-val">Each paid call reports what it was billed. <code>get_wallet_balance</code>, <code>get_wallet_ledger</code> and <code>get_usage</code> show your balance, your charges and your spend.</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Failed calls</div>
+                            <div class="mcp-kv-val">A call that fails or is refused is not charged. A run refunds the price of any answer it could not deliver.</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Repeated calls</div>
+                            <div class="mcp-kv-val">If a paid call times out and you ask again, the repeat is answered from the first call and charged once.</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Low balance</div>
+                            <div class="mcp-kv-val">When the balance is too low, a paid tool says so and charges nothing. Add funds in your MoltMentions account, not through your AI tool.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="connection-details" class="content-section">
+                    <h2>Connection details</h2>
+                    <p>Your tool may ask for these details:</p>
+                    <div class="mcp-kv">
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Server URL</div>
+                            <div class="mcp-kv-val"><code>https://mcp.moltmentions.dev/moltmentions/mcp</code></div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Transport</div>
+                            <div class="mcp-kv-val">Streamable HTTP</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Authentication</div>
+                            <div class="mcp-kv-val">OAuth 2.1, or an API key sent as an <code>Authorization: Bearer</code> header</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="authentication" class="content-section">
+                    <h2>Authentication</h2>
+                    <p>Two options, depending on what your client supports:</p>
+                    <div class="mcp-auth-grid">
+                        <div class="mcp-auth is-recommended">
+                            <div class="mcp-auth-head">
+                                <h3>OAuth</h3>
+                                <span class="mcp-badge">Recommended</span>
+                            </div>
+                            <p>Your AI tool opens a MoltMentions consent page in your browser. Sign in and allow access. Your session persists across conversations.</p>
+                            <div class="best-for"><strong>Best for:</strong> Claude, Claude Code, Cursor, VS Code and other clients that support MCP OAuth.</div>
+                        </div>
+                        <div class="mcp-auth">
+                            <div class="mcp-auth-head">
+                                <h3>API key</h3>
+                                <span class="mcp-badge muted">Alternative</span>
+                            </div>
+                            <p>Create an API key in your MoltMentions account, then send it as an <code>Authorization: Bearer</code> header. A key works only for the brand it was created for.</p>
+                            <div class="best-for"><strong>Best for:</strong> clients without OAuth support (such as Windsurf and Gemini CLI), scripts, headless setups and CI.</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1.1rem;">Personal Access Tokens, used by the other ThriveStack connectors, are not accepted here. See the <a href="setup.html">setup guide</a> for client-specific steps.</p>
+                </section>
+
+                <section id="access" class="content-section">
+                    <h2>Read and write access</h2>
+                    <div class="mcp-callout ok">
+                        <i class="fa-solid fa-eye"></i>
+                        <div class="mcp-callout-body"><p><strong>Most tools only read.</strong> Reading your profile, prompts, runs, answers, metrics, cited sources, recommendations, audit and crawl results, balance and spend changes nothing.</p></div>
+                    </div>
+                    <div class="mcp-callout">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <div class="mcp-callout-body">
+                            <p><strong>Some tools save or create things.</strong> <code>update_brand_preferences</code> replaces saved values. The tools that use your balance create prompts, topics, runs, recommendations, outline briefs and audits. Your AI client may ask you to confirm before they run.</p>
+                        </div>
+                    </div>
+                    <p>Not available through the MCP server yet: editing or archiving individual prompts, and adding funds to your balance.</p>
+                </section>
+
+                <section id="other-connectors" class="content-section">
+                    <h2>Other connectors from ThriveStack</h2>
+                    <p>MoltMentions is a separate connector with its own address. Adding it does not add the tools of ThriveStack&rsquo;s other connectors, and the other way round. To use several, connect each one separately. See the <a href="https://docs.thrivestack.ai/mcp/introduction.html">ThriveStack citedby MCP</a> and the <a href="https://docs.thrivestack.ai/revenue/mcp/introduction.html">ThriveStack Revenue Intelligence MCP</a>.</p>
+                </section>
+
+                <section id="supported-platforms" class="content-section">
+                    <h2>Supported platforms</h2>
+                    <p>The MoltMentions MCP server works with any client that supports the Model Context Protocol. Choose your tool for step-by-step setup.</p>
+                    <div class="mcp-client-grid">
+                        <a class="mcp-client" href="setup.html#client-claude">
+                            <span class="mcp-logo"><img src="clients/claude.png" alt="" width="38" height="38" loading="lazy"></span>
+                            <span><span class="mcp-client-name">Claude</span><span class="mcp-client-meta">Desktop and web &middot; OAuth</span></span>
+                        </a>
+                        <a class="mcp-client" href="setup.html#client-claude-code">
+                            <span class="mcp-logo"><img src="clients/claude.png" alt="" width="38" height="38" loading="lazy"></span>
+                            <span><span class="mcp-client-name">Claude Code</span><span class="mcp-client-meta">CLI &middot; OAuth or API key</span></span>
+                        </a>
+                        <a class="mcp-client" href="setup.html#client-cursor">
+                            <span class="mcp-logo"><img src="clients/cursor.png" alt="" width="38" height="38" loading="lazy"></span>
+                            <span><span class="mcp-client-name">Cursor</span><span class="mcp-client-meta">OAuth or API key</span></span>
+                        </a>
+                        <a class="mcp-client" href="setup.html#client-vscode">
+                            <span class="mcp-logo"><img src="clients/vscode.png" alt="" width="38" height="38" loading="lazy"></span>
+                            <span><span class="mcp-client-name">VS Code</span><span class="mcp-client-meta">GitHub Copilot &middot; OAuth or API key</span></span>
+                        </a>
+                        <a class="mcp-client" href="setup.html#client-windsurf">
+                            <span class="mcp-logo"><i class="fa-solid fa-wind"></i></span>
+                            <span><span class="mcp-client-name">Windsurf</span><span class="mcp-client-meta">API key</span></span>
+                        </a>
+                        <a class="mcp-client" href="setup.html#client-gemini-cli">
+                            <span class="mcp-logo"><i class="fa-solid fa-terminal"></i></span>
+                            <span><span class="mcp-client-name">Gemini CLI</span><span class="mcp-client-meta">API key</span></span>
+                        </a>
+                    </div>
+                </section>
+
+                <section id="requirements" class="content-section">
+                    <h2>Requirements</h2>
+                    <div class="mcp-kv">
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Account</div>
+                            <div class="mcp-kv-val">A MoltMentions account with at least one brand</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Balance</div>
+                            <div class="mcp-kv-val">A prepaid balance for the tools that use it. Reading your data is free.</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">AI tool</div>
+                            <div class="mcp-kv-val">An MCP-compatible AI tool</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="support" class="content-section">
+                    <h2>Support</h2>
+                    <p>Questions, or stuck? Email <a href="mailto:support@thrivestack.ai">support@thrivestack.ai</a>.</p>
+                    <div class="mcp-next-grid">
+                        <a class="mcp-next" href="setup.html"><i class="fa-solid fa-plug"></i><strong>Setup</strong><span>Connect your AI tool.</span></a>
+                        <a class="mcp-next" href="tools.html"><i class="fa-solid fa-toolbox"></i><strong>Tools</strong><span>Everything the server can do.</span></a>
+                    </div>
+                </section>
+
+                
+
+                <div class="page-nav">
+                    <a href="../api/wallet.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Wallet</span></a>
+                    <a href="../mcp/setup.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">MCP: Setup</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#overview" class="toc-link active">Overview</a>
+                    <a href="#what-you-can-do" class="toc-link">What you can do</a>
+                    <a href="#how-it-works" class="toc-link">How it works</a>
+                    <a href="#usage-and-billing" class="toc-link">Usage and billing</a>
+                    <a href="#connection-details" class="toc-link">Connection details</a>
+                    <a href="#authentication" class="toc-link">Authentication</a>
+                    <a href="#access" class="toc-link">Read and write access</a>
+                    <a href="#other-connectors" class="toc-link">Other connectors from ThriveStack</a>
+                    <a href="#supported-platforms" class="toc-link">Supported platforms</a>
+                    <a href="#requirements" class="toc-link">Requirements</a>
+                    <a href="#support" class="toc-link">Support</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>

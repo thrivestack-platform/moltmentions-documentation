@@ -1,0 +1,16 @@
+{
+  "CORSRules": [
+    {
+      "AllowedHeaders": ["*"],
+      "AllowedMethods": ["GET", "HEAD"],
+      "AllowedOrigins": [
+        "https://app.thrivestack.ai",
+        "https://dev.app.thrivestack.ai",
+        "https://www.moltmentions.com",
+        "https://moltmentions.dev"
+      ],
+      "ExposeHeaders": ["ETag"],
+      "MaxAgeSeconds": 300
+    }
+  ]
+}

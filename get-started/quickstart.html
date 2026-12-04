@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get a key, build a brand profile, write prompts, run them on AI engines and read the result, with curl.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Quickstart | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/get-started/quickstart.html">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="Quickstart | MoltMentions Docs">
+    <meta property="og:description" content="Get a key, build a brand profile, write prompts, run them on AI engines and read the result, with curl.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/get-started/quickstart.html">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+    <link rel="stylesheet" href="../mcp/extra.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Get started</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">Get started</span>
+                    <h1 class="doc-page-title">Quickstart</h1>
+                    <p class="doc-page-description">
+                        Get a key, build a brand profile, write prompts, run them on AI engines and read the result, with curl.
+                    </p>
+                </header>
+
+                <section id="before-you-start" class="content-section">
+                    <h2>Before you start</h2>
+
+                    <p>You need a MoltMentions account, an API key and some balance. Every example uses <code>acme.com</code>. Swap in your own brand&rsquo;s website.</p>
+                    <blockquote class="note-callout"><i class="fa-solid fa-comments" style="margin-right: 4px;"></i>Prefer to ask in plain language? Connect Claude with the <a href="../mcp/setup.html">MCP setup</a> and say &ldquo;Run an AI visibility assessment for acme.com.&rdquo;</blockquote>
+                </section>
+                <section id="first-assessment" class="content-section">
+                    <h2>Your first assessment</h2>
+                    <h3>1. Get an API key</h3>
+                    <p>Sign up at <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" target="_blank" rel="noopener noreferrer">MoltMentions</a>, open <strong>API keys</strong> in the app and create a key. It starts with <code>tsk_live_</code> and is shown once, so copy it now. See <a href="authentication.html">Authentication</a>.</p>
+                    <h3>2. Check your balance</h3>
+                    <p>The API is prepaid. Confirm your balance before anything that spends it. This call is free.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl https://api.thrivestack.ai/v1/wallet/balance \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;</code></pre>
+</div>
+                    <h3>3. Build the brand profile</h3>
+                    <p>Build the profile from the website. The full pass runs every step. To control each step, add <code>step_id</code>. Save the result with <code>PUT /v1/brand/preferences</code>.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl -X POST https://api.thrivestack.ai/v1/brand-kit/enrich \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;}&#x27;</code></pre>
+</div>
+                    <h3>4. Write and save prompts</h3>
+                    <p>Generate prompts for a topic. This saves nothing. Keep the ones you want with <code>PUT /v1/prompts</code>.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl -X POST https://api.thrivestack.ai/v1/prompts/generate-for-topics \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;topics&quot;: [&quot;project management for agencies&quot;]}&#x27;</code></pre>
+</div>
+                    <h3>5. Price the run, then start it</h3>
+                    <p>Ask for a quote with <code>POST /v1/wallet/quote</code>, then start the run on the engines you choose. A run needs an <code>Idempotency-Key</code>.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl -X POST https://api.thrivestack.ai/v1/runs \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Idempotency-Key: run-acme-001&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;engines&quot;: [&quot;chatgpt&quot;, &quot;gemini&quot;]}&#x27;</code></pre>
+</div>
+                    <p>You get <code>202</code> with a run id and a status URL.</p>
+                    <h3>6. Wait for the run, then read it</h3>
+                    <p>Poll the run until it finishes, then read the results and the metrics.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Requests</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl https://api.thrivestack.ai/v1/runs/RUN_ID \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;
+
+curl https://api.thrivestack.ai/v1/runs/RUN_ID/results \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;
+
+curl &#x27;https://api.thrivestack.ai/v1/prompts/metrics?brand_domain=acme.com&#x27; \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;</code></pre>
+</div>
+                </section>
+                <section id="what-next" class="content-section">
+                    <h2>What next</h2>
+
+                    <ul>
+                        <li>Read how <a href="../api/runs.html">runs</a> and <a href="../api/metrics.html">metrics</a> work.</li>
+                        <li>Turn the gaps into fixes with <a href="../api/recommendations.html">recommendations</a> and <a href="../api/audits.html">audits</a>.</li>
+                        <li>Handle <a href="../api/index.html#errors">errors</a>, and use an idempotency key on every call that can charge you.</li>
+                    </ul>
+                </section>
+
+
+                <div class="page-nav">
+                    <a href="../index.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Overview</span></a>
+                    <a href="../get-started/authentication.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Authentication</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#before-you-start" class="toc-link active">Before you start</a>
+                    <a href="#first-assessment" class="toc-link">Your first assessment</a>
+                    <a href="#what-next" class="toc-link">What next</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>

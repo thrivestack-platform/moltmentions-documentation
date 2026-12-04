@@ -1,0 +1,52 @@
+name: Main
+
+on:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check links and anchors
+      run: node scripts/check-links.js
+
+    - name: Build search index from HTML
+      run: node scripts/build-search-index.js
+
+    - name: Build sitemap
+      run: node scripts/build-sitemap.js
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.PROD_AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.PROD_AWS_SECRET_ACCESS_KEY }}
+        aws-region: us-east-1
+
+    - name: Ensure S3 CORS for docs index fetch
+      run: |
+        aws s3api put-bucket-cors \
+          --bucket "${{ secrets.PROD_AWS_S3_BUCKET_NAME }}" \
+          --cors-configuration file://infra/s3-cors.json
+
+    - name: Copy files to S3 bucket
+      run: |
+        aws s3 sync ./ s3://${{ secrets.PROD_AWS_S3_BUCKET_NAME }} --delete \
+          --exclude ".git/*" --exclude ".github/*" --exclude "scripts/*" --exclude "infra/*" \
+          --exclude "README.md" --exclude "CLAUDE.md" --exclude ".gitignore" --exclude ".DS_Store"
+
+    - name: Invalidate CloudFront
+      run: |
+        aws cloudfront create-invalidation \
+          --distribution-id "${{ secrets.PROD_CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"

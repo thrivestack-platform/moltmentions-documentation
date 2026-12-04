@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guides and reference for the MoltMentions AI search API and MCP server.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Documentation | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="Documentation | MoltMentions Docs">
+    <meta property="og:description" content="Guides and reference for the MoltMentions AI search API and MCP server.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mcp/mcp.css">
+    <link rel="stylesheet" href="mcp/extra.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="index.html" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <span>Documentation</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">MoltMentions</span>
+                    <h1 class="doc-page-title">MoltMentions documentation</h1>
+                    <p class="doc-page-description">
+                        Guides and reference for the MoltMentions AI search API and MCP server.
+                    </p>
+                </header>
+
+                <section id="overview" class="content-section">
+                    <h2>Overview</h2>
+
+                    <p class="lede">MoltMentions is the AI search API from ThriveStack. It returns what ChatGPT, Google AI Mode, AI Overviews, Gemini and other AI engines say about a brand: which brands they name, which sources they cite, and when. Pay as you go from $1 credits to start. No monthly fee.</p>
+                    <div class="mcp-cta">
+                        <a class="mcp-btn primary" href="get-started/quickstart.html">Make your first call <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="mcp-btn" href="mcp/setup.html">Connect Claude</a>
+                        <a class="mcp-btn" href="https://app.thrivestack.ai/auth/moltmentions/sign-up" target="_blank" rel="noopener noreferrer">Get API key</a>
+                    </div>
+                </section>
+                <section id="ways-in" class="content-section">
+                    <h2>Three ways in</h2>
+
+                    <p class="section-sub">They all use the same account, the same balance and the same data.</p>
+                    <div class="mcp-feature-grid">
+<div class="mcp-feature">
+<div class="mcp-feature-icon "><i class="fa-solid fa-plug"></i></div>
+<h3>Ask Claude (MCP)</h3>
+<p>Add one URL to Claude, Claude Code, Cursor or any MCP tool and ask in plain language. Claude is your interface. <a href="mcp/introduction.html">MCP docs</a>.</p>
+</div>
+<div class="mcp-feature">
+<div class="mcp-feature-icon purple"><i class="fa-solid fa-code"></i></div>
+<h3>Call the API</h3>
+<p>Send HTTPS requests with a key. Build MoltMentions into your own tool, report or workflow. <a href="api/index.html">API reference</a>.</p>
+</div>
+<div class="mcp-feature">
+<div class="mcp-feature-icon green"><i class="fa-solid fa-chart-line"></i></div>
+<h3>Use the monitor (optional)</h3>
+<p>ThriveStack citedby is the Monitor app, if you want a dashboard that tracks a prompt set over time. You do not need it.</p>
+</div>
+                    </div>
+                </section>
+                <section id="what-you-get" class="content-section">
+                    <h2>What you get</h2>
+
+                    <div class="mcp-feature-grid">
+<div class="mcp-feature">
+<div class="mcp-feature-icon "><i class="fa-solid fa-id-card"></i></div>
+<h3>A brand profile</h3>
+<p>Built from a website: what the brand sells, who buys, who competes and which topics matter.</p>
+</div>
+<div class="mcp-feature">
+<div class="mcp-feature-icon purple"><i class="fa-solid fa-pen-to-square"></i></div>
+<h3>Prompts that buyers ask</h3>
+<p>Generate the questions your buyers type into AI engines, in their market and language.</p>
+</div>
+<div class="mcp-feature">
+<div class="mcp-feature-icon orange"><i class="fa-solid fa-comments"></i></div>
+<h3>The answers, parsed</h3>
+<p>Brands named and sources cited, already extracted. No parser to write.</p>
+</div>
+<div class="mcp-feature">
+<div class="mcp-feature-icon green"><i class="fa-solid fa-link"></i></div>
+<h3>Cited sources</h3>
+<p>The domains and the exact pages the engines lean on, so you know where to earn a mention.</p>
+</div>
+<div class="mcp-feature">
+<div class="mcp-feature-icon "><i class="fa-solid fa-lightbulb"></i></div>
+<h3>Fixes</h3>
+<p>Content recommendations from a finished run, and page audits for AI readiness.</p>
+</div>
+<div class="mcp-feature">
+<div class="mcp-feature-icon purple"><i class="fa-solid fa-wallet"></i></div>
+<h3>A prepaid balance</h3>
+<p>Pay for the answers you pull. See the cost of every call before and after.</p>
+</div>
+                    </div>
+                </section>
+                <section id="how-it-works" class="content-section">
+                    <h2>How a brand check works</h2>
+
+                    <ol class="mcp-steps">
+                        <li class="mcp-step"><h3>Set up the brand</h3><p>Build the brand profile from the website and save your edits.</p></li>
+                        <li class="mcp-step"><h3>Write the prompts</h3><p>Generate prompts for the topics that matter, keep the ones you want.</p></li>
+                        <li class="mcp-step"><h3>Run them</h3><p>Choose the AI engines. Every prompt is asked on every engine.</p></li>
+                        <li class="mcp-step"><h3>Read the result</h3><p>Mention and citation rates, who wins instead, the sources, and what to fix.</p></li>
+                    </ol>
+                    <p>In Claude, one request does all four, and asks you before it spends anything. Try: &ldquo;Run an AI visibility assessment for acme.com.&rdquo;</p>
+                </section>
+                <section id="where-next" class="content-section">
+                    <h2>Where to go next</h2>
+
+                    <table class="params-table"><thead><tr><th>If you want to</th><th>Go to</th></tr></thead><tbody>
+<tr><td>Make a first API call</td><td><a href="get-started/quickstart.html">Quickstart</a></td></tr>
+<tr><td>Understand keys</td><td><a href="get-started/authentication.html">Authentication</a></td></tr>
+<tr><td>Know what you will pay</td><td><a href="get-started/billing.html">Billing and balance</a></td></tr>
+<tr><td>Use Claude or another assistant</td><td><a href="mcp/setup.html">MCP setup</a></td></tr>
+<tr><td>See what to ask</td><td><a href="mcp/use-cases.html">MCP use cases</a> and <a href="mcp/prompts.html">prompts</a></td></tr>
+</tbody></table>
+                </section>
+
+
+                <div class="page-nav">
+                    <a href="get-started/quickstart.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Quickstart</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#overview" class="toc-link active">Overview</a>
+                    <a href="#ways-in" class="toc-link">Three ways in</a>
+                    <a href="#what-you-get" class="toc-link">What you get</a>
+                    <a href="#how-it-works" class="toc-link">How a brand check works</a>
+                    <a href="#where-next" class="toc-link">Where to go next</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="mcp/mcp.js"></script>
+</body>
+</html>

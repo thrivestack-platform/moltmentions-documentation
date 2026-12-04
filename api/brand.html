@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build the brand profile from a website, then read and save it.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Brand | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/api/brand.html">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="Brand | MoltMentions Docs">
+    <meta property="og:description" content="Build the brand profile from a website, then read and save it.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/api/brand.html">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+    <link rel="stylesheet" href="../mcp/extra.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>API reference</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">API reference</span>
+                    <h1 class="doc-page-title">Brand</h1>
+                    <p class="doc-page-description">
+                        Build the brand profile from a website, then read and save it.
+                    </p>
+                </header>
+
+                <section id="overview" class="content-section">
+                    <h2>How the brand profile works</h2>
+
+                    <p>The brand profile (the brand kit) tells MoltMentions what the brand sells, who it sells to, who it competes with and which topics matter. Prompts and runs are built from it. Build it once with <code>POST /v1/brand-kit/enrich</code>, review it, and save your edits with <code>PUT /v1/brand/preferences</code>.</p>
+                    <p>Most routes take <code>brand_domain</code>, the brand&rsquo;s website without scheme or path, such as <code>acme.com</code>. A key works for the brands on its account.</p>
+                </section>
+                <section id="enrich" class="content-section">
+                    <h2>Build the profile</h2>
+                    <h3 id="op-brand-kit-enrich"><span class="http-m http-post">POST</span> <code>/v1/brand-kit/enrich</code></h3>
+                    <p><strong>Build or refresh the brand kit from the domain.</strong> <span class="bill bill-paid">Billed per step</span></p>
+                    <p>A domain that is already known is answered from the cache in the same call, and the call is billed the same. Times out after 1m30s.</p>
+                    <p>Run the steps in order for the most control: <code>details</code>, <code>buyers</code>, <code>competitors</code>, <code>personas</code>, <code>topics</code>. Save each result with <code>PUT /v1/brand/preferences</code>.</p>
+                    <table class="params-table"><thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>Idempotency-Key</code></td><td>header</td><td>No</td><td>A retry with the same key is answered from the stored response and charged once.</td></tr>
+</tbody></table>
+                    <p><strong>Body (JSON)</strong></p>
+                    <table class="params-table"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>brand_domain</code></td><td>string</td><td>Yes</td><td></td></tr>
+<tr><td><code>step_id</code></td><td>string</td><td>No</td><td>Run one step. Leave it out to run the full pass. One of: <code>details</code>, <code>buyers</code>, <code>competitors</code>, <code>personas</code>, <code>topics</code></td></tr>
+</tbody></table>
+                    <p><strong>Returns 200.</strong> The kit.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl -X POST https://api.thrivestack.ai/v1/brand-kit/enrich \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;step_id&quot;: &quot;competitors&quot;}&#x27;</code></pre>
+</div>
+
+                </section>
+                <section id="preferences" class="content-section">
+                    <h2>Read and save the profile</h2>
+                    <h3 id="op-brand-preferences-get"><span class="http-m http-get">GET</span> <code>/v1/brand/preferences</code></h3>
+                    <p><strong>Get the brand kit preference.</strong> <span class="bill bill-free">Free</span></p>
+                    <table class="params-table"><thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>brand_domain</code></td><td>query</td><td>No</td><td>The brand&#x27;s domain, as listed on the key.</td></tr>
+</tbody></table>
+                    <p><strong>Returns 200.</strong> The preferences.</p>
+                    <h3 id="op-brand-preferences-update"><span class="http-m http-put">PUT</span> <code>/v1/brand/preferences</code></h3>
+                    <p><strong>Save the brand kit preferences.</strong> <span class="bill bill-free">Free</span></p>
+                    <table class="params-table"><thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>Idempotency-Key</code></td><td>header</td><td>No</td><td>A retry with the same key is answered from the stored response and charged once.</td></tr>
+</tbody></table>
+                    <p><strong>Body (JSON)</strong></p>
+                    <table class="params-table"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>brand_domain</code></td><td>string</td><td>Yes</td><td></td></tr>
+<tr><td><code>description</code></td><td>string</td><td>No</td><td>Up to 2000 characters</td></tr>
+<tr><td><code>value_offering</code></td><td>string</td><td>No</td><td>Up to 1000 characters</td></tr>
+<tr><td><code>industry</code></td><td>string</td><td>No</td><td></td></tr>
+<tr><td><code>hq_country_code</code></td><td>string</td><td>No</td><td>ISO 3166-1 alpha-2 code.</td></tr>
+<tr><td><code>occupation</code></td><td>string</td><td>No</td><td>Up to 300 characters</td></tr>
+<tr><td><code>business_model</code></td><td>string</td><td>No</td><td></td></tr>
+<tr><td><code>language</code></td><td>string</td><td>No</td><td></td></tr>
+<tr><td><code>competitors</code></td><td>array of string</td><td>No</td><td>Up to 50 items</td></tr>
+<tr><td><code>ai_topics</code></td><td>array of string</td><td>No</td><td>Up to 50 items</td></tr>
+<tr><td><code>brand_identity</code></td><td>array of string</td><td>No</td><td>Up to 20 items</td></tr>
+<tr><td><code>products_and_services</code></td><td>array of string</td><td>No</td><td>Up to 50 items</td></tr>
+<tr><td><code>target_markets</code></td><td>array of string</td><td>No</td><td>Up to 50 items</td></tr>
+<tr><td><code>target_markets_geo</code></td><td>array of object</td><td>No</td><td>Up to 50 items</td></tr>
+<tr><td><code>customer_segments</code></td><td>array of string</td><td>No</td><td>Up to 20 items</td></tr>
+<tr><td><code>personas</code></td><td>array of object</td><td>No</td><td>Up to 20 items</td></tr>
+<tr><td><code>avoid_terms</code></td><td>array of string</td><td>No</td><td>Up to 50 items</td></tr>
+<tr><td><code>engines</code></td><td>array of string</td><td>No</td><td>Up to 10 items</td></tr>
+<tr><td><code>prompt_branding_mode</code></td><td>string</td><td>No</td><td>One of: <code>non_branded</code>, <code>branded</code>, <code>blended</code></td></tr>
+<tr><td><code>intent_informational</code></td><td>integer</td><td>No</td><td>Range 0-100</td></tr>
+<tr><td><code>intent_commercial</code></td><td>integer</td><td>No</td><td>Range 0-100</td></tr>
+<tr><td><code>intent_transactional</code></td><td>integer</td><td>No</td><td>The three intents must add up to 100 when any is sent. Range 0-100</td></tr>
+</tbody></table>
+                    <p><strong>Returns 200.</strong> The saved preferences.</p>
+
+                </section>
+
+
+                <div class="page-nav">
+                    <a href="../api/index.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">API overview</span></a>
+                    <a href="../api/prompts.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Prompts</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#overview" class="toc-link active">How the brand profile works</a>
+                    <a href="#enrich" class="toc-link">Build the profile</a>
+                    <a href="#preferences" class="toc-link">Read and save the profile</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>
