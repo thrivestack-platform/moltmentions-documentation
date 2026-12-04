@@ -5,9 +5,7 @@
       "AllowedMethods": ["GET", "HEAD"],
       "AllowedOrigins": [
         "https://app.thrivestack.ai",
-        "https://dev.app.thrivestack.ai",
-        "https://www.moltmentions.com",
-        "https://moltmentions.dev"
+        "https://dev.app.thrivestack.ai"
       ],
       "ExposeHeaders": ["ETag"],
       "MaxAgeSeconds": 300
