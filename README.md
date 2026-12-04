@@ -27,7 +27,7 @@ Open http://localhost:8080. A new page needs an entry in `DOCS_TREE` in `script.
 
 Same pipeline as docs.thrivestack.ai. A push to `main` runs `.github/workflows/main.yml`: build the search index, apply the S3 CORS rules, sync to S3 with `--delete`, invalidate CloudFront. Pushing to `main` publishes within seconds.
 
-Repository secrets: `PROD_AWS_ACCESS_KEY_ID`, `PROD_AWS_SECRET_ACCESS_KEY`, `PROD_AWS_S3_BUCKET_NAME`, `PROD_CLOUDFRONT_DISTRIBUTION_ID`.
+Repository secrets: `PROD_AWS_ACCESS_KEY_ID`, `PROD_AWS_SECRET_ACCESS_KEY`, `PROD_AWS_S3_BUCKET_NAME`. The CloudFront distribution ID is set in `.github/workflows/main.yml`.
 
 ## Facts that must stay true
 
