@@ -15,11 +15,11 @@
         })();
     </script>
     <title>MCP Changelog | MoltMentions Docs</title>
-    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/changelog.html">
+    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/changelog">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="MCP Changelog | MoltMentions Docs">
     <meta property="og:description" content="What was added to or changed in the MoltMentions MCP server, newest first.">
-    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/changelog.html">
+    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/changelog">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <body>
     <nav class="top-nav">
         <div class="nav-left">
-            <a href="../index.html" class="logo"></a>
+            <a href="../" class="logo"></a>
             <div class="search-bar">
                 <i class="fa-solid fa-search"></i>
                 <input type="text" placeholder="Search documentation... (Ctrl+K)">
@@ -49,17 +49,15 @@
         </div>
     </nav>
 
-    <div class="layout-container">
-        <aside class="left-sidebar" id="sidebar"></aside>
-        <div class="resizer" id="sidebar-resizer"></div>
+    <div class="layout-container layout-container--no-nav">
 
         <main class="main-content">
             <div class="content-wrapper mcp-doc">
                 <div class="breadcrumbs">
-                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Changelog</span>
                 </div>
                 <header class="doc-page-header">
-                    <span class="doc-page-header-eyebrow">MCP</span>
+                    <span class="doc-page-header-eyebrow">MCP server</span>
                     <h1 class="doc-page-title">Changelog</h1>
                     <p class="doc-page-description">
                         What was added to or changed in the MoltMentions MCP server, newest first.
@@ -76,7 +74,7 @@
                         <div class="cl-stat"><b>2</b><span>Removed</span></div>
                     </div>
                     <p>What was added to or changed in the MoltMentions MCP server, newest first. New tools are on the endpoint as soon as they are released. A directory listing can show fewer tools until its review catches up.</p>
-                    <p>Tool names link to the <a href="tools.html">Tools Reference</a>. Dates are the day a change reached the development environment, not always the day it reached production.</p>
+                    <p>Tool names link to the <a href="tools">Tools Reference</a>. Dates are the day a change reached the development environment, not always the day it reached production.</p>
                 </section>
 
                 <div class="cl-timeline">
@@ -88,8 +86,8 @@
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 2</div>
 <ul class="cl-tools">
-<li><a class="cl-name" href="tools.html#tool-get-tool-dependencies"><code>get_tool_dependencies</code></a><span class="cl-desc">For a goal that needs more than one tool, says what to call first and what each tool needs from the one before it.</span></li>
-<li><a class="cl-name" href="tools.html#tool-get-report-template"><code>get_report_template</code></a><span class="cl-desc">Returns the one report template, so every assistant draws the same branded report from its data.</span></li>
+<li><a class="cl-name" href="tools#tool-get-tool-dependencies"><code>get_tool_dependencies</code></a><span class="cl-desc">For a goal that needs more than one tool, says what to call first and what each tool needs from the one before it.</span></li>
+<li><a class="cl-name" href="tools#tool-get-report-template"><code>get_report_template</code></a><span class="cl-desc">Returns the one report template, so every assistant draws the same branded report from its data.</span></li>
 </ul>
 </div>
 <div class="cl-group">
@@ -109,9 +107,9 @@
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 3</div>
 <ul class="cl-tools">
-<li><a class="cl-name" href="tools.html#tool-start-audit"><code>start_audit</code></a><span class="cl-desc">Audits one page for AI readiness. Uses your balance, so the assistant asks first.</span></li>
-<li><a class="cl-name" href="tools.html#tool-get-cited-urls"><code>get_cited_urls</code></a><span class="cl-desc">The exact pages the engines cite, not only the domains.</span></li>
-<li><a class="cl-name" href="tools.html#tool-get-brand-logos"><code>get_brand_logos</code></a><span class="cl-desc">Returns brand logos as data, for reports that must carry a logo beside each brand name.</span></li>
+<li><a class="cl-name" href="tools#tool-start-audit"><code>start_audit</code></a><span class="cl-desc">Audits one page for AI readiness. Uses your balance, so the assistant asks first.</span></li>
+<li><a class="cl-name" href="tools#tool-get-cited-urls"><code>get_cited_urls</code></a><span class="cl-desc">The exact pages the engines cite, not only the domains.</span></li>
+<li><a class="cl-name" href="tools#tool-get-brand-logos"><code>get_brand_logos</code></a><span class="cl-desc">Returns brand logos as data, for reports that must carry a logo beside each brand name.</span></li>
 </ul>
 </div>
 <div class="cl-group">
@@ -131,8 +129,8 @@
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 2</div>
 <ul class="cl-tools">
-<li><a class="cl-name" href="tools.html#tool-send-feedback"><code>send_feedback</code></a><span class="cl-desc">Sends feedback about a tool or an answer to the MoltMentions team.</span></li>
-<li><a class="cl-name" href="tools.html#tool-get-more-tools"><code>get_more_tools</code></a><span class="cl-desc">Call it when no tool can do what you asked. It records the gap so we can see what to build.</span></li>
+<li><a class="cl-name" href="tools#tool-send-feedback"><code>send_feedback</code></a><span class="cl-desc">Sends feedback about a tool or an answer to the MoltMentions team.</span></li>
+<li><a class="cl-name" href="tools#tool-get-more-tools"><code>get_more_tools</code></a><span class="cl-desc">Call it when no tool can do what you asked. It records the gap so we can see what to build.</span></li>
 </ul>
 </div>
                     </div>
@@ -145,7 +143,7 @@
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 1</div>
 <ul class="cl-tools">
-<li><a class="cl-name" href="tools.html#tool-get-cited-domains"><code>get_cited_domains</code></a><span class="cl-desc">The domains cited across a run, ranked, with whether your brand is among them.</span></li>
+<li><a class="cl-name" href="tools#tool-get-cited-domains"><code>get_cited_domains</code></a><span class="cl-desc">The domains cited across a run, ranked, with whether your brand is among them.</span></li>
 </ul>
 </div>
 <div class="cl-group">
@@ -164,16 +162,16 @@
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 4</div>
 <ul class="cl-tools">
-<li><a class="cl-name" href="tools.html#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a><span class="cl-desc">The order of work, the questions to ask and the spend rules for an assessment.</span></li>
-<li><a class="cl-name" href="tools.html#tool-get-assessment-status"><code>get_assessment_status</code></a><span class="cl-desc">What already exists for a brand: profile, prompts, runs. Lets the assistant reuse it.</span></li>
-<li><a class="cl-name" href="tools.html#tool-get-cost-estimate"><code>get_cost_estimate</code></a><span class="cl-desc">Prices a run or an audit before anything is charged.</span></li>
-<li><a class="cl-name" href="tools.html#tool-get-report-design-guide"><code>get_report_design_guide</code></a><span class="cl-desc">The design rules a report follows.</span></li>
+<li><a class="cl-name" href="tools#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a><span class="cl-desc">The order of work, the questions to ask and the spend rules for an assessment.</span></li>
+<li><a class="cl-name" href="tools#tool-get-assessment-status"><code>get_assessment_status</code></a><span class="cl-desc">What already exists for a brand: profile, prompts, runs. Lets the assistant reuse it.</span></li>
+<li><a class="cl-name" href="tools#tool-get-cost-estimate"><code>get_cost_estimate</code></a><span class="cl-desc">Prices a run or an audit before anything is charged.</span></li>
+<li><a class="cl-name" href="tools#tool-get-report-design-guide"><code>get_report_design_guide</code></a><span class="cl-desc">The design rules a report follows.</span></li>
 </ul>
 </div>
 <div class="cl-group">
 <div class="cl-badge cl-added">Added</div>
 <ul class="cl-list">
-<li>Built-in prompts: <code>run_brand_assessment</code>, <code>find_my_gaps</code>, <code>compare_with_competitors</code>, <code>recheck_visibility</code>, <code>check_my_spend</code>. See <a href="prompts.html">Prompts</a>.</li>
+<li>Built-in prompts: <code>run_brand_assessment</code>, <code>find_my_gaps</code>, <code>compare_with_competitors</code>, <code>recheck_visibility</code>, <code>check_my_spend</code>. See <a href="prompts">Prompts</a>.</li>
 </ul>
 </div>
                     </div>
@@ -200,8 +198,8 @@
 <div class="cl-group">
 <div class="cl-badge cl-changed">Removed &middot; 2</div>
 <ul class="cl-tools">
-<li><code>get_brand_kit</code><span class="cl-desc">Use <a class="cl-name" href="tools.html#tool-get-brand-preferences"><code>get_brand_preferences</code></a> to read the profile.</span></li>
-<li><code>update_brand_kit</code><span class="cl-desc">Use <a class="cl-name" href="tools.html#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a> to build the profile and <a class="cl-name" href="tools.html#tool-update-brand-preferences"><code>update_brand_preferences</code></a> to change it.</span></li>
+<li><code>get_brand_kit</code><span class="cl-desc">Use <a class="cl-name" href="tools#tool-get-brand-preferences"><code>get_brand_preferences</code></a> to read the profile.</span></li>
+<li><code>update_brand_kit</code><span class="cl-desc">Use <a class="cl-name" href="tools#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a> to build the profile and <a class="cl-name" href="tools#tool-update-brand-preferences"><code>update_brand_preferences</code></a> to change it.</span></li>
 </ul>
 </div>
                     </div>
@@ -214,16 +212,11 @@
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 28</div>
 <ul class="cl-tools">
-<li><a class="cl-name" href="tools.html#tool-check-connection"><code>check_connection</code></a><span class="cl-desc">Confirms the connection and the account.</span></li><li><span class="cl-name"><code>get_brand_kit</code></span><span class="cl-desc">Read the brand kit. Removed on Nov 24.</span></li><li><span class="cl-name"><code>update_brand_kit</code></span><span class="cl-desc">Changed the brand kit. Removed on Nov 24.</span></li><li><a class="cl-name" href="tools.html#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a><span class="cl-desc">Builds the brand profile from the brand&rsquo;s website.</span></li><li><a class="cl-name" href="tools.html#tool-get-brand-preferences"><code>get_brand_preferences</code></a><span class="cl-desc">Reads the brand profile: competitors, markets and topics.</span></li><li><a class="cl-name" href="tools.html#tool-update-brand-preferences"><code>update_brand_preferences</code></a><span class="cl-desc">Changes the brand profile.</span></li><li><a class="cl-name" href="tools.html#tool-list-prompts"><code>list_prompts</code></a><span class="cl-desc">Lists the saved prompts.</span></li><li><a class="cl-name" href="tools.html#tool-get-prompt"><code>get_prompt</code></a><span class="cl-desc">One prompt in full.</span></li><li><a class="cl-name" href="tools.html#tool-generate-prompts"><code>generate_prompts</code></a><span class="cl-desc">Builds prompt ideas for a market and a topic.</span></li><li><a class="cl-name" href="tools.html#tool-generate-prompts-for-topics"><code>generate_prompts_for_topics</code></a><span class="cl-desc">Builds prompts for topics you already track.</span></li><li><a class="cl-name" href="tools.html#tool-add-prompts"><code>add_prompts</code></a><span class="cl-desc">Saves the prompts you approve.</span></li><li><a class="cl-name" href="tools.html#tool-add-topics"><code>add_topics</code></a><span class="cl-desc">Adds topics to track.</span></li><li><a class="cl-name" href="tools.html#tool-start-run"><code>start_run</code></a><span class="cl-desc">Measures the prompts across the live engines. Uses your balance.</span></li><li><a class="cl-name" href="tools.html#tool-get-latest-run"><code>get_latest_run</code></a><span class="cl-desc">The most recent run for a brand.</span></li><li><a class="cl-name" href="tools.html#tool-get-run"><code>get_run</code></a><span class="cl-desc">Status and cost of one run.</span></li><li><a class="cl-name" href="tools.html#tool-get-run-results"><code>get_run_results</code></a><span class="cl-desc">The full results of a run.</span></li><li><a class="cl-name" href="tools.html#tool-get-prompt-answers"><code>get_prompt_answers</code></a><span class="cl-desc">The answers behind a prompt, with brands named and sources cited.</span></li><li><a class="cl-name" href="tools.html#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a><span class="cl-desc">Mention and citation rates per prompt and engine.</span></li><li><a class="cl-name" href="tools.html#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a><span class="cl-desc">Share of voice and headline rates for a brand and its competitors.</span></li><li><a class="cl-name" href="tools.html#tool-generate-content-recommendations"><code>generate_content_recommendations</code></a><span class="cl-desc">Starts a recommendations job.</span></li><li><a class="cl-name" href="tools.html#tool-get-content-recommendation-job"><code>get_content_recommendation_job</code></a><span class="cl-desc">Status of a recommendations job.</span></li><li><a class="cl-name" href="tools.html#tool-list-content-recommendations"><code>list_content_recommendations</code></a><span class="cl-desc">The finished recommendations.</span></li><li><a class="cl-name" href="tools.html#tool-list-audits"><code>list_audits</code></a><span class="cl-desc">Earlier page audits.</span></li><li><a class="cl-name" href="tools.html#tool-get-audit"><code>get_audit</code></a><span class="cl-desc">One audit and its score.</span></li><li><a class="cl-name" href="tools.html#tool-get-audit-recommendations"><code>get_audit_recommendations</code></a><span class="cl-desc">The fixes from an audit.</span></li><li><a class="cl-name" href="tools.html#tool-get-wallet-balance"><code>get_wallet_balance</code></a><span class="cl-desc">Your prepaid balance.</span></li><li><a class="cl-name" href="tools.html#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a><span class="cl-desc">Top-ups and charges in order.</span></li><li><a class="cl-name" href="tools.html#tool-get-usage"><code>get_usage</code></a><span class="cl-desc">Each paid call with its cost.</span></li>
+<li><a class="cl-name" href="tools#tool-check-connection"><code>check_connection</code></a><span class="cl-desc">Confirms the connection and the account.</span></li><li><span class="cl-name"><code>get_brand_kit</code></span><span class="cl-desc">Read the brand kit. Removed on Nov 24.</span></li><li><span class="cl-name"><code>update_brand_kit</code></span><span class="cl-desc">Changed the brand kit. Removed on Nov 24.</span></li><li><a class="cl-name" href="tools#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a><span class="cl-desc">Builds the brand profile from the brand&rsquo;s website.</span></li><li><a class="cl-name" href="tools#tool-get-brand-preferences"><code>get_brand_preferences</code></a><span class="cl-desc">Reads the brand profile: competitors, markets and topics.</span></li><li><a class="cl-name" href="tools#tool-update-brand-preferences"><code>update_brand_preferences</code></a><span class="cl-desc">Changes the brand profile.</span></li><li><a class="cl-name" href="tools#tool-list-prompts"><code>list_prompts</code></a><span class="cl-desc">Lists the saved prompts.</span></li><li><a class="cl-name" href="tools#tool-get-prompt"><code>get_prompt</code></a><span class="cl-desc">One prompt in full.</span></li><li><a class="cl-name" href="tools#tool-generate-prompts"><code>generate_prompts</code></a><span class="cl-desc">Builds prompt ideas for a market and a topic.</span></li><li><a class="cl-name" href="tools#tool-generate-prompts-for-topics"><code>generate_prompts_for_topics</code></a><span class="cl-desc">Builds prompts for topics you already track.</span></li><li><a class="cl-name" href="tools#tool-add-prompts"><code>add_prompts</code></a><span class="cl-desc">Saves the prompts you approve.</span></li><li><a class="cl-name" href="tools#tool-add-topics"><code>add_topics</code></a><span class="cl-desc">Adds topics to track.</span></li><li><a class="cl-name" href="tools#tool-start-run"><code>start_run</code></a><span class="cl-desc">Measures the prompts across the live engines. Uses your balance.</span></li><li><a class="cl-name" href="tools#tool-get-latest-run"><code>get_latest_run</code></a><span class="cl-desc">The most recent run for a brand.</span></li><li><a class="cl-name" href="tools#tool-get-run"><code>get_run</code></a><span class="cl-desc">Status and cost of one run.</span></li><li><a class="cl-name" href="tools#tool-get-run-results"><code>get_run_results</code></a><span class="cl-desc">The full results of a run.</span></li><li><a class="cl-name" href="tools#tool-get-prompt-answers"><code>get_prompt_answers</code></a><span class="cl-desc">The answers behind a prompt, with brands named and sources cited.</span></li><li><a class="cl-name" href="tools#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a><span class="cl-desc">Mention and citation rates per prompt and engine.</span></li><li><a class="cl-name" href="tools#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a><span class="cl-desc">Share of voice and headline rates for a brand and its competitors.</span></li><li><a class="cl-name" href="tools#tool-generate-content-recommendations"><code>generate_content_recommendations</code></a><span class="cl-desc">Starts a recommendations job.</span></li><li><a class="cl-name" href="tools#tool-get-content-recommendation-job"><code>get_content_recommendation_job</code></a><span class="cl-desc">Status of a recommendations job.</span></li><li><a class="cl-name" href="tools#tool-list-content-recommendations"><code>list_content_recommendations</code></a><span class="cl-desc">The finished recommendations.</span></li><li><a class="cl-name" href="tools#tool-list-audits"><code>list_audits</code></a><span class="cl-desc">Earlier page audits.</span></li><li><a class="cl-name" href="tools#tool-get-audit"><code>get_audit</code></a><span class="cl-desc">One audit and its score.</span></li><li><a class="cl-name" href="tools#tool-get-audit-recommendations"><code>get_audit_recommendations</code></a><span class="cl-desc">The fixes from an audit.</span></li><li><a class="cl-name" href="tools#tool-get-wallet-balance"><code>get_wallet_balance</code></a><span class="cl-desc">Your prepaid balance.</span></li><li><a class="cl-name" href="tools#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a><span class="cl-desc">Top-ups and charges in order.</span></li><li><a class="cl-name" href="tools#tool-get-usage"><code>get_usage</code></a><span class="cl-desc">Each paid call with its cost.</span></li>
 </ul>
 </div>
                     </div>
                 </article>
-                </div>
-
-
-                <div class="page-nav">
-                    <a href="../mcp/tools.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Tools</span></a>
                 </div>
 
                 <footer class="content-footer">

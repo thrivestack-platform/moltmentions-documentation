@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The seven areas of the MoltMentions API, the resources in each and every operation on them, with the endpoint, the MCP tool and the billing.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>API capabilities | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/concepts/capabilities">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="API capabilities | MoltMentions Docs">
+    <meta property="og:description" content="The seven areas of the MoltMentions API, the resources in each and every operation on them, with the endpoint, the MCP tool and the billing.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/concepts/capabilities">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Concepts</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">Concepts</span>
+                    <h1 class="doc-page-title">API capabilities</h1>
+                    <p class="doc-page-description">
+                        How the API is organised: seven areas, the resources in each, and every operation on them.
+                    </p>
+                </header>
+                <section id="model" class="content-section">
+                    <h2>The model</h2>
+                    <p>The API is organised in three levels. An <strong>area</strong> is a part of the job (Answers, Analytics, Actions...). A <strong>resource</strong> is the thing the endpoints are about (the brand kit, prompts, runs, page audits). An <strong>operation</strong> is what one endpoint does to a resource: create, read, update, save, generate or run.</p>
+                    <p>Every endpoint is exactly one operation on exactly one resource. The same model drives the API reference, the MCP tools and the API Playground, so a name here is the name everywhere. Each endpoint has a plain-sentence title and, where the MCP server has a matching tool, its tool name.</p>
+                    <div class="table-wrap"><table class="params-table"><thead><tr><th>Area</th><th>What it covers</th><th>Resources</th><th>Endpoints</th><th>Status</th></tr></thead><tbody>
+<tr><td><span class="bdot" style="--b:#22d3ee" aria-hidden="true"></span><a href="#area-answers">Answers</a></td><td>How AI answers about your brand: the brand kit, topics, prompts, runs and the answers themselves.</td><td>5</td><td>16</td><td><span class="bill bill-free">Live</span></td></tr>
+<tr><td><span class="bdot" style="--b:#8ea2ff" aria-hidden="true"></span><a href="#area-analytics">Analytics</a></td><td>How often AI names you, and which websites and pages it cites.</td><td>2</td><td>4</td><td><span class="bill bill-free">Live</span></td></tr>
+<tr><td><span class="bdot" style="--b:#34d399" aria-hidden="true"></span><a href="#area-actions">Actions</a></td><td>What to publish and fix so AI cites you: content ideas, page audits and crawl checks.</td><td>4</td><td>14</td><td><span class="bill bill-free">Live</span></td></tr>
+<tr><td><span class="bdot" style="--b:#fbbf24" aria-hidden="true"></span>Articles</td><td>Planned. No endpoints yet.</td><td>0</td><td>0</td><td><span class="bill bill-soon">Soon</span></td></tr>
+<tr><td><span class="bdot" style="--b:#f472b6" aria-hidden="true"></span>Attribution</td><td>Planned: traffic and revenue from AI answers. No endpoints yet.</td><td>0</td><td>0</td><td><span class="bill bill-soon">Soon</span></td></tr>
+<tr><td><span class="bdot" style="--b:#c4b5fd" aria-hidden="true"></span>Automate</td><td>Planned. No endpoints yet.</td><td>0</td><td>0</td><td><span class="bill bill-soon">Soon</span></td></tr>
+<tr><td><span class="bdot" style="--b:#64748b" aria-hidden="true"></span><a href="#area-account">Account</a></td><td>Your prepaid credit and what you have spent.</td><td>2</td><td>5</td><td><span class="bill bill-free">Live</span></td></tr>
+</tbody></table></div>
+                    <p>That is seven areas: the six on moltmentions.com, plus Account. Articles, Attribution and Automate have no public endpoints yet.</p>
+                    <blockquote class="note-callout">The API reference has one page per group of resources, so a few endpoints below are listed here before they have a reference page. They are marked <em>no page yet</em>. Their MCP tools are in the <a href="../mcp/tools">tools reference</a>.</blockquote>
+                </section>
+                <section id="area-answers" class="content-section">
+                    <h2><span class="bdot" style="--b:#22d3ee" aria-hidden="true"></span>Answers</h2>
+                    <p>How AI answers about your brand: the brand kit, topics, prompts, runs and the answers themselves.</p>
+                    <h3 id="res-brand-kit">Brand kit</h3>
+                    <p>Who you are, who buys, who you compete with.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Generate</span> Enrich the brand kit<br><span class="bill bill-paid">Billed per step</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-brand-kit-enrich"><code>/v1/<wbr>brand-kit/<wbr>enrich</code></a></td><td><a href="../mcp/tools#tool-enrich-brand-kit"><code>enrich_<wbr>brand_<wbr>kit</code></a></td></tr>
+<tr><td><span class="kind">Save</span> Save brand kit preferences<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-put">PUT</span> <a href="../api/reference#op-brand-preferences-update"><code>/v1/<wbr>brand/<wbr>preferences</code></a></td><td><a href="../mcp/tools#tool-update-brand-preferences"><code>update_<wbr>brand_<wbr>preferences</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get brand kit preferences<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-brand-preferences-get"><code>/v1/<wbr>brand/<wbr>preferences</code></a></td><td><a href="../mcp/tools#tool-get-brand-preferences"><code>get_<wbr>brand_<wbr>preferences</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-topics">Topics</h3>
+                    <p>The subjects buyers ask AI about.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Create</span> Add topics<br><span class="bill bill-paid">Billed per topic</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-topics-add"><code>/v1/<wbr>topics</code></a></td><td><a href="../mcp/tools#tool-add-topics"><code>add_<wbr>topics</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-prompts">Prompts</h3>
+                    <p>The questions buyers ask AI.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Create</span> Add prompts<br><span class="bill bill-paid">Billed per prompt</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-prompts-add"><code>/v1/<wbr>prompts</code></a></td><td><a href="../mcp/tools#tool-add-prompts"><code>add_<wbr>prompts</code></a></td></tr>
+<tr><td><span class="kind">Generate</span> Generate prompts<br><span class="bill bill-paid">Billed per prompt</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-prompts-generate"><code>/v1/<wbr>prompts/<wbr>generate</code></a></td><td><a href="../mcp/tools#tool-generate-prompts"><code>generate_<wbr>prompts</code></a></td></tr>
+<tr><td><span class="kind">Generate</span> Generate prompts for topics<br><span class="bill bill-paid">Billed per topic</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-prompts-generate-for-topics"><code>/v1/<wbr>prompts/<wbr>generate-for-topics</code></a></td><td><a href="../mcp/tools#tool-generate-prompts-for-topics"><code>generate_<wbr>prompts_<wbr>for_<wbr>topics</code></a></td></tr>
+<tr><td><span class="kind">Save</span> Save prompts<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-put">PUT</span> <a href="../api/reference#op-prompts-save"><code>/v1/<wbr>prompts</code></a></td><td><span class="muted">none</span></td></tr>
+<tr><td><span class="kind">Update</span> Update prompt tags<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-prompts-tags-update"><code>/v1/<wbr>prompts/<wbr>tags</code></a></td><td><span class="muted">none</span></td></tr>
+<tr><td><span class="kind">Read</span> List prompts<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-prompts-list"><code>/v1/<wbr>prompts</code></a></td><td><a href="../mcp/tools#tool-list-prompts"><code>list_<wbr>prompts</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get a prompt<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-prompts-get"><code>/v1/<wbr>prompts/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-prompt"><code>get_<wbr>prompt</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-runs">Runs</h3>
+                    <p>Asking the AI platforms the prompts you track.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Run</span> Start a run<br><span class="bill bill-paid">Billed per answer</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-runs-start"><code>/v1/<wbr>runs</code></a></td><td><a href="../mcp/tools#tool-start-run"><code>start_<wbr>run</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get the latest run<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-runs-latest"><code>/v1/<wbr>runs/<wbr>latest</code></a></td><td><a href="../mcp/tools#tool-get-latest-run"><code>get_<wbr>latest_<wbr>run</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get a run<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-runs-get"><code>/v1/<wbr>runs/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-run"><code>get_<wbr>run</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-ai-answers">AI answers</h3>
+                    <p>What the AI platforms answered, and which brands they named.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Read</span> List answers for a prompt<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-answers-list"><code>/v1/<wbr>prompts/<wbr>{id}/<wbr>answers</code></a></td><td><a href="../mcp/tools#tool-get-prompt-answers"><code>get_<wbr>prompt_<wbr>answers</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get run results<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-answers-results"><code>/v1/<wbr>runs/<wbr>{id}/<wbr>results</code></a></td><td><a href="../mcp/tools#tool-get-run-results"><code>get_<wbr>run_<wbr>results</code></a></td></tr>
+</tbody></table></div>
+                </section>
+                <section id="area-analytics" class="content-section">
+                    <h2><span class="bdot" style="--b:#8ea2ff" aria-hidden="true"></span>Analytics</h2>
+                    <p>How often AI names you, and which websites and pages it cites.</p>
+                    <h3 id="res-visibility">Visibility</h3>
+                    <p>How often AI names you.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Read</span> Get prompt analytics<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-prompts-metrics"><code>/v1/<wbr>prompts/<wbr>metrics</code></a></td><td><a href="../mcp/tools#tool-get-prompt-metrics"><code>get_<wbr>prompt_<wbr>metrics</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get analytics summary<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-prompts-metrics-summary"><code>/v1/<wbr>prompts/<wbr>metrics/<wbr>summary</code></a></td><td><a href="../mcp/tools#tool-get-prompt-metrics-summary"><code>get_<wbr>prompt_<wbr>metrics_<wbr>summary</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-sources">Cited sources</h3>
+                    <p>Which websites and pages AI cites.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Read</span> List cited websites<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-sources-domains"><code>/v1/<wbr>sources/<wbr>domains</code></a></td><td><a href="../mcp/tools#tool-get-cited-domains"><code>get_<wbr>cited_<wbr>domains</code></a></td></tr>
+<tr><td><span class="kind">Read</span> List cited pages<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-sources-urls"><code>/v1/<wbr>sources/<wbr>urls</code></a></td><td><a href="../mcp/tools#tool-get-cited-urls"><code>get_<wbr>cited_<wbr>urls</code></a></td></tr>
+</tbody></table></div>
+                </section>
+                <section id="area-actions" class="content-section">
+                    <h2><span class="bdot" style="--b:#34d399" aria-hidden="true"></span>Actions</h2>
+                    <p>What to publish and fix so AI cites you: content ideas, page audits and crawl checks.</p>
+                    <h3 id="res-content-ideas">Content ideas</h3>
+                    <p>What to write so AI cites you.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Generate</span> Generate recommendations<br><span class="bill bill-paid">Billed per call</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-recommendations-content-generate"><code>/v1/<wbr>recommendations/<wbr>content/<wbr>generate</code></a></td><td><a href="../mcp/tools#tool-generate-content-recommendations"><code>generate_<wbr>content_<wbr>recommendations</code></a></td></tr>
+<tr><td><span class="kind">Generate</span> Create outline briefs<br><span class="bill bill-paid">Billed per brief</span></td><td><span class="http-m http-post">POST</span> <code>/v1/<wbr>recommendations/<wbr>content/<wbr>outline</code> <span class="muted">no page yet</span></td><td><code>create_<wbr>outline_<wbr>briefs</code></td></tr>
+<tr><td><span class="kind">Read</span> List recommendations<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-recommendations-content-list"><code>/v1/<wbr>recommendations/<wbr>content</code></a></td><td><a href="../mcp/tools#tool-list-content-recommendations"><code>list_<wbr>content_<wbr>recommendations</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get a recommendation job<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-recommendations-content-job"><code>/v1/<wbr>recommendations/<wbr>content/<wbr>jobs</code></a></td><td><a href="../mcp/tools#tool-get-content-recommendation-job"><code>get_<wbr>content_<wbr>recommendation_<wbr>job</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-audits">Page audits</h3>
+                    <p>How ready your pages are for AI, and what to fix.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Create</span> Create an audit<br><span class="bill bill-paid">Billed per audit</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-audits-create"><code>/v1/<wbr>audits</code></a></td><td><a href="../mcp/tools#tool-start-audit"><code>start_<wbr>audit</code></a></td></tr>
+<tr><td><span class="kind">Read</span> List audits<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-audits-list"><code>/v1/<wbr>audits</code></a></td><td><a href="../mcp/tools#tool-list-audits"><code>list_<wbr>audits</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get an audit<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-audits-get"><code>/v1/<wbr>audits/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-audit"><code>get_<wbr>audit</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get audit fixes<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-audits-recommendations"><code>/v1/<wbr>audits/<wbr>{id}/<wbr>recommendations</code></a></td><td><a href="../mcp/tools#tool-get-audit-recommendations"><code>get_<wbr>audit_<wbr>recommendations</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-crawl-insights">Crawl insights</h3>
+                    <p>Whether AI crawlers can read your site, check by check.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Create</span> Create crawl insights<br><span class="bill bill-paid">Billed per check</span></td><td><span class="http-m http-post">POST</span> <code>/v1/<wbr>crawl-insights</code> <span class="muted">no page yet</span></td><td><code>run_<wbr>crawl_<wbr>insights</code></td></tr>
+<tr><td><span class="kind">Read</span> List crawl insights<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <code>/v1/<wbr>crawl-insights</code> <span class="muted">no page yet</span></td><td><code>list_<wbr>crawl_<wbr>insights</code></td></tr>
+<tr><td><span class="kind">Read</span> Get crawl insights<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <code>/v1/<wbr>crawl-insights/<wbr>{id}</code> <span class="muted">no page yet</span></td><td><code>get_<wbr>crawl_<wbr>insights</code></td></tr>
+</tbody></table></div>
+                    <h3 id="res-page-audits">One-page audits</h3>
+                    <p>One page: its content and structured data, and what to fix.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Create</span> Create a page audit<br><span class="bill bill-paid">Billed per page</span></td><td><span class="http-m http-post">POST</span> <code>/v1/<wbr>page-audits</code> <span class="muted">no page yet</span></td><td><code>run_<wbr>page_<wbr>audit</code></td></tr>
+<tr><td><span class="kind">Read</span> List page audits<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <code>/v1/<wbr>page-audits</code> <span class="muted">no page yet</span></td><td><code>list_<wbr>page_<wbr>audits</code></td></tr>
+<tr><td><span class="kind">Read</span> Get a page audit<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <code>/v1/<wbr>page-audits/<wbr>{id}</code> <span class="muted">no page yet</span></td><td><code>get_<wbr>page_<wbr>audit</code></td></tr>
+</tbody></table></div>
+                </section>
+                <section id="area-account" class="content-section">
+                    <h2><span class="bdot" style="--b:#64748b" aria-hidden="true"></span>Account</h2>
+                    <p>Your prepaid credit and what you have spent.</p>
+                    <h3 id="res-usage">Usage</h3>
+                    <p>What you have spent, by day and by endpoint.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Read</span> Get account usage<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-usage-get"><code>/v1/<wbr>usage</code></a></td><td><a href="../mcp/tools#tool-get-usage"><code>get_<wbr>usage</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-wallet">Wallet</h3>
+                    <p>Your prepaid credit.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td><span class="kind">Create</span> Start a top-up<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-wallet-topup"><code>/v1/<wbr>wallet/<wbr>topup</code></a></td><td><span class="muted">none</span></td></tr>
+<tr><td><span class="kind">Read</span> Get account balance<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-wallet-balance"><code>/v1/<wbr>wallet/<wbr>balance</code></a></td><td><a href="../mcp/tools#tool-get-wallet-balance"><code>get_<wbr>wallet_<wbr>balance</code></a></td></tr>
+<tr><td><span class="kind">Read</span> List account ledger<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-wallet-ledger"><code>/v1/<wbr>wallet/<wbr>ledger</code></a></td><td><a href="../mcp/tools#tool-get-wallet-ledger"><code>get_<wbr>wallet_<wbr>ledger</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get a cost estimate<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-wallet-quote"><code>/v1/<wbr>wallet/<wbr>quote</code></a></td><td><a href="../mcp/tools#tool-get-cost-estimate"><code>get_<wbr>cost_<wbr>estimate</code></a></td></tr>
+</tbody></table></div>
+                </section>
+                <section id="soon" class="content-section">
+                    <h2>Coming: Articles, Attribution, Automate</h2>
+                    <p>These three areas are on the way and have no public endpoints today. Nothing to call yet. When one ships it appears here and in the API reference.</p>
+                </section>
+
+                <div class="page-nav">
+                    <a href="../get-started/billing" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Billing and balance</span></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 6, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#model" class="toc-link active">The model</a>
+                    <a href="#area-answers" class="toc-link">Answers</a>
+                    <a href="#area-analytics" class="toc-link">Analytics</a>
+                    <a href="#area-actions" class="toc-link">Actions</a>
+                    <a href="#area-account" class="toc-link">Account</a>
+                    <a href="#soon" class="toc-link">Coming: Articles, Attribution, Automate</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>

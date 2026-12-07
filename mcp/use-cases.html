@@ -15,11 +15,11 @@
         })();
     </script>
     <title>MCP Use Cases | MoltMentions Docs</title>
-    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/use-cases.html">
+    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/use-cases">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="MCP Use Cases | MoltMentions Docs">
     <meta property="og:description" content="Real questions you can ask your AI assistant once it is connected to MoltMentions, with the tools behind each answer.">
-    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/use-cases.html">
+    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/use-cases">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <body>
     <nav class="top-nav">
         <div class="nav-left">
-            <a href="../index.html" class="logo"></a>
+            <a href="../" class="logo"></a>
             <div class="search-bar">
                 <i class="fa-solid fa-search"></i>
                 <input type="text" placeholder="Search documentation... (Ctrl+K)">
@@ -56,7 +56,7 @@
         <main class="main-content">
             <div class="content-wrapper mcp-doc">
                 <div class="breadcrumbs">
-                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
                 </div>
                 <header class="doc-page-header">
                     <span class="doc-page-header-eyebrow">MCP</span>
@@ -69,56 +69,122 @@
                 <section id="getting-started" class="content-section">
                     <h2>Getting started</h2>
 
-                    <p>Connect once (see <a href="setup.html">Setup</a>), then ask in plain language. Name the brand by its website, such as <code>acme.com</code>, and say which market you care about. Your assistant picks the tools.</p>
-                    <blockquote class="note-callout">&ldquo;Why isn&rsquo;t ChatGPT citing acme.com?&rdquo;</blockquote>
+                    <p>Connect once (see <a href="setup">Setup</a>), then ask in plain language. Name the brand by its website, such as <code>acme.com</code>, and say which market you care about. Your assistant picks the tools.</p>
+                    <div class="uc__prompt uc__prompt--solo">
+                        <span class="uc__label">Try this first</span>
+                        <p class="uc__q">&ldquo;Why isn&rsquo;t ChatGPT citing acme.com?&rdquo;</p>
+                        <button type="button" class="mcp-btn uc__copy" data-copy="Why isn't ChatGPT citing acme.com?"><i class="fa-regular fa-copy"></i> Copy</button>
+                    </div>
                     <blockquote class="note-callout"><i class="fa-solid fa-wallet" style="margin-right: 4px;"></i>Anything that starts a run, an audit or a recommendation job uses your prepaid balance. Your assistant tells you the estimate and waits for your yes first. Reading what already exists is free.</blockquote>
-                    <blockquote class="note-callout"><i class="fa-solid fa-bolt" style="margin-right: 4px;"></i>For a guided, multi-step assessment, use one of the built-in prompts or the copy-ready ones in <a href="prompts.html">Prompts</a>.</blockquote>
+                    <blockquote class="note-callout"><i class="fa-solid fa-bolt" style="margin-right: 4px;"></i>For a guided, multi-step assessment, use one of the built-in prompts or the copy-ready ones in <a href="prompts">Prompts</a>.</blockquote>
                 </section>
                 <section id="example-workflows" class="content-section query-examples">
                     <h2>Example workflows</h2>
                     <p>From a single question to a full assessment. Each one names the tools your assistant chains, so you can see where an answer came from.</p>
-                    <h3>1. Run a full brand assessment</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Run an AI visibility assessment for acme.com in the US market.&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a> gives the assistant the order of work. It checks what exists with <a href="tools.html#tool-get-assessment-status"><code>get_assessment_status</code></a>, saves the brand profile with <a href="tools.html#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a>, builds prompts with <a href="tools.html#tool-generate-prompts"><code>generate_prompts</code></a>, prices the job with <a href="tools.html#tool-get-cost-estimate"><code>get_cost_estimate</code></a>, then waits for your yes before <a href="tools.html#tool-start-run"><code>start_run</code></a>. The report comes from <a href="tools.html#tool-get-run-results"><code>get_run_results</code></a> and <a href="tools.html#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a>.</p>
-                    <h3>2. Find where you lose</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Show me the prompts and engines where acme.com is not mentioned or cited, and who is named instead.&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-get-latest-run"><code>get_latest_run</code></a> finds the most recent run. <a href="tools.html#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a> gives mention and citation rates per prompt and engine, and <a href="tools.html#tool-get-prompt-answers"><code>get_prompt_answers</code></a> shows the answer text behind a weak result.</p>
-                    <h3>3. Compare with competitors</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Is acme.com mentioned and cited as often as its three closest competitors?&rdquo;</blockquote>
-                    <p>Competitors come from the brand profile (<a href="tools.html#tool-get-brand-preferences"><code>get_brand_preferences</code></a>). <a href="tools.html#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a> returns share of voice for your brand and each competitor, so the comparison comes from one measured run.</p>
-                    <h3>4. Re-check after a change</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Re-check acme.com with the saved prompts and tell me what changed since the last run.&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-list-prompts"><code>list_prompts</code></a> confirms the saved set. After your yes, <a href="tools.html#tool-start-run"><code>start_run</code></a> measures the same prompts again. The assistant compares the new run with the one before it and reports what moved.</p>
-                    <h3>5. See what the AI engines actually said</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Show me how ChatGPT answered &ldquo;best CRM for small teams&rdquo; and which brands it named.&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-get-prompt-answers"><code>get_prompt_answers</code></a> returns the answers with the brands named and the sources cited, so you read the real text instead of a score.</p>
-                    <h3>6. Find the pages AI engines cite</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Which domains and URLs do the engines cite for our category, and are any of them ours?&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-get-cited-domains"><code>get_cited_domains</code></a> ranks the sites the engines lean on. <a href="tools.html#tool-get-cited-urls"><code>get_cited_urls</code></a> goes down to the exact pages, which tells you where to earn a mention.</p>
-                    <h3>7. Turn the findings into fixes</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Give me the content recommendations for acme.com and tell me which to do first.&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-generate-content-recommendations"><code>generate_content_recommendations</code></a> starts a job, <a href="tools.html#tool-get-content-recommendation-job"><code>get_content_recommendation_job</code></a> checks it and <a href="tools.html#tool-list-content-recommendations"><code>list_content_recommendations</code></a> returns the finished list.</p>
-                    <h3>8. Audit one page for AI readiness</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Audit acme.com/pricing and tell me what to fix so an AI engine can use it.&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-start-audit"><code>start_audit</code></a> scores the page. <a href="tools.html#tool-get-audit"><code>get_audit</code></a> returns the score and <a href="tools.html#tool-get-audit-recommendations"><code>get_audit_recommendations</code></a> lists the fixes. <a href="tools.html#tool-list-audits"><code>list_audits</code></a> shows earlier audits of the same site.</p>
-                    <h3>9. Track prompts in another language</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;Build 15 prompts for acme.com as a shopper in Brazil would type them, in Portuguese, then show me the list before we run anything.&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-generate-prompts"><code>generate_prompts</code></a> takes a market and a topic. The assistant shows you the list, you edit it, and <a href="tools.html#tool-add-prompts"><code>add_prompts</code></a> saves your final set. Nothing is measured until you approve a run.</p>
-                    <h3>10. Check what you spent</h3>
-                    <blockquote class="query-examples__prompt">&ldquo;What have I spent on MoltMentions this week, call by call, and what is my balance?&rdquo;</blockquote>
-                    <p><a href="tools.html#tool-get-wallet-balance"><code>get_wallet_balance</code></a> shows the balance, <a href="tools.html#tool-get-usage"><code>get_usage</code></a> lists each call with its cost, and <a href="tools.html#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a> shows top-ups and charges in order. None of these spend anything.</p>
+                    <div class="uc-list">
+                    <article class="uc" id="example-1">
+                        <header class="uc__head"><span class="uc__n">01</span><h3>Run a full brand assessment</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Run an AI visibility assessment for acme.com in the US market.&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Run an AI visibility assessment for acme.com in the US market."><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a> gives the assistant the order of work. It checks what exists with <a href="tools#tool-get-assessment-status"><code>get_assessment_status</code></a>, saves the brand profile with <a href="tools#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a>, builds prompts with <a href="tools#tool-generate-prompts"><code>generate_prompts</code></a>, prices the job with <a href="tools#tool-get-cost-estimate"><code>get_cost_estimate</code></a>, then waits for your yes before <a href="tools#tool-start-run"><code>start_run</code></a>. The report comes from <a href="tools#tool-get-run-results"><code>get_run_results</code></a> and <a href="tools#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a>.</p>
+                    </article>
+                    <article class="uc" id="example-2">
+                        <header class="uc__head"><span class="uc__n">02</span><h3>Find where you lose</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Show me the prompts and engines where acme.com is not mentioned or cited, and who is named instead.&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Show me the prompts and engines where acme.com is not mentioned or cited, and who is named instead."><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-get-latest-run"><code>get_latest_run</code></a> finds the most recent run. <a href="tools#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a> gives mention and citation rates per prompt and engine, and <a href="tools#tool-get-prompt-answers"><code>get_prompt_answers</code></a> shows the answer text behind a weak result.</p>
+                    </article>
+                    <article class="uc" id="example-3">
+                        <header class="uc__head"><span class="uc__n">03</span><h3>Compare with competitors</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Is acme.com mentioned and cited as often as its three closest competitors?&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Is acme.com mentioned and cited as often as its three closest competitors?"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span>Competitors come from the brand profile (<a href="tools#tool-get-brand-preferences"><code>get_brand_preferences</code></a>). <a href="tools#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a> returns share of voice for your brand and each competitor, so the comparison comes from one measured run.</p>
+                    </article>
+                    <article class="uc" id="example-4">
+                        <header class="uc__head"><span class="uc__n">04</span><h3>Re-check after a change</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Re-check acme.com with the saved prompts and tell me what changed since the last run.&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Re-check acme.com with the saved prompts and tell me what changed since the last run."><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-list-prompts"><code>list_prompts</code></a> confirms the saved set. After your yes, <a href="tools#tool-start-run"><code>start_run</code></a> measures the same prompts again. The assistant compares the new run with the one before it and reports what moved.</p>
+                    </article>
+                    <article class="uc" id="example-5">
+                        <header class="uc__head"><span class="uc__n">05</span><h3>See what the AI engines actually said</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Show me how ChatGPT answered &ldquo;best CRM for small teams&rdquo; and which brands it named.&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Show me how ChatGPT answered &quot;best CRM for small teams&quot; and which brands it named."><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-get-prompt-answers"><code>get_prompt_answers</code></a> returns the answers with the brands named and the sources cited, so you read the real text instead of a score.</p>
+                    </article>
+                    <article class="uc" id="example-6">
+                        <header class="uc__head"><span class="uc__n">06</span><h3>Find the pages AI engines cite</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Which domains and URLs do the engines cite for our category, and are any of them ours?&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Which domains and URLs do the engines cite for our category, and are any of them ours?"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-get-cited-domains"><code>get_cited_domains</code></a> ranks the sites the engines lean on. <a href="tools#tool-get-cited-urls"><code>get_cited_urls</code></a> goes down to the exact pages, which tells you where to earn a mention.</p>
+                    </article>
+                    <article class="uc" id="example-7">
+                        <header class="uc__head"><span class="uc__n">07</span><h3>Turn the findings into fixes</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Give me the content recommendations for acme.com and tell me which to do first.&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Give me the content recommendations for acme.com and tell me which to do first."><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-generate-content-recommendations"><code>generate_content_recommendations</code></a> starts a job, <a href="tools#tool-get-content-recommendation-job"><code>get_content_recommendation_job</code></a> checks it and <a href="tools#tool-list-content-recommendations"><code>list_content_recommendations</code></a> returns the finished list.</p>
+                    </article>
+                    <article class="uc" id="example-8">
+                        <header class="uc__head"><span class="uc__n">08</span><h3>Audit one page for AI readiness</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Audit acme.com/pricing and tell me what to fix so an AI engine can use it.&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Audit acme.com/pricing and tell me what to fix so an AI engine can use it."><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-start-audit"><code>start_audit</code></a> scores the page. <a href="tools#tool-get-audit"><code>get_audit</code></a> returns the score and <a href="tools#tool-get-audit-recommendations"><code>get_audit_recommendations</code></a> lists the fixes. <a href="tools#tool-list-audits"><code>list_audits</code></a> shows earlier audits of the same site.</p>
+                    </article>
+                    <article class="uc" id="example-9">
+                        <header class="uc__head"><span class="uc__n">09</span><h3>Track prompts in another language</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;Build 15 prompts for acme.com as a shopper in Brazil would type them, in Portuguese, then show me the list before we run anything.&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="Build 15 prompts for acme.com as a shopper in Brazil would type them, in Portuguese, then show me the list before we run anything."><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-generate-prompts"><code>generate_prompts</code></a> takes a market and a topic. The assistant shows you the list, you edit it, and <a href="tools#tool-add-prompts"><code>add_prompts</code></a> saves your final set. Nothing is measured until you approve a run.</p>
+                    </article>
+                    <article class="uc" id="example-10">
+                        <header class="uc__head"><span class="uc__n">10</span><h3>Check what you spent</h3></header>
+                        <div class="uc__prompt">
+                            <span class="uc__label">Ask your assistant</span>
+                            <p class="uc__q">&ldquo;What have I spent on MoltMentions this week, call by call, and what is my balance?&rdquo;</p>
+                            <button type="button" class="mcp-btn uc__copy" data-copy="What have I spent on MoltMentions this week, call by call, and what is my balance?"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <p class="uc__how"><span class="uc__label">What happens</span><a href="tools#tool-get-wallet-balance"><code>get_wallet_balance</code></a> shows the balance, <a href="tools#tool-get-usage"><code>get_usage</code></a> lists each call with its cost, and <a href="tools#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a> shows top-ups and charges in order. None of these spend anything.</p>
+                    </article>
+                    </div>
                 </section>
                 <section id="real-world-workflows" class="content-section">
                     <h2>Real-world workflows</h2>
 
                     <h3>For agencies</h3>
-                    <p>Run an assessment for each client in its own conversation and pass the report on. Ask for the report to use the client&rsquo;s market and language. Use <a href="tools.html#tool-get-usage"><code>get_usage</code></a> at month end to see what each client&rsquo;s work cost.</p>
+                    <p>Run an assessment for each client in its own conversation and pass the report on. Ask for the report to use the client&rsquo;s market and language. Use <a href="tools#tool-get-usage"><code>get_usage</code></a> at month end to see what each client&rsquo;s work cost.</p>
                     <h3>For in-house marketing teams</h3>
                     <p>Re-check the same saved prompts every few weeks with <code>recheck_visibility</code>. The week-on-week change tells you whether a content or PR push is working.</p>
                     <h3>For founders</h3>
                     <p>Start with one question: &ldquo;Why isn&rsquo;t ChatGPT citing us?&rdquo; The assessment answers it in plain words with the pages and sources behind it, so you do not need a dashboard.</p>
                     <h3>For tool builders</h3>
-                    <p>Prototype in Claude, then move the same calls to the <a href="../api/index.html">API</a>. The tools and the REST routes return the same data in the same shape.</p>
+                    <p>Prototype in Claude, then move the same calls to the <a href="../api/">API</a>. The tools and the REST routes return the same data in the same shape.</p>
                 </section>
                 <section id="tips" class="content-section">
                     <h2>Tips for better results</h2>
@@ -135,8 +201,8 @@
 
 
                 <div class="page-nav">
-                    <a href="../mcp/setup.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Setup</span></a>
-                    <a href="../mcp/prompts.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">MCP: Prompts</span><i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="../mcp/setup" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Setup</span></a>
+                    <a href="../mcp/prompts" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">MCP: Prompts</span><i class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
                 <footer class="content-footer">

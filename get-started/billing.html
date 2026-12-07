@@ -15,11 +15,11 @@
         })();
     </script>
     <title>Billing and balance | MoltMentions Docs</title>
-    <link rel="canonical" href="https://docs.moltmentions.dev/get-started/billing.html">
+    <link rel="canonical" href="https://docs.moltmentions.dev/get-started/billing">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="Billing and balance | MoltMentions Docs">
     <meta property="og:description" content="How the prepaid balance works, what is free, how to see a cost before you spend it, and what a 402 means.">
-    <meta property="og:url" content="https://docs.moltmentions.dev/get-started/billing.html">
+    <meta property="og:url" content="https://docs.moltmentions.dev/get-started/billing">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <body>
     <nav class="top-nav">
         <div class="nav-left">
-            <a href="../index.html" class="logo"></a>
+            <a href="../" class="logo"></a>
             <div class="search-bar">
                 <i class="fa-solid fa-search"></i>
                 <input type="text" placeholder="Search documentation... (Ctrl+K)">
@@ -56,7 +56,7 @@
         <main class="main-content">
             <div class="content-wrapper mcp-doc">
                 <div class="breadcrumbs">
-                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Get started</span>
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Get started</span>
                 </div>
                 <header class="doc-page-header">
                     <span class="doc-page-header-eyebrow">Get started</span>
@@ -87,7 +87,7 @@
                     <h2>Know the cost before you spend</h2>
 
                     <ul>
-                        <li><strong>Quote.</strong> <a href="../api/wallet.html#op-wallet-quote"><code>POST /v1/wallet/quote</code></a> prices a plan and says whether your balance covers it. It changes nothing.</li>
+                        <li><strong>Quote.</strong> <a href="../api/reference#op-wallet-quote"><code>POST /v1/wallet/quote</code></a> prices a plan and says whether your balance covers it. It changes nothing.</li>
                         <li><strong><code>meta.cost</code>.</strong> Every response says what that call cost, as a decimal string in USD. On a job that has just started, the state is <code>estimated</code>.</li>
                         <li><strong><code>X-Usage-Cost</code>.</strong> On billed routes the same amount is in this header, and it is the most the call can cost.</li>
                         <li><strong>In Claude.</strong> The assistant calls <code>get_cost_estimate</code> and waits for your yes.</li>
@@ -116,13 +116,13 @@
                 <section id="top-up" class="content-section">
                     <h2>Top up and track spend</h2>
 
-                    <p>The minimum top-up is $5. Top up in the app, or with <a href="../api/wallet.html#op-wallet-topup"><code>POST /v1/wallet/topup</code></a>, which returns a checkout link to pay in a browser. <a href="../api/wallet.html#op-wallet-balance"><code>GET /v1/wallet/balance</code></a> shows your balance and what is held. <a href="../api/wallet.html#op-wallet-ledger"><code>GET /v1/wallet/ledger</code></a> lists charges, refunds and top-ups. <a href="../api/wallet.html#op-usage-get"><code>GET /v1/usage</code></a> groups your spend by day, action, source, product or brand.</p>
+                    <p>The minimum top-up is $5. Top up in the app, or with <a href="../api/reference#op-wallet-topup"><code>POST /v1/wallet/topup</code></a>, which returns a checkout link to pay in a browser. <a href="../api/reference#op-wallet-balance"><code>GET /v1/wallet/balance</code></a> shows your balance and what is held. <a href="../api/reference#op-wallet-ledger"><code>GET /v1/wallet/ledger</code></a> lists charges, refunds and top-ups. <a href="../api/reference#op-usage-get"><code>GET /v1/usage</code></a> groups your spend by day, action, source, product or brand.</p>
                 </section>
 
 
                 <div class="page-nav">
-                    <a href="../get-started/authentication.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Authentication</span></a>
-                    <a href="../api/index.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">API overview</span><i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="../get-started/authentication" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Authentication</span></a>
+                    <a href="../api/" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">API overview</span><i class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
                 <footer class="content-footer">

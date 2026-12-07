@@ -15,11 +15,11 @@
         })();
     </script>
     <title>Tools Reference | MoltMentions Docs</title>
-    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/tools.html">
+    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/tools">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="Tools Reference | MoltMentions Docs">
     <meta property="og:description" content="Every tool of the MoltMentions MCP server: what it does, its parameters and whether it uses your prepaid balance.">
-    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/tools.html">
+    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/tools">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <body>
     <nav class="top-nav">
         <div class="nav-left">
-            <a href="../index.html" class="logo"></a>
+            <a href="../" class="logo"></a>
             <div class="search-bar">
                 <i class="fa-solid fa-search"></i>
                 <input type="text" placeholder="Search documentation... (Ctrl+K)">
@@ -56,7 +56,7 @@
         <main class="main-content">
             <div class="content-wrapper mcp-doc">
                 <div class="breadcrumbs">
-                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
                 </div>
                 <header class="doc-page-header">
                     <span class="doc-page-header-eyebrow">MoltMentions · MCP</span>
@@ -67,7 +67,13 @@
                 </header>
 
                 <section id="overview" class="content-section">
-                    <p>This page documents <strong>38 tools</strong> of the MoltMentions MCP server: 27 read-only, 8 that use your prepaid balance (<code>add_prompts</code>, <code>add_topics</code>, <code>enrich_brand_kit</code>, <code>generate_content_recommendations</code>, <code>generate_prompts</code>, <code>generate_prompts_for_topics</code>, <code>start_audit</code>, <code>start_run</code>), 1 that saves data without using the balance (<code>update_brand_preferences</code>), and 2 that record feedback (<code>send_feedback</code>, <code>get_more_tools</code>).</p>
+                    <p>This page documents <strong>38 tools</strong> of the MoltMentions MCP server. Each tool is badged by what it does with your balance.</p>
+                    <div class="tool-stats" role="list">
+                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">27</span><span class="tool-stat__l">Read only</span><span class="tool-stat__d">Free. Change nothing.</span></div>
+                        <div class="tool-stat is-paid" role="listitem"><span class="tool-stat__n">8</span><span class="tool-stat__l">Use your balance</span><span class="tool-stat__d">Your assistant asks first.</span></div>
+                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">1</span><span class="tool-stat__l">Save data</span><span class="tool-stat__d">No balance used.</span></div>
+                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">2</span><span class="tool-stat__l">Send feedback</span><span class="tool-stat__d">Tell the team.</span></div>
+                    </div>
                     <p>Most tools take a <code>domain</code>: the brand's website, such as <code>acme.com</code>. If you sign in with an API key, the key only works for the brand it was created for.</p>
                     <p>Your AI assistant calls these automatically from your questions. You do not need to name a tool.</p>
                 </section>
@@ -129,7 +135,7 @@
                     <p>Build and keep what MoltMentions knows about a brand: its profile and its preferences.</p>
 
                     <h3 id="tool-enrich-brand-kit"><code>enrich_brand_kit</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Reads a brand&#x27;s website and builds its business profile: details, buyers, competitors, personas and topics. With no step_id it runs every step in one pass; with a step_id it runs just that step. It returns what it found and does not change the brand&#x27;s own saved preferences, so save what you want to keep with update_brand_preferences. A domain that is already known is answered from a shared cache and the call is billed the same. It can take up to a minute and a half.</p>
+                    <p>Reads a brand&rsquo;s website and builds its profile: details, buyers, competitors, personas and topics. Run every step at once, or one step with <code>step_id</code>. It returns what it found and saves nothing, so keep what you want with <code>update_brand_preferences</code>. It can take up to a minute and a half.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -149,7 +155,7 @@
                     </table>
 
                     <h3 id="tool-update-brand-preferences"><code>update_brand_preferences</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Saves a brand&#x27;s preferences. Send only the fields to change: each field you send replaces that field&#x27;s saved value, and fields you leave out stay as they are. A list cannot be emptied by sending an empty list. The three intent shares, when any is sent, must add up to 100.</p>
+                    <p>Saves a brand&rsquo;s preferences. Send only the fields to change; each one replaces its saved value, and a list cannot be emptied. The three intent shares must add up to 100.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -291,7 +297,7 @@
                     </table>
 
                     <h3 id="tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one overall visibility summary for a brand over a date window, pooled over the prompts you name in prompt_ids (at least one; ids as listed by list_prompts). get_prompt_metrics covers every prompt and gives the figures per prompt and per topic. Reading it is free.</p>
+                    <p>One overall visibility summary over a date window, pooled over the prompts in <code>prompt_ids</code>. For figures per prompt and per topic, use <code>get_prompt_metrics</code>. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -313,14 +319,14 @@
                     <p>Ask your prompts on the AI engines and read what they answered. A run takes from about a minute to several minutes: poll <code>get_run</code>, then read the answers with <code>get_run_results</code>.</p>
 
                     <h3 id="tool-start-run"><code>start_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Starts a run: every saved prompt of the brand, or only the prompts that match filters, is asked to each engine you choose, and the answers are collected. Send filters to run just one topic or language (for example the prompts you added a moment ago) and not pay again for older ones; leave it out to run every saved prompt. The price depends on how many prompts and engines are used, and the whole amount is charged when the run is accepted; the price of any answer that is not delivered is refunded when the run ends. Returns a run_id, or started false when a run is already in progress (nothing is charged then). A run takes from about a minute to several minutes: poll get_run for its status, then read the answers with get_prompt_answers or get_run_results and the figures with get_prompt_metrics.</p>
+                    <p>Asks the brand&rsquo;s saved prompts on the engines you choose and collects the answers. Use <code>filters</code> to run just one topic or language. The price is charged when the run is accepted, and any answer that is not delivered is refunded when the run ends. It returns a <code>run_id</code>: poll <code>get_run</code>, then read the answers with <code>get_prompt_answers</code>. If a run is already in progress it returns <code>started: false</code> and charges nothing.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
                             <tr><td><code>engines</code></td><td>array of string</td><td>Yes</td><td>The engines to run on. An answer is made for every prompt on every engine. One of: chatgpt, google-ai-overview, gemini, google-ai-mode, bing-ai-mode, meta-ai, google-search, bing-search, google-news.</td></tr>
-                            <tr><td><code>filters</code></td><td>object</td><td>No</td><td>Optional. Run only the saved prompts that match. Fields: topic, country, language, buyers_intent, persona and branding (each a list of texts), and prompt_ids (ids as listed by list_prompts). Several values in one field are alternatives; every field you set must also match. A filter that selects no prompt is refused.</td></tr>
+                            <tr><td><code>filters</code></td><td>object</td><td>No</td><td>Optional. Run only the saved prompts that match: <code>topic</code>, <code>country</code>, <code>language</code>, <code>buyers_intent</code>, <code>persona</code> or <code>branding</code> (each a list of texts), or <code>prompt_ids</code>. A filter that selects no prompt is refused.</td></tr>
                         </tbody>
                     </table>
 
@@ -338,17 +344,17 @@
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&#x27;s website, e.g. acme.com. Only needed when you are signed in with your MoltMentions account and have more than one brand.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&rsquo;s website, such as acme.com. Only needed if your account has more than one brand.</td></tr>
                             <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The run&#x27;s id, as returned by start_run or get_latest_run.</td></tr>
                         </tbody>
                     </table>
 
                     <h3 id="tool-get-run-results"><code>get_run_results</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the answers of one run, one item per answer: the prompt, the topic, the engine, the country, the answer text and the sources it cited. It does not carry the brands named, their rank or the citation counts: get_prompt_answers has those per prompt, and get_prompt_metrics has the visibility figures.</p>
+                    <p>The answers of one run: the prompt, topic, engine, country, answer text and cited sources. For the brands named and the citation counts, use <code>get_prompt_answers</code>.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&#x27;s website, e.g. acme.com. Only needed when you are signed in with your MoltMentions account and have more than one brand.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&rsquo;s website, such as acme.com. Only needed if your account has more than one brand.</td></tr>
                             <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The run&#x27;s id, as returned by start_run or get_latest_run.</td></tr>
                             <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
                             <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page: a whole number from 1 to 200. Leave it out for the default of 50.</td></tr>
@@ -361,7 +367,7 @@
                     <p>See which websites and pages the AI engines drew on when they answered your prompts, counted across every answer in the window. Reading them is free.</p>
 
                     <h3 id="tool-get-cited-domains"><code>get_cited_domains</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the websites the AI engines drew on for a brand&#x27;s prompts, rolled up by domain and most-cited first, counted across every answer in the window (not only the answers you fetched). Each domain has its type, whether it is the brand&#x27;s own site (owned), coverage of the brand elsewhere (earned) or another source, how many times it was cited, the share of answers that cited it, and the brands named alongside it. Without dates it covers all the history held; send start_date and end_date for a window, or run_id for one run. Reading it is free.</p>
+                    <p>The websites the engines drew on, most-cited first, with each domain&rsquo;s type (owned, earned or other), how often it was cited and its share of answers. Covers all history, or set <code>start_date</code> and <code>end_date</code>, or <code>run_id</code>. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -371,13 +377,13 @@
                             <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page: a whole number from 1 to 200. Leave it out for the default of 50.</td></tr>
                             <tr><td><code>run_id</code></td><td>string</td><td>No</td><td>Only the answers of this run, as returned by start_run or get_latest_run. Leave out the dates when you use it.</td></tr>
                             <tr><td><code>search</code></td><td>string</td><td>No</td><td>Only domains that contain this text.</td></tr>
-                            <tr><td><code>source_class</code></td><td>string</td><td>No</td><td>Only domains of this class: owned (the brand&#x27;s own site), earned (coverage of the brand elsewhere) or other_cited. One of: owned, earned, other_cited.</td></tr>
+                            <tr><td><code>source_class</code></td><td>string</td><td>No</td><td>Only domains of this class. One of: owned (the brand&rsquo;s own site), earned (coverage elsewhere), other_cited.</td></tr>
                             <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>Start of the window, YYYY-MM-DD.</td></tr>
                         </tbody>
                     </table>
 
                     <h3 id="tool-get-cited-urls"><code>get_cited_urls</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the pages the AI engines cited for a brand&#x27;s prompts, one row per URL and most-cited first, counted across every answer in the window (not only the answers you fetched). Each page has its URL, title and domain, the page and domain type, whether the domain is the brand&#x27;s own site (owned), coverage of the brand elsewhere (earned) or another source, how many times it was cited, the share of answers that cited it, and the brands named alongside it. Send source_domain to list only the pages of domains that get_cited_domains returned. Without dates it covers all the history held; send start_date and end_date for a window, or run_id for one run. Reading it is free.</p>
+                    <p>The pages the engines cited, most-cited first, with title, domain, type, how often each was cited and its share of answers. Set <code>source_domain</code> to list the pages of one domain. Covers all history, or set dates or <code>run_id</code>. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -387,7 +393,7 @@
                             <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page: a whole number from 1 to 200. Leave it out for the default of 50.</td></tr>
                             <tr><td><code>run_id</code></td><td>string</td><td>No</td><td>Only the answers of this run, as returned by start_run or get_latest_run. Leave out the dates when you use it.</td></tr>
                             <tr><td><code>search</code></td><td>string</td><td>No</td><td>Only pages whose URL or title contains this text.</td></tr>
-                            <tr><td><code>source_class</code></td><td>string</td><td>No</td><td>Only pages whose domain is of this class: owned (the brand&#x27;s own site), earned (coverage of the brand elsewhere) or other_cited. One of: owned, earned, other_cited.</td></tr>
+                            <tr><td><code>source_class</code></td><td>string</td><td>No</td><td>Only pages whose domain is of this class. One of: owned, earned, other_cited.</td></tr>
                             <tr><td><code>source_domain</code></td><td>array of string</td><td>No</td><td>Only the pages of these cited domains, as get_cited_domains returns them (for example g2.com). Up to 20.</td></tr>
                             <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>Start of the window, YYYY-MM-DD.</td></tr>
                         </tbody>
@@ -399,7 +405,7 @@
                     <p>Turn the gaps in the answers into content recommendations, and audit your site.</p>
 
                     <h3 id="tool-generate-content-recommendations"><code>generate_content_recommendations</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Generates content recommendations for a brand from the gaps found in its finished run&#x27;s answers: nothing starts them by itself, you ask. Ask the user how many of each kind they want, from 5 to 10: onsite_count (content for the brand&#x27;s own site) and earned_count (coverage on other sites). Exactly that many of each are delivered and billed per recommendation (get_cost_estimate prices it first). The brand needs a finished run with answers. It answers with a job; poll get_content_recommendation_job, then read the recommendations with list_content_recommendations. It can take up to a minute and a half.</p>
+                    <p>Generates content recommendations from the gaps in a finished run&rsquo;s answers. Choose how many of each kind, 5 to 10: <code>onsite_count</code> for your own site and <code>earned_count</code> for coverage on other sites. Billed per recommendation. It returns a job: poll <code>get_content_recommendation_job</code>, then read the results with <code>list_content_recommendations</code>.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -415,7 +421,7 @@
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&#x27;s website, e.g. acme.com. Only needed when you are signed in with your MoltMentions account and have more than one brand.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&rsquo;s website, such as acme.com. Only needed if your account has more than one brand.</td></tr>
                             <tr><td><code>run_id</code></td><td>string</td><td>Yes</td><td>The id returned by generate_content_recommendations.</td></tr>
                         </tbody>
                     </table>
@@ -432,7 +438,7 @@
                     </table>
 
                     <h3 id="tool-start-audit"><code>start_audit</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Starts an audit of the brand&#x27;s website (https://&lt;domain&gt;): how well AI crawlers can read and use the site, with a prioritised list of fixes. It audits the brand&#x27;s own site only; you cannot send it another address. It answers with an audit_id: poll get_audit until it has finished (it takes a few minutes), then read the fixes with get_audit_recommendations. If an audit is already running for the brand it answers audit_in_progress and nothing is charged; a brand on a plan that does not include the full audit is told so. Show the user what it costs (get_cost_estimate) and get a clear yes before calling it: it is paid, and every call starts a new audit.</p>
+                    <p>Audits the brand&rsquo;s own website for how well AI crawlers can read and use it, and lists what to fix first. It returns an <code>audit_id</code>: poll <code>get_audit</code> (a few minutes), then read the fixes with <code>get_audit_recommendations</code>. Every call starts a new paid audit.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -446,7 +452,7 @@
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&#x27;s website, e.g. acme.com. Only needed when you are signed in with your MoltMentions account and have more than one brand.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&rsquo;s website, such as acme.com. Only needed if your account has more than one brand.</td></tr>
                             <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
                             <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page: a whole number from 1 to 200. Leave it out for the default of 50.</td></tr>
                             <tr><td><code>sort</code></td><td>string</td><td>No</td><td>Sort by creation time, newest first by default. One of: created_at, -created_at.</td></tr>
@@ -459,7 +465,7 @@
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&#x27;s website, e.g. acme.com. Only needed when you are signed in with your MoltMentions account and have more than one brand.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&rsquo;s website, such as acme.com. Only needed if your account has more than one brand.</td></tr>
                             <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The audit&#x27;s id, as listed by list_audits.</td></tr>
                         </tbody>
                     </table>
@@ -469,7 +475,7 @@
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&#x27;s website, e.g. acme.com. Only needed when you are signed in with your MoltMentions account and have more than one brand.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>The brand&rsquo;s website, such as acme.com. Only needed if your account has more than one brand.</td></tr>
                             <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The audit&#x27;s id, as listed by list_audits.</td></tr>
                         </tbody>
                     </table>
@@ -509,11 +515,11 @@
                     <p>Plan an assessment, see where a brand stands and what a plan will cost before anything is charged. Reading them is free.</p>
 
                     <h3 id="tool-get-assessment-playbook"><code>get_assessment_playbook</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the step-by-step guide for turning a goal about a brand&#x27;s AI visibility into the right calls: what to ask the user and when, which tools to use in which order, which steps use the prepaid balance and need a yes first, how to keep the language right for the market, and how to present the result. Call it first for any goal such as auditing a brand, comparing it with competitors, finding the prompts or topics it loses, re-checking its visibility, or getting content ideas. Reading it is free.</p>
+                    <p>The step-by-step guide your assistant follows for a goal such as auditing a brand, comparing competitors or finding what it loses: which tools in which order, and which steps need your yes first. Reading it is free.</p>
                     <p>No parameters.</p>
 
                     <h3 id="tool-get-assessment-status"><code>get_assessment_status</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns where one brand stands for an AI-visibility assessment, in one free call: whether its profile, market and language are saved, how many prompts it has per topic and language, its latest run, and the prepaid balance available, plus a list of what is still missing (gaps). Read it before asking the user anything, so you only ask for what is missing. Reading it is free.</p>
+                    <p>Where a brand stands for an assessment, in one call: whether its profile, market and language are saved, prompts per topic and language, the latest run, the balance, and what is still missing. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -522,16 +528,16 @@
                     </table>
 
                     <h3 id="tool-get-cost-estimate"><code>get_cost_estimate</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Estimates what a plan will use from the prepaid balance before anything is done or charged, and says whether the available balance covers it. Describe each step by the tool you would call: enrich_brand_kit (optionally one step_id), add_prompts or generate_prompts (count of prompts), generate_prompts_for_topics or add_topics (count of topics), create_outline_briefs (count of briefs), generate_content_recommendations (onsite_count and earned_count, 5 to 10 each), start_run (the engines, and prompts: how many prompts each engine will be asked), start_audit, run_crawl_insights and run_page_audit. It returns the cost of each step and the total in millionths of a currency unit, the available balance, and whether it is enough. Reading it is free.</p>
+                    <p>Estimates what a plan will use from your balance before anything is charged, and says whether the balance covers it. Describe each step by the tool you would call. It returns the cost of each step and the total. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>items</code></td><td>array of object</td><td>Yes</td><td>The steps of the plan (1 to 10). Each step has a <code>tool</code> (required: one of enrich_brand_kit, add_prompts, generate_prompts, generate_prompts_for_topics, add_topics, generate_content_recommendations, create_outline_briefs, start_run, start_audit, run_crawl_insights, run_page_audit) and, depending on the tool: <code>count</code> (prompts, topics, or briefs 1 to 10), <code>onsite_count</code> and <code>earned_count</code> (5 to 10 each, generate_content_recommendations only), <code>step_id</code> (enrich_brand_kit only: details, buyers, competitors, personas or topics), <code>engines</code> and <code>prompts</code> (start_run only).</td></tr>
+                            <tr><td><code>items</code></td><td>array of object</td><td>Yes</td><td>The steps of the plan (1 to 10). Each step names a <code>tool</code> that uses your balance and the amounts it needs: <code>count</code> (prompts, topics or briefs, 1 to 10), <code>onsite_count</code> and <code>earned_count</code> (5 to 10 each), <code>step_id</code>, or <code>engines</code> and <code>prompts</code> for <code>start_run</code>.</td></tr>
                         </tbody>
                     </table>
 
                     <h3 id="tool-get-tool-dependencies"><code>get_tool_dependencies</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Shows which tools depend on which: for each tool its category, kind, whether it uses the prepaid balance, whether it runs as a job, the tools it needs first (each with the reason) and the tools that build on it. Call it when a goal needs more than one tool, to see what to use first and in which order. With a tool name it also returns run_first: every tool that can supply something that tool needs, deepest first; where two tools can supply the same value (for example get_brand_preferences or enrich_brand_kit), use whichever fits. run_first_billed lists the entries of run_first that spend credit: ask the user before running them, and skip any whose result you already have. Reading it is free.</p>
+                    <p>Shows which tools need which: each tool&rsquo;s kind, whether it uses your balance, and the tools to call first. With a tool name it also lists everything to run first. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -545,7 +551,7 @@
                     <p>Present the results as a dashboard. Your AI client fetches a template and a design guide, fills in the data and publishes the page. Reading them is free.</p>
 
                     <h3 id="tool-get-report-template"><code>get_report_template</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the template of the AI Visibility Report (the assessment), the one empty page every customer&#x27;s report is built from, in two parts because a tool result is cut off at about 60 thousand characters. Call it with part 1, then with part 2: the page is part 1 followed directly by part 2, character for character. Then fill only the data block and the title as the design guide says, and publish the result as an interactive artifact. Call get_report_design_guide for the rules. Part 2 ends with &lt;/html&gt;; if it does not, it was cut off: call this again. Reading it is free.</p>
+                    <p>The template of the AI Visibility Report, returned in two parts: call part 1, then part 2. Fill in the data block as the design guide says, then publish the page. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -554,11 +560,11 @@
                     </table>
 
                     <h3 id="tool-get-report-design-guide"><code>get_report_design_guide</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the design and UI rules for presenting an assessment as a clear dashboard built from the data you gathered: what to show and in what order, where each number comes from, how to explain every figure in plain words, how to build it as one self-contained page that works on a phone and in light and dark, and what to check before showing it. Read it when you are ready to present results. Reading it is free.</p>
+                    <p>The rules for presenting an assessment as a clear dashboard: what to show, where each number comes from and how to explain it in plain words. Reading it is free.</p>
                     <p>No parameters.</p>
 
                     <h3 id="tool-get-brand-logos"><code>get_brand_logos</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the small site icons (logos) of up to 20 websites as inline image addresses (data URIs), such as the brand, its competitors, the AI engines and the cited domains of a report. A report page cannot load images from the web, so paste each returned address into the page&#x27;s logo list as it is. A site with no icon is listed under not_found: leave its logo out. Reading it is free.</p>
+                    <p>The site icons of up to 20 websites as inline images, for a report page that cannot load images from the web. A site with no icon is listed under <code>not_found</code>. Reading it is free.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -603,8 +609,7 @@
                 
 
                 <div class="page-nav">
-                    <a href="../mcp/prompts.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Prompts</span></a>
-                    <a href="../mcp/changelog.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">MCP: Changelog</span><i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="../mcp/prompts" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Prompts</span></a>
                 </div>
 
                 <footer class="content-footer">

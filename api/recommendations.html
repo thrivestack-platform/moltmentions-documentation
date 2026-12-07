@@ -3,129 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Generate content recommendations from a finished run and read them.">
-    <script>
-        (function() {
-            try {
-                var saved = localStorage.getItem('theme') || 'dark';
-                document.documentElement.setAttribute('data-theme', saved);
-            } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
-    <title>Recommendations | MoltMentions Docs</title>
-    <link rel="canonical" href="https://docs.moltmentions.dev/api/recommendations.html">
-    <meta property="og:site_name" content="MoltMentions Docs">
-    <meta property="og:title" content="Recommendations | MoltMentions Docs">
-    <meta property="og:description" content="Generate content recommendations from a finished run and read them.">
-    <meta property="og:url" content="https://docs.moltmentions.dev/api/recommendations.html">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="../mcp/mcp.css">
+    <title>Moved | MoltMentions Docs</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://docs.moltmentions.dev/api/reference">
+    <meta http-equiv="refresh" content="0; url=reference#op-recommendations-content-list">
+    <script>location.replace('reference' + (location.hash || '#op-recommendations-content-list'));</script>
 </head>
 <body>
-    <nav class="top-nav">
-        <div class="nav-left">
-            <a href="../index.html" class="logo"></a>
-            <div class="search-bar">
-                <i class="fa-solid fa-search"></i>
-                <input type="text" placeholder="Search documentation... (Ctrl+K)">
-            </div>
-        </div>
-        <div class="nav-center"></div>
-        <div class="nav-right">
-            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                <i class="fa-solid fa-sun" id="theme-icon"></i>
-            </button>
-            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
-            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
-        </div>
-    </nav>
-
-    <div class="layout-container">
-        <aside class="left-sidebar" id="sidebar"></aside>
-        <div class="resizer" id="sidebar-resizer"></div>
-
-        <main class="main-content">
-            <div class="content-wrapper mcp-doc">
-                <div class="breadcrumbs">
-                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>API reference</span>
-                </div>
-                <header class="doc-page-header">
-                    <span class="doc-page-header-eyebrow">API reference</span>
-                    <h1 class="doc-page-title">Recommendations</h1>
-                    <p class="doc-page-description">
-                        Generate content recommendations from a finished run and read them.
-                    </p>
-                </header>
-
-                <section id="overview" class="content-section">
-                    <h2>How recommendations work</h2>
-
-                    <p>Recommendations turn a finished run into content fixes. A brand that has never been run has nothing to work from and answers <code>409 no_completed_run</code>. Start a run first.</p>
-                </section>
-                <section id="content" class="content-section">
-                    <h2>Content recommendations</h2>
-                    <h3 id="op-recommendations-content-generate"><span class="http-m http-post">POST</span> <code>/v1/recommendations/content/generate</code></h3>
-                    <p><strong>Generate content recommendations.</strong> <span class="bill bill-paid">Billed per call</span></p>
-                    <p>Times out after 1m30s.</p>
-                    <table class="params-table"><thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead><tbody>
-<tr><td><code>Idempotency-Key</code></td><td>header</td><td>Yes</td><td>A retry with the same key is answered from the stored response and charged once.</td></tr>
-</tbody></table>
-                    <p><strong>Returns 202.</strong> Counts of recommendations written. Read them with <code>GET /v1/recommendations/content</code>.</p>
-                    <h3 id="op-recommendations-content-job"><span class="http-m http-get">GET</span> <code>/v1/recommendations/content/jobs</code></h3>
-                    <p><strong>Status of a recommendations job.</strong> <span class="bill bill-free">Free</span></p>
-                    <table class="params-table"><thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead><tbody>
-<tr><td><code>brand_domain</code></td><td>query</td><td>No</td><td>The brand&#x27;s domain, as listed on the key.</td></tr>
-</tbody></table>
-                    <p><strong>Returns 200.</strong> The job.</p>
-                    <h3 id="op-recommendations-content-list"><span class="http-m http-get">GET</span> <code>/v1/recommendations/content</code></h3>
-                    <p><strong>List content recommendations.</strong> <span class="bill bill-free">Free</span></p>
-                    <table class="params-table"><thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead><tbody>
-<tr><td><code>brand_domain</code></td><td>query</td><td>No</td><td>The brand&#x27;s domain, as listed on the key.</td></tr>
-</tbody></table>
-                    <p><strong>Returns 200.</strong> The recommendations.</p>
-
-                </section>
-
-
-                <div class="page-nav">
-                    <a href="../api/metrics.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Metrics and sources</span></a>
-                    <a href="../api/audits.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Audits</span><i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-
-                <footer class="content-footer">
-                    <p>Was this page helpful?</p>
-                    <div class="feedback-btns">
-                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
-                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
-                    </div>
-                    <div class="footer-links">
-                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
-                    </div>
-                </footer>
-            </div>
-        </main>
-
-        <aside class="right-sidebar">
-            <div class="toc-container sticky-top">
-                <h4>On this page</h4>
-                <nav id="toc" class="toc-nav">
-                    <a href="#overview" class="toc-link active">How recommendations work</a>
-                    <a href="#content" class="toc-link">Content recommendations</a>
-                </nav>
-            </div>
-        </aside>
-    </div>
-
-    <script src="../script.js"></script>
-    <script src="../mcp/mcp.js"></script>
+    <p>The endpoints now live on one page. <a href="reference#op-recommendations-content-list">Open the API reference</a>.</p>
 </body>
 </html>

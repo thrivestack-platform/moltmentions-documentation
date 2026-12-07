@@ -15,11 +15,11 @@
         })();
     </script>
     <title>Authentication | MoltMentions Docs</title>
-    <link rel="canonical" href="https://docs.moltmentions.dev/get-started/authentication.html">
+    <link rel="canonical" href="https://docs.moltmentions.dev/get-started/authentication">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="Authentication | MoltMentions Docs">
     <meta property="og:description" content="How MoltMentions API keys work: create, send, rotate and revoke, and how MCP signs you in.">
-    <meta property="og:url" content="https://docs.moltmentions.dev/get-started/authentication.html">
+    <meta property="og:url" content="https://docs.moltmentions.dev/get-started/authentication">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <body>
     <nav class="top-nav">
         <div class="nav-left">
-            <a href="../index.html" class="logo"></a>
+            <a href="../" class="logo"></a>
             <div class="search-bar">
                 <i class="fa-solid fa-search"></i>
                 <input type="text" placeholder="Search documentation... (Ctrl+K)">
@@ -56,7 +56,7 @@
         <main class="main-content">
             <div class="content-wrapper mcp-doc">
                 <div class="breadcrumbs">
-                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Get started</span>
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Get started</span>
                 </div>
                 <header class="doc-page-header">
                     <span class="doc-page-header-eyebrow">Get started</span>
@@ -83,7 +83,7 @@
                     <p>Send the key as a bearer token:</p>
                     <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
-<pre><code>curl https://api.thrivestack.ai/v1/wallet/balance \
+<pre><code>curl https://api.moltmentions.dev/v1/wallet/balance \
   -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;</code></pre>
 </div>
                     <p>The <code>x-api-key</code> header also works. Never put a key in a URL or a query string. Both headers are removed from our logs.</p>
@@ -100,7 +100,7 @@
                 <section id="mcp-sign-in" class="content-section">
                     <h2>Signing in with MCP</h2>
 
-                    <p>The MCP server signs you in through your browser with OAuth. You do not paste a key into Claude. Clients that cannot open a browser can use a key instead. See <a href="../mcp/setup.html">MCP setup</a>.</p>
+                    <p>The MCP server signs you in through your browser with OAuth. You do not paste a key into Claude. Clients that cannot open a browser can use a key instead. See <a href="../mcp/setup">MCP setup</a>.</p>
                 </section>
                 <section id="keep-safe" class="content-section">
                     <h2>Keep keys safe</h2>
@@ -115,8 +115,8 @@
 
 
                 <div class="page-nav">
-                    <a href="../get-started/quickstart.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Quickstart</span></a>
-                    <a href="../get-started/billing.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Billing and balance</span><i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="../get-started/quickstart" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Quickstart</span></a>
+                    <a href="../get-started/billing" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Billing and balance</span><i class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
                 <footer class="content-footer">

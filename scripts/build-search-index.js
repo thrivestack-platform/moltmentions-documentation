@@ -35,8 +35,23 @@ function walkHtmlFiles(dir, files = []) {
     return files;
 }
 
+/** The public URL of a page: no .html, and a folder's index page is the folder ("api/"). The home page is "./". */
+function toCleanUrl(repoPath) {
+    if (repoPath === "404.html") return repoPath;
+    if (repoPath === "index.html") return "./";
+    if (repoPath.endsWith("/index.html")) return repoPath.slice(0, -"index.html".length);
+    return repoPath.replace(/\.html$/, "");
+}
+
+/** The file that serves a public URL (the reverse of toCleanUrl). */
+function toFilePath(cleanUrl) {
+    if (cleanUrl === "./") return "index.html";
+    if (cleanUrl.endsWith("/")) return `${cleanUrl}index.html`;
+    return cleanUrl.endsWith(".html") ? cleanUrl : `${cleanUrl}.html`;
+}
+
 function toRepoPath(absPath) {
-    return path.relative(REPO_ROOT, absPath).split(path.sep).join("/");
+    return toCleanUrl(path.relative(REPO_ROOT, absPath).split(path.sep).join("/"));
 }
 
 function stripTags(html) {
@@ -57,8 +72,9 @@ function slugifyIdPart(value) {
 
 function inferSection(pageUrl) {
     const page = pageUrl.split("#")[0];
-    if (page === "index.html" || page.startsWith("get-started/")) return "Get started";
+    if (page === "./" || page.startsWith("get-started/")) return "Get started";
     if (page.startsWith("api/")) return "API";
+    if (page === "mcp/changelog") return "Changelog";
     if (page.startsWith("mcp/")) return "MCP";
     return "Documentation";
 }
@@ -153,6 +169,8 @@ function buildEntriesFromHtml() {
     for (const absPath of htmlFiles.sort()) {
         const pageUrl = toRepoPath(absPath);
         const html = fs.readFileSync(absPath, "utf8");
+        // Redirect stubs (the old per-bucket API pages) are not worth searching.
+        if (/<meta\s+name="robots"\s+content="noindex"/i.test(html)) continue;
         const pageMeta = extractPageMeta(html);
         const sectionLabel = inferSection(pageUrl);
 
@@ -174,7 +192,7 @@ function buildEntriesFromHtml() {
             if (seenUrls.has(url)) continue;
             seenUrls.add(url);
 
-            const isPageWrapper = section.id === path.basename(pageUrl, ".html").replace(/_/g, "-") ||
+            const isPageWrapper = section.id === path.basename(pageUrl).replace(/_/g, "-") ||
                 section.heading.toLowerCase() === pageMeta.title.toLowerCase();
 
             entries.push({
@@ -195,7 +213,39 @@ function buildEntriesFromHtml() {
         }
     }
 
-    return entries;
+    return entries.concat(buildReferenceEntries(seenUrls));
+}
+
+/** The API reference renders in the browser, so its endpoints are read from the data file it renders. */
+const REFERENCE_PAGE = "api/reference";
+const REFERENCE_DATA = path.join(REPO_ROOT, "api", "reference-data.js");
+
+function loadReferenceEndpoints() {
+    if (!fs.existsSync(REFERENCE_DATA)) return [];
+    const source = fs.readFileSync(REFERENCE_DATA, "utf8");
+    const start = source.indexOf("{");
+    const end = source.lastIndexOf("}");
+    if (start < 0 || end < start) return [];
+    return JSON.parse(source.slice(start, end + 1)).endpoints || [];
+}
+
+function buildReferenceEntries(seenUrls) {
+    return loadReferenceEndpoints()
+        .map((ep) => ({
+            id: makeId(`${REFERENCE_PAGE}#${ep.id}`, ep.title),
+            title: ep.title,
+            url: `${REFERENCE_PAGE}#${ep.id}`,
+            section: "API",
+            description: `${ep.method} ${ep.path}. ${ep.description}`,
+            keywords: buildKeywords([ep.route, ep.path, ep.tool, ep.resource, ep.label, ep.title]),
+            deprecated: false
+        }))
+        .filter((entry) => !seenUrls.has(entry.url) && seenUrls.add(entry.url));
+}
+
+function anchorExists(pageUrl, hash, html) {
+    if (html.includes(`id="${hash}"`) || html.includes(`id='${hash}'`)) return true;
+    return pageUrl === REFERENCE_PAGE && loadReferenceEndpoints().some((ep) => ep.id === hash);
 }
 
 function loadExistingIndex() {
@@ -274,7 +324,7 @@ function validateIndex(entries) {
         }
 
         const pageUrl = entry.url.split("#")[0];
-        const pagePath = path.join(REPO_ROOT, pageUrl);
+        const pagePath = path.join(REPO_ROOT, toFilePath(pageUrl));
         if (!entry.deprecated && !fs.existsSync(pagePath)) {
             errors.push(`Missing HTML file for active entry: ${entry.url}`);
         }
@@ -282,7 +332,7 @@ function validateIndex(entries) {
         if (!entry.deprecated && entry.url.includes("#")) {
             const hash = entry.url.split("#")[1];
             const html = fs.readFileSync(pagePath, "utf8");
-            if (!html.includes(`id="${hash}"`) && !html.includes(`id='${hash}'`)) {
+            if (!anchorExists(pageUrl, hash, html)) {
                 errors.push(`Missing section anchor #${hash} in ${pageUrl}`);
             }
         }

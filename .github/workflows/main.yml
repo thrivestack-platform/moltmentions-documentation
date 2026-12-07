@@ -40,6 +40,21 @@ jobs:
       run: |
         aws s3 sync ./ s3://${{ secrets.PROD_AWS_S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "README.md"
 
+    # The site is linked without .html ("/api/reference", "/api/"). S3 and CloudFront do not map those to the
+    # files, so each page is also stored under its clean key. Runs after the sync because --delete removes
+    # keys that are not files in the repo. The .html files stay, so old links keep working.
+    - name: Publish clean URLs (no .html)
+      run: |
+        find . -name '*.html' -not -path './.git/*' -not -path './.github/*' ! -name '404.html' ! -path './index.html' | while read -r f; do
+          p="${f#./}"
+          case "$p" in
+            */index.html) key="${p%index.html}" ;;
+            *) key="${p%.html}" ;;
+          esac
+          aws s3api put-object --bucket "${{ secrets.PROD_AWS_S3_BUCKET_NAME }}" --key "$key" --body "$f" --content-type "text/html; charset=utf-8" > /dev/null
+          echo "Published /$key"
+        done
+
     - name: Invalidate CloudFront Stale Distribution
       run: |
         distribution_id="E14Q80CH480924"

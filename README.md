@@ -18,10 +18,14 @@ Source of https://docs.moltmentions.dev. A static HTML site: no build step, no f
 ## Local preview
 
 ```bash
-python3 -m http.server 8080
+npx serve -l 8080 .
 ```
 
-Open http://localhost:8080. A new page needs an entry in `DOCS_TREE` in `script.js`.
+Open http://localhost:8080. Links have no `.html` ("/api/reference", "/api/"), so use a server that maps them, such as `npx serve` above. `python3 -m http.server` and VS Code Live Server only serve files that exist and show "Cannot GET". A new page needs an entry in `SECTIONS` in `script.js`.
+
+## Clean URLs
+
+Pages are linked without `.html`, and a folder's index page is the folder (`api/index.html` is `/api/`). In the repo the files keep their names. On deploy, the workflow also stores each page under its clean key, with a `text/html` type, so the clean URL works on S3 and CloudFront without an edge rule. Write links as `reference#op-runs-start` or `../get-started/billing`, never with `.html`. Canonical and `og:url` tags use the clean form.
 
 ## Deploy
 
@@ -31,7 +35,7 @@ Repository secrets: `PROD_AWS_ACCESS_KEY_ID`, `PROD_AWS_SECRET_ACCESS_KEY`, `PRO
 
 ## Facts that must stay true
 
-- MCP URL: `https://api.app.thrivestack.ai/moltmentions/mcp`. API base: `https://api.thrivestack.ai/v1`.
+- MCP URL: `https://api.app.thrivestack.ai/moltmentions/mcp`. API base: `https://api.moltmentions.dev/v1`.
 - Do not hard-code prices, except the minimum top-up. Link to https://moltmentions.dev/pricing.
 - The tools page lists the tools the server registers. Update it, and the changelog, with every release.
 - Brand rules: see the MoltMentions brand guidelines (no em dashes, "MoltMentions" as one word, "$1" only as "$1 credits to start").

@@ -15,11 +15,11 @@
         })();
     </script>
     <title>API Overview | MoltMentions Docs</title>
-    <link rel="canonical" href="https://docs.moltmentions.dev/api/index.html">
+    <link rel="canonical" href="https://docs.moltmentions.dev/api/">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="API Overview | MoltMentions Docs">
     <meta property="og:description" content="Base URL, response shape, pagination, jobs, idempotency and errors for the MoltMentions API.">
-    <meta property="og:url" content="https://docs.moltmentions.dev/api/index.html">
+    <meta property="og:url" content="https://docs.moltmentions.dev/api/">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -33,7 +33,7 @@
 <body>
     <nav class="top-nav">
         <div class="nav-left">
-            <a href="../index.html" class="logo"></a>
+            <a href="../" class="logo"></a>
             <div class="search-bar">
                 <i class="fa-solid fa-search"></i>
                 <input type="text" placeholder="Search documentation... (Ctrl+K)">
@@ -56,7 +56,7 @@
         <main class="main-content">
             <div class="content-wrapper mcp-doc">
                 <div class="breadcrumbs">
-                    <a href="../index.html">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>API reference</span>
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>API reference</span>
                 </div>
                 <header class="doc-page-header">
                     <span class="doc-page-header-eyebrow">API reference</span>
@@ -69,15 +69,21 @@
                 <section id="base" class="content-section">
                     <h2>Base URL and format</h2>
 
-                    <p>Every route is under <code>https://api.thrivestack.ai/v1</code>. Requests and responses are JSON. Send <code>Content-Type: application/json</code> on every call with a body.</p>
+                    <p>Every route is under <code>https://api.moltmentions.dev/v1</code>. Requests and responses are JSON. Send <code>Content-Type: application/json</code> on every call with a body.</p>
                     <blockquote class="note-callout"><i class="fa-solid fa-flask" style="margin-right: 4px;"></i>The API is in early access. Routes, limits and prices can change while it is. The <a href="https://moltmentions.dev/pricing" target="_blank" rel="noopener noreferrer">pricing page</a> always shows the current prices.</blockquote>
                     <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
-<pre><code>curl https://api.thrivestack.ai/v1/wallet/balance \
+<pre><code>curl https://api.moltmentions.dev/v1/wallet/balance \
   -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;</code></pre>
 </div>
                 </section>
-                <section id="envelope" class="content-section">
+                                <section id="organised" class="content-section">
+                    <h2>How the API is organised</h2>
+
+                    <p>Routes are grouped into seven areas: Answers, Analytics, Actions, Articles, Attribution, Automate and Account. Each area holds resources, and each route is one operation on one resource. The sidebar follows the same grouping. Articles, Attribution and Automate have no public routes yet.</p>
+                    <p>Some routes read what another produced, such as answers after a run. <a href="../concepts/capabilities">API capabilities</a> lists every operation and what each one needs.</p>
+                </section>
+<section id="envelope" class="content-section">
                     <h2>Response shape</h2>
 
                     <p>Every success response has the same envelope. A single result and a list differ only by <code>data</code> being an object or an array.</p>
@@ -116,9 +122,9 @@
 
                     <p>Work that takes a while answers <code>202 Accepted</code> with an id and a status URL. Poll the status URL until the status is a finished one. A refused or failed start is never charged.</p>
                     <table class="params-table"><thead><tr><th>Start</th><th>Poll</th></tr></thead><tbody>
-<tr><td><a href="runs.html#op-runs-start"><code>POST /v1/runs</code></a></td><td><a href="runs.html#op-runs-get"><code>GET /v1/runs/{id}</code></a></td></tr>
-<tr><td><a href="audits.html#op-audits-create"><code>POST /v1/audits</code></a></td><td><a href="audits.html#op-audits-get"><code>GET /v1/audits/{id}</code></a></td></tr>
-<tr><td><a href="recommendations.html#op-recommendations-content-generate"><code>POST /v1/recommendations/content/generate</code></a></td><td><a href="recommendations.html#op-recommendations-content-job"><code>GET /v1/recommendations/content/jobs</code></a></td></tr>
+<tr><td><a href="reference#op-runs-start"><code>POST /v1/runs</code></a></td><td><a href="reference#op-runs-get"><code>GET /v1/runs/{id}</code></a></td></tr>
+<tr><td><a href="reference#op-audits-create"><code>POST /v1/audits</code></a></td><td><a href="reference#op-audits-get"><code>GET /v1/audits/{id}</code></a></td></tr>
+<tr><td><a href="reference#op-recommendations-content-generate"><code>POST /v1/recommendations/content/generate</code></a></td><td><a href="reference#op-recommendations-content-job"><code>GET /v1/recommendations/content/jobs</code></a></td></tr>
 </tbody></table>
                 </section>
                 <section id="idempotency" class="content-section">
@@ -145,7 +151,7 @@
                     <table class="params-table"><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>400</code></td><td>Malformed or invalid input. <code>param</code> names the field.</td></tr>
 <tr><td><code>401</code></td><td>No key, or a key that is unknown, expired or revoked.</td></tr>
-<tr><td><code>402</code></td><td>Not enough credit or another billing block. The message says what the call costs. Nothing was charged. See <a href="../get-started/billing.html">Billing and balance</a>.</td></tr>
+<tr><td><code>402</code></td><td>Not enough credit or another billing block. The message says what the call costs. Nothing was charged. See <a href="../get-started/billing">Billing and balance</a>.</td></tr>
 <tr><td><code>403</code></td><td>The key may not use that brand.</td></tr>
 <tr><td><code>409</code></td><td>The brand is not in a state where the call can go ahead, such as <code>run_in_progress</code>, <code>brand_kit_not_ready</code> or <code>prompts_not_ready</code>. Nothing was charged.</td></tr>
 <tr><td><code>429</code></td><td>Too many requests. Wait <code>Retry-After</code> seconds.</td></tr>
@@ -157,20 +163,20 @@
 
                     <p>Routes are grouped by what you are doing. Each group has its own page with parameters and examples.</p>
                     <table class="params-table"><thead><tr><th>Group</th><th>Routes</th></tr></thead><tbody>
-<tr><td><a href="brand.html">Brand</a></td><td>Build and read the brand profile</td></tr>
-<tr><td><a href="prompts.html">Prompts</a></td><td>Generate, save, list and tag the prompts you track</td></tr>
-<tr><td><a href="runs.html">Runs and answers</a></td><td>Measure the prompts on AI engines, read answers</td></tr>
-<tr><td><a href="metrics.html">Metrics and sources</a></td><td>Mention and citation rates, cited domains and URLs</td></tr>
-<tr><td><a href="recommendations.html">Recommendations</a></td><td>Content fixes from a finished run</td></tr>
-<tr><td><a href="audits.html">Audits</a></td><td>Check one site for AI readiness</td></tr>
-<tr><td><a href="wallet.html">Wallet</a></td><td>Balance, quote, ledger, usage and top-up</td></tr>
+<tr><td><a href="reference#op-brand-kit-enrich">Brand</a></td><td>Build and read the brand profile</td></tr>
+<tr><td><a href="reference#op-prompts-list">Prompts</a></td><td>Generate, save, list and tag the prompts you track</td></tr>
+<tr><td><a href="reference#op-runs-start">Runs and answers</a></td><td>Measure the prompts on AI engines, read answers</td></tr>
+<tr><td><a href="reference#op-prompts-metrics">Metrics and sources</a></td><td>Mention and citation rates, cited domains and URLs</td></tr>
+<tr><td><a href="reference#op-recommendations-content-list">Recommendations</a></td><td>Content fixes from a finished run</td></tr>
+<tr><td><a href="reference#op-audits-create">Audits</a></td><td>Check one site for AI readiness</td></tr>
+<tr><td><a href="reference#op-wallet-balance">Wallet</a></td><td>Balance, quote, ledger, usage and top-up</td></tr>
 </tbody></table>
                 </section>
 
 
                 <div class="page-nav">
-                    <a href="../get-started/billing.html" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Billing and balance</span></a>
-                    <a href="../api/brand.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Brand</span><i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="../get-started/billing" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">Billing and balance</span></a>
+                    <a href="reference#op-brand-kit-enrich" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Brand</span><i class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
                 <footer class="content-footer">
@@ -191,6 +197,7 @@
                 <h4>On this page</h4>
                 <nav id="toc" class="toc-nav">
                     <a href="#base" class="toc-link active">Base URL and format</a>
+                    <a href="#organised" class="toc-link">How the API is organised</a>
                     <a href="#envelope" class="toc-link">Response shape</a>
                     <a href="#pagination" class="toc-link">Pagination</a>
                     <a href="#jobs" class="toc-link">Jobs: runs, audits and recommendations</a>

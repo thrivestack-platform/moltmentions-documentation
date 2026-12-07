@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090B">
     <meta name="description" content="Guides and reference for the MoltMentions AI search API and MCP server.">
     <script>
         (function() {
@@ -14,7 +15,7 @@
             }
         })();
     </script>
-    <title>Documentation | MoltMentions Docs</title>
+    <title>MoltMentions Docs | Build with the AI search API</title>
     <link rel="canonical" href="https://docs.moltmentions.dev/">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="Documentation | MoltMentions Docs">
@@ -31,165 +32,204 @@
     <link rel="stylesheet" href="mcp/mcp.css">
 </head>
 <body>
-    <nav class="top-nav">
-        <div class="nav-left">
-            <a href="index.html" class="logo"></a>
-            <div class="search-bar">
-                <i class="fa-solid fa-search"></i>
-                <input type="text" placeholder="Search documentation... (Ctrl+K)">
-            </div>
-        </div>
-        <div class="nav-center"></div>
-        <div class="nav-right">
-            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                <i class="fa-solid fa-sun" id="theme-icon"></i>
-            </button>
-            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
-            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
-        </div>
-    </nav>
+    <nav class="top-nav" aria-label="Site"></nav>
 
-    <div class="layout-container">
-        <aside class="left-sidebar" id="sidebar"></aside>
-        <div class="resizer" id="sidebar-resizer"></div>
-
-        <main class="main-content">
-            <div class="content-wrapper mcp-doc">
-                <div class="breadcrumbs">
-                    <span>Documentation</span>
+    <main class="home">
+        <div class="hm-wrap">
+            <section class="hm-hero" aria-labelledby="hero-title">
+                <svg class="hm-molt" viewBox="0 0 720 560" aria-hidden="true" focusable="false"><g class="grid"><path d="M0 0 H640"/><path d="M0 40 H618"/><path d="M0 80 H596"/><path d="M0 120 H532"/><path d="M0 160 H510"/><path d="M0 200 H488"/><path d="M0 240 H424"/><path d="M0 280 H402"/><path d="M0 320 H380"/><path d="M0 360 H316"/><path d="M0 400 H294"/><path d="M0 440 H272"/><path d="M0 480 H208"/><path d="M0 520 H186"/><path d="M0 0 V520"/><path d="M40 0 V516"/><path d="M80 0 V512"/><path d="M120 0 V508"/><path d="M160 0 V432"/><path d="M200 0 V428"/><path d="M240 0 V424"/><path d="M280 0 V420"/><path d="M320 0 V344"/><path d="M360 0 V340"/><path d="M400 0 V336"/><path d="M440 0 V332"/><path d="M480 0 V256"/><path d="M520 0 V252"/><path d="M560 0 V248"/><path d="M600 0 V244"/><path d="M640 0 V168"/><path d="M680 0 V164"/></g><path class="shard" d="M503 64 L461 96 L437 64 Z"/><path class="shard" d="M503 64 L527 22"/><path class="shard" d="M565 136 L521 144 L521 116 Z"/><path class="shard" d="M565 136 L582 94"/><path class="shard" d="M627 71 L590 67 L601 44 Z"/><path class="shard" d="M627 71 L639 29"/><path class="shard" d="M536 206 L498 252 L460 220 Z"/><path class="shard" d="M536 206 L562 164"/><path class="shard" d="M619 265 L571 278 L566 246 Z"/><path class="shard" d="M619 265 L640 218"/><path class="shard" d="M665 182 L652 204 L632 193 Z"/><path class="shard" d="M665 182 L675 165"/><path class="shard" d="M456 338 L409 344 L411 314 Z"/><path class="shard" d="M456 338 L474 291"/><path class="shard" d="M596 376 L548 407 L526 372 Z"/><path class="shard" d="M596 376 L621 330"/><path class="shard" d="M657 348 L623 348 L629 327 Z"/><path class="shard" d="M657 348 L669 312"/><path class="shard" d="M383 424 L356 449 L336 428 Z"/><path class="shard" d="M383 424 L399 396"/><path class="shard" d="M509 476 L460 488 L457 455 Z"/><path class="shard" d="M509 476 L529 428"/></svg>
+                <div class="hm-intro">
+                    <div>
+                        <span class="hm-eyebrow"><b>Docs</b> / the AI search API and MCP server</span>
+                        <h1 class="hm-title" id="hero-title"><span>The<span class="ins"><span class="ins__w">best</span></span>AI search API</span> <span>for Brand Visibility, Ads &amp; Attribution.</span></h1>
+                        <p class="hm-lede">Ask ChatGPT, Gemini and the other AI engines the questions your buyers ask. Get every answer back with the brands named, the sources cited and the date. Call it from code, or ask Claude.</p>
+                        <div class="hm-cta">
+                            <a class="btn-hero" href="https://app.thrivestack.ai/auth/moltmentions/sign-up" target="_blank" rel="noopener noreferrer">Get API key</a>
+                            <a class="btn-ghost" href="api/reference">Browse the endpoints</a>
+                        </div>
+                        <div class="hm-urls">
+                            <div class="hm-url">
+                                <span class="hm-url__label">API</span>
+                                <code>https://api.moltmentions.dev/v1</code>
+                                <button type="button" class="copy-chip" data-copy="https://api.moltmentions.dev/v1" aria-label="Copy the API base URL"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                            <div class="hm-url">
+                                <span class="hm-url__label">MCP</span>
+                                <code>https://api.app.thrivestack.ai/moltmentions/mcp</code>
+                                <button type="button" class="copy-chip" data-copy="https://api.app.thrivestack.ai/moltmentions/mcp" aria-label="Copy the MCP server URL"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hm-first">
+                        <p class="hm-first__label"><span>Your first call</span><span><b>GET</b> /v1/wallet/balance</span></p>
+                        <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl https://api.moltmentions.dev/v1/wallet/balance \
+  -H 'Authorization: Bearer tsk_live_YOUR_KEY'</code></pre>
+</div>
+                        <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Response</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;data&quot;: {
+    &quot;credit&quot;: {
+      &quot;balance_micros&quot;: 22290000,
+      &quot;available_micros&quot;: 21290000
+    },
+    &quot;status&quot;: &quot;active&quot;
+  },
+  &quot;meta&quot;: {
+    &quot;request_id&quot;: &quot;req_5b19c2e7a1&quot;,
+    &quot;cost&quot;: { &quot;amount&quot;: &quot;0.000000&quot;, &quot;state&quot;: &quot;charged&quot; }
+  }
+}</code></pre>
+</div>
+                        <p>Checking your balance is free, and it proves your key works. <a href="get-started/quickstart">Get a key and run it</a>, or <a href="mcp/setup">connect Claude</a> and skip the code.</p>
+                    </div>
                 </div>
-                <header class="doc-page-header">
-                    <span class="doc-page-header-eyebrow">MoltMentions</span>
-                    <h1 class="doc-page-title">MoltMentions documentation</h1>
-                    <p class="doc-page-description">
-                        Guides and reference for the MoltMentions AI search API and MCP server.
-                    </p>
-                </header>
+            </section>
 
-                <section id="overview" class="content-section">
-                    <h2>Overview</h2>
+            <div class="hm-engines" aria-label="Engines MoltMentions asks">
+                <span class="hm-engines__label">Asks</span>
+                <span class="hm-engine"><span class="mark" style="--mark:url('assets/logos/openai.svg')" aria-hidden="true"></span>ChatGPT</span>
+                <span class="hm-engine"><span class="mark" style="--mark:url('assets/logos/gemini.svg');--mark-color:#6c8ef5" aria-hidden="true"></span>Gemini</span>
+                <span class="hm-engine"><span class="mark" style="--mark:url('assets/logos/meta.svg');--mark-color:#0866ff" aria-hidden="true"></span>Meta AI</span>
+                <span class="hm-engine"><span class="mark" style="--mark:url('assets/logos/google.svg');--mark-color:#4285f4" aria-hidden="true"></span>Google AI Overview, AI Mode, Search and News</span>
+                <span class="hm-engine"><span class="mark" style="--mark:url('assets/logos/bing.svg');--mark-color:#12a7a3" aria-hidden="true"></span>Bing AI Mode and Search</span>
+            </div>
 
-                    <p class="lede">MoltMentions is the AI search API from ThriveStack. It returns what ChatGPT, Google AI Mode, AI Overviews, Gemini and other AI engines say about a brand: which brands they name, which sources they cite, and when. Pay as you go from $1 credits to start. No monthly fee.</p>
-                    <div class="mcp-cta">
-                        <a class="mcp-btn primary" href="get-started/quickstart.html">Make your first call <i class="fa-solid fa-arrow-right"></i></a>
-                        <a class="mcp-btn" href="mcp/setup.html">Connect Claude</a>
-                        <a class="mcp-btn" href="https://app.thrivestack.ai/auth/moltmentions/sign-up" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <section class="hm-section" aria-labelledby="ways-title">
+                <p class="hm-kicker">Three ways in</p>
+                <h2 class="hm-h2" id="ways-title">Same answers, whichever door you use</h2>
+                <p class="hm-sub">Every route returns one response shape, whatever engine answered. Pick the one that fits how you work.</p>
+                <div class="ways">
+                    <div class="way">
+                        <span class="way__n">01</span>
+                        <h3 class="way__t">REST API</h3>
+                        <p class="way__p">Start a run on the engines you choose, then read the answers, citations and visibility per prompt.</p>
+                        <code class="way__code">POST /v1/runs</code>
+                        <a class="way__go" href="api/reference#op-runs-start">Open the endpoint<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
-                </section>
-                <section id="ways-in" class="content-section">
-                    <h2>Three ways in</h2>
-
-                    <p class="section-sub">They all use the same account, the same balance and the same data.</p>
-                    <div class="mcp-feature-grid">
-<div class="mcp-feature">
-<div class="mcp-feature-icon "><i class="fa-solid fa-plug"></i></div>
-<h3>Ask Claude (MCP)</h3>
-<p>Add one URL to Claude, Claude Code, Cursor or any MCP tool and ask in plain language. Claude is your interface. <a href="mcp/introduction.html">MCP docs</a>.</p>
-</div>
-<div class="mcp-feature">
-<div class="mcp-feature-icon purple"><i class="fa-solid fa-code"></i></div>
-<h3>Call the API</h3>
-<p>Send HTTPS requests with a key. Build MoltMentions into your own tool, report or workflow. <a href="api/index.html">API reference</a>.</p>
-</div>
-<div class="mcp-feature">
-<div class="mcp-feature-icon green"><i class="fa-solid fa-chart-line"></i></div>
-<h3>Use the monitor (optional)</h3>
-<p>ThriveStack citedby is the Monitor app, if you want a dashboard that tracks a prompt set over time. You do not need it.</p>
-</div>
+                    <div class="way">
+                        <span class="way__n">02</span>
+                        <h3 class="way__t">MCP server</h3>
+                        <p class="way__p">Add one URL to Claude, Cursor or VS Code. Your AI agent gets every tool and signs in with OAuth.</p>
+                        <code class="way__code">claude mcp add moltmentions</code>
+                        <a class="way__go" href="mcp/setup">Connect your tool<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
-                </section>
-                <section id="what-you-get" class="content-section">
-                    <h2>What you get</h2>
-
-                    <div class="mcp-feature-grid">
-<div class="mcp-feature">
-<div class="mcp-feature-icon "><i class="fa-solid fa-id-card"></i></div>
-<h3>A brand profile</h3>
-<p>Built from a website: what the brand sells, who buys, who competes and which topics matter.</p>
-</div>
-<div class="mcp-feature">
-<div class="mcp-feature-icon purple"><i class="fa-solid fa-pen-to-square"></i></div>
-<h3>Prompts that buyers ask</h3>
-<p>Generate the questions your buyers type into AI engines, in their market and language.</p>
-</div>
-<div class="mcp-feature">
-<div class="mcp-feature-icon orange"><i class="fa-solid fa-comments"></i></div>
-<h3>The answers, parsed</h3>
-<p>Brands named and sources cited, already extracted. No parser to write.</p>
-</div>
-<div class="mcp-feature">
-<div class="mcp-feature-icon green"><i class="fa-solid fa-link"></i></div>
-<h3>Cited sources</h3>
-<p>The domains and the exact pages the engines lean on, so you know where to earn a mention.</p>
-</div>
-<div class="mcp-feature">
-<div class="mcp-feature-icon "><i class="fa-solid fa-lightbulb"></i></div>
-<h3>Fixes</h3>
-<p>Content recommendations from a finished run, and page audits for AI readiness.</p>
-</div>
-<div class="mcp-feature">
-<div class="mcp-feature-icon purple"><i class="fa-solid fa-wallet"></i></div>
-<h3>A prepaid balance</h3>
-<p>Pay for the answers you pull. See the cost of every call before and after.</p>
-</div>
+                    <div class="way">
+                        <span class="way__n">03</span>
+                        <h3 class="way__t">Ask Claude</h3>
+                        <p class="way__p">No code. Connect once, then ask in plain language and let Claude run the audit.</p>
+                        <code class="way__code">&ldquo;Why isn&rsquo;t ChatGPT citing us?&rdquo;</code>
+                        <a class="way__go" href="mcp/use-cases">See what to ask<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
-                </section>
-                <section id="how-it-works" class="content-section">
-                    <h2>How a brand check works</h2>
-
-                    <ol class="mcp-steps">
-                        <li class="mcp-step"><h3>Set up the brand</h3><p>Build the brand profile from the website and save your edits.</p></li>
-                        <li class="mcp-step"><h3>Write the prompts</h3><p>Generate prompts for the topics that matter, keep the ones you want.</p></li>
-                        <li class="mcp-step"><h3>Run them</h3><p>Choose the AI engines. Every prompt is asked on every engine.</p></li>
-                        <li class="mcp-step"><h3>Read the result</h3><p>Mention and citation rates, who wins instead, the sources, and what to fix.</p></li>
-                    </ol>
-                    <p>In Claude, one request does all four, and asks you before it spends anything. Try: &ldquo;Run an AI visibility assessment for acme.com.&rdquo;</p>
-                </section>
-                <section id="where-next" class="content-section">
-                    <h2>Where to go next</h2>
-
-                    <table class="params-table"><thead><tr><th>If you want to</th><th>Go to</th></tr></thead><tbody>
-<tr><td>Make a first API call</td><td><a href="get-started/quickstart.html">Quickstart</a></td></tr>
-<tr><td>Understand keys</td><td><a href="get-started/authentication.html">Authentication</a></td></tr>
-<tr><td>Know what you will pay</td><td><a href="get-started/billing.html">Billing and balance</a></td></tr>
-<tr><td>Use Claude or another assistant</td><td><a href="mcp/setup.html">MCP setup</a></td></tr>
-<tr><td>See what to ask</td><td><a href="mcp/use-cases.html">MCP use cases</a> and <a href="mcp/prompts.html">prompts</a></td></tr>
-</tbody></table>
-                </section>
-
-
-                <div class="page-nav">
-                    <a href="get-started/quickstart.html" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Quickstart</span><i class="fa-solid fa-arrow-right"></i></a>
                 </div>
+            </section>
 
-                <footer class="content-footer">
-                    <p>Was this page helpful?</p>
-                    <div class="feedback-btns">
-                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
-                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+            <section class="hm-section" aria-labelledby="connect-title">
+                <p class="hm-kicker">Connect</p>
+                <h2 class="hm-h2" id="connect-title">Put it in your AI tool in a minute</h2>
+                <p class="hm-sub">Sign in with OAuth. There is no key to paste. Pick your tool.</p>
+                <div class="sc" data-sc-tabs>
+                    <div class="sc__head">
+                        <h3 class="sc__title">Set up the MoltMentions MCP server</h3>
+                        <p class="sc__sub">Sign in with OAuth. No key to paste.</p>
                     </div>
-                    <div class="footer-links">
-                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                    <div class="sc__tabs" role="tablist" aria-label="Choose your AI tool">
+<button type="button" class="sc__tab" role="tab" id="sc-tab-claude" aria-controls="sc-claude" aria-selected="true"><span class="mark" style="--mark:url('assets/logos/claude.svg');--mark-color:#d97757" aria-hidden="true"></span><span>Claude</span><small>Custom connector</small></button>
+<button type="button" class="sc__tab" role="tab" id="sc-tab-claude-code" aria-controls="sc-claude-code" aria-selected="false"><span class="mark" style="--mark:url('assets/logos/claude.svg');--mark-color:#d97757" aria-hidden="true"></span><span>Claude Code</span><small>One command</small></button>
+<button type="button" class="sc__tab" role="tab" id="sc-tab-cursor" aria-controls="sc-cursor" aria-selected="false"><span class="mark" style="--mark:url('assets/logos/cursor.svg')" aria-hidden="true"></span><span>Cursor</span><small>Paste config</small></button>
+<button type="button" class="sc__tab" role="tab" id="sc-tab-vscode" aria-controls="sc-vscode" aria-selected="false"><span class="mark" style="--mark:url('assets/logos/vscode.svg');--mark-color:#2f8fd8" aria-hidden="true"></span><span>VS Code</span><small>Paste config</small></button>
                     </div>
-                </footer>
-            </div>
-        </main>
+<div class="sc__panel" role="tabpanel" id="sc-claude" aria-labelledby="sc-tab-claude">
+<p>MoltMentions isn&rsquo;t in Claude&rsquo;s connector directory, so add it as a custom connector. In Claude, click <strong>+</strong> in the message box, choose <strong>Add connector</strong>, then <strong>Add custom connector</strong>, and enter this server URL. Claude opens MoltMentions so you can sign in and allow access.</p>
+<div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Server URL</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>https://api.app.thrivestack.ai/moltmentions/mcp</code></pre>
+</div>
+<p class="sc__more"><a href="mcp/setup#client-claude">Full guide for Claude</a>, including setup with an API key.</p>
+</div>
+<div class="sc__panel" role="tabpanel" id="sc-claude-code" aria-labelledby="sc-tab-claude-code" hidden>
+<p>Run this once. Then start <code>claude</code>, run <code>/mcp</code>, and select <code>moltmentions</code> to sign in and allow access.</p>
+<div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;</code></pre>
+</div>
+<p class="sc__more"><a href="mcp/setup#client-claude-code">Full guide for Claude Code</a>, including setup with an API key.</p>
+</div>
+<div class="sc__panel" role="tabpanel" id="sc-cursor" aria-labelledby="sc-tab-cursor" hidden>
+<p>Go to <strong>Cursor Settings</strong>, then <strong>Tools &amp; Integrations</strong>, then <strong>MCP</strong>. Click <strong>Add Custom MCP</strong> and paste this. When Cursor shows <code>moltmentions</code> as needing login, click <strong>Connect</strong>.</p>
+<div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">JSON</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;
+    }
+  }
+}</code></pre>
+</div>
+<p class="sc__more"><a href="mcp/setup#client-cursor">Full guide for Cursor</a>, including setup with an API key.</p>
+</div>
+<div class="sc__panel" role="tabpanel" id="sc-vscode" aria-labelledby="sc-tab-vscode" hidden>
+<p>Create <code>.vscode/mcp.json</code> in your project, or run <strong>MCP: Open User Configuration</strong>, and paste this. Start the server from the editor and sign in when prompted.</p>
+<div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">.vscode/mcp.json</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;servers&quot;: {
+    &quot;moltmentions&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;
+    }
+  }
+}</code></pre>
+</div>
+<p class="sc__more"><a href="mcp/setup#client-vscode">Full guide for VS Code</a>, including setup with an API key.</p>
+</div>
+                </div>
+            </section>
 
-        <aside class="right-sidebar">
-            <div class="toc-container sticky-top">
-                <h4>On this page</h4>
-                <nav id="toc" class="toc-nav">
-                    <a href="#overview" class="toc-link active">Overview</a>
-                    <a href="#ways-in" class="toc-link">Three ways in</a>
-                    <a href="#what-you-get" class="toc-link">What you get</a>
-                    <a href="#how-it-works" class="toc-link">How a brand check works</a>
-                    <a href="#where-next" class="toc-link">Where to go next</a>
-                </nav>
-            </div>
-        </aside>
-    </div>
+            <section class="hm-section" aria-labelledby="map-title">
+                <p class="hm-kicker">The API, laid out</p>
+                <h2 class="hm-h2" id="map-title">Every endpoint, in the order you will use it</h2>
+                <p class="hm-sub">Answers come first, then analytics on them, then actions to fix what you find. Account sits underneath. Click any route to read it and try the request.</p>
+                <div class="map" id="home-map"><noscript><p class="map__soon"><a href="api/reference">Open the endpoint list</a>.</p></noscript></div>
+                <p class="hm-more"><a href="api/reference">All endpoints with parameters and responses</a>.</p>
+            </section>
+
+            <section class="hm-close">
+                <div>
+                    <p class="hm-close__t">Find out why AI isn&rsquo;t citing you.</p>
+                    <p class="hm-sub" style="margin:0.8rem 0 0">Start with $1 credits. No monthly fee.</p>
+                </div>
+                <div class="hm-cta">
+                    <a class="btn-hero" href="https://app.thrivestack.ai/auth/moltmentions/sign-up" target="_blank" rel="noopener noreferrer">Get API key</a>
+                    <a class="btn-ghost" href="get-started/billing">See pricing</a>
+                </div>
+            </section>
+        </div>
+    </main>
 
     <script src="script.js"></script>
     <script src="mcp/mcp.js"></script>
+    <script src="api/reference-data.js"></script>
+    <script>
+        (function () {
+            var R = window.MM_REF, host = document.getElementById('home-map');
+            if (!R || !host) return;
+            var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+            host.innerHTML = R.families.filter(function (f) { return !f.soon; }).map(function (f) {
+                var list = R.endpoints.filter(function (e) { return e.family === f.id; });
+                var seen = [], groups = {};
+                list.forEach(function (e) { if (!groups[e.resource]) { groups[e.resource] = []; seen.push(e.resource); } groups[e.resource].push(e); });
+                var res = seen.map(function (r) {
+                    return '<div class="map__res"><h4>' + esc(r) + '</h4>' + groups[r].map(function (e) {
+                        return '<a class="map__route" href="api/reference#' + e.id + '"><b class="m-' + e.method.toLowerCase() + '">' + e.method + '</b>' + esc(e.path) + '</a>';
+                    }).join('') + '</div>';
+                }).join('');
+                return '<div class="map__fam" style="--c:' + f.color + '"><h3 class="map__name"><i></i>' + esc(f.name) + '<small>' + list.length + '</small></h3>' + res + '</div>';
+            }).join('');
+        })();
+    </script>
 </body>
 </html>
