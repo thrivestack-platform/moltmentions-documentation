@@ -70,7 +70,7 @@
                     <h2>Prepaid, pay as you go</h2>
 
                     <p>MoltMentions has no monthly fee. You start with $1 credits and pay for the answers you pull. Calls that spend your balance draw from it. A call that would cost more than you have is refused with <code>402</code>, and nothing is charged for a refused or failed call.</p>
-                    <blockquote class="note-callout">Prices are per unit: per prompt, per answer, per topic, per audit. They can change, so this page does not list them. The current prices are on the <a href="https://moltmentions.dev/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>, and the exact cost of a call is returned to you.</blockquote>
+                    <blockquote class="note-callout">Prices are per unit: per prompt, per answer, per topic, per audit, per ChatGPT Ads sample. They can change, so this page lists only the ChatGPT Ads price, $0.012 per sample. The current prices are on the <a href="https://moltmentions.dev/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>, and the exact cost of a call is returned to you.</blockquote>
                 </section>
                 <section id="what-costs" class="content-section">
                     <h2>What costs and what is free</h2>
@@ -80,6 +80,7 @@
 <tr><td>Saving prompts and brand preferences</td><td>Generating or adding prompts and topics</td></tr>
 <tr><td>Balance, quote, ledger and usage</td><td>Building the brand profile</td></tr>
 <tr><td>Tagging prompts</td><td>Starting an audit or a recommendations job</td></tr>
+<tr><td>Reading ChatGPT Ads runs, the report, the scorecard, rivals and the diagnosis</td><td>Starting a ChatGPT Ads run, billed per sample</td></tr>
 </tbody></table>
                     <p>Each route page says whether it is free or billed.</p>
                 </section>
@@ -101,13 +102,14 @@
                         <li>A retry with the same <code>Idempotency-Key</code> is answered from the stored response and charged once.</li>
                         <li>If a run is already going for the brand, starting another charges nothing.</li>
                     </ul>
+                    <p><strong>ChatGPT Ads runs</strong> are charged per sample ($0.012 each, one prompt in one country) for the whole run when it is accepted. A sample that shows no ad is still charged. A sample that failed or was skipped is refunded once, within about a minute after the run finishes. There are no automatic retries: to check again, start a new run. See <a href="../concepts/chatgpt-ads">ChatGPT Ads</a>.</p>
                 </section>
                 <section id="payment-errors" class="content-section">
                     <h2>When a call is refused</h2>
 
                     <p>A <code>402</code> never charges you. Its <code>code</code> says why:</p>
                     <table class="params-table"><thead><tr><th>Code</th><th>What to do</th></tr></thead><tbody>
-<tr><td><code>insufficient_credit</code></td><td>The message says what the call costs. Top up and retry.</td></tr>
+<tr><td><code>insufficient_credit</code></td><td>The message says what the call costs, which for a ChatGPT Ads start is the whole run. No run is created. Top up and retry.</td></tr>
 <tr><td><code>spend_limit_reached</code></td><td>The monthly limit is reached. Raise it or wait for the next month.</td></tr>
 <tr><td><code>entitlement_exhausted</code></td><td>A plan limit, such as the prompt limit for a brand, is reached. The message gives the numbers.</td></tr>
 <tr><td><code>account_suspended</code>, <code>payment_method_required</code>, <code>subscription_not_eligible</code></td><td>Fix the account or the payment method in the app.</td></tr>
