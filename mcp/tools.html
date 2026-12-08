@@ -67,10 +67,10 @@
                 </header>
 
                 <section id="overview" class="content-section">
-                    <p>This page documents <strong>38 tools</strong> of the MoltMentions MCP server. Each tool is badged by what it does with your balance.</p>
+                    <p>This page documents <strong>46 tools</strong> of the MoltMentions MCP server. Each tool is badged by what it does with your balance.</p>
                     <div class="tool-stats" role="list">
-                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">27</span><span class="tool-stat__l">Read only</span><span class="tool-stat__d">Free. Change nothing.</span></div>
-                        <div class="tool-stat is-paid" role="listitem"><span class="tool-stat__n">8</span><span class="tool-stat__l">Use your balance</span><span class="tool-stat__d">Your assistant asks first.</span></div>
+                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">34</span><span class="tool-stat__l">Read only</span><span class="tool-stat__d">Free. Change nothing.</span></div>
+                        <div class="tool-stat is-paid" role="listitem"><span class="tool-stat__n">9</span><span class="tool-stat__l">Use your balance</span><span class="tool-stat__d">Your assistant asks first.</span></div>
                         <div class="tool-stat" role="listitem"><span class="tool-stat__n">1</span><span class="tool-stat__l">Save data</span><span class="tool-stat__d">No balance used.</span></div>
                         <div class="tool-stat" role="listitem"><span class="tool-stat__n">2</span><span class="tool-stat__l">Send feedback</span><span class="tool-stat__d">Tell the team.</span></div>
                     </div>
@@ -91,6 +91,7 @@
                             <tr><td>Get content recommendations</td><td><a href="#tool-generate-content-recommendations"><code>generate_content_recommendations</code></a>, <a href="#tool-get-content-recommendation-job"><code>get_content_recommendation_job</code></a>, <a href="#tool-list-content-recommendations"><code>list_content_recommendations</code></a></td></tr>
                             <tr><td>See which websites and pages the engines cite</td><td><a href="#tool-get-cited-domains"><code>get_cited_domains</code></a>, <a href="#tool-get-cited-urls"><code>get_cited_urls</code></a></td></tr>
                             <tr><td>Audit my site</td><td><a href="#tool-start-audit"><code>start_audit</code></a>, <a href="#tool-list-audits"><code>list_audits</code></a>, <a href="#tool-get-audit"><code>get_audit</code></a>, <a href="#tool-get-audit-recommendations"><code>get_audit_recommendations</code></a></td></tr>
+                            <tr><td>Check which ads ChatGPT shows on my prompts (when ChatGPT Ads tools are enabled)</td><td><a href="#tool-start-chatgpt-ads-run"><code>start_chatgpt_ads_run</code></a>, <a href="#tool-get-chatgpt-ads-runs"><code>get_chatgpt_ads_runs</code></a>, <a href="#tool-get-chatgpt-ads-run"><code>get_chatgpt_ads_run</code></a>, <a href="#tool-get-chatgpt-ads-report"><code>get_chatgpt_ads_report</code></a>, <a href="#tool-get-chatgpt-ads-prompt-scorecard"><code>get_chatgpt_ads_prompt_scorecard</code></a>, <a href="#tool-get-chatgpt-ads-prompt-detail"><code>get_chatgpt_ads_prompt_detail</code></a>, <a href="#tool-get-chatgpt-ads-rivals"><code>get_chatgpt_ads_rivals</code></a>, <a href="#tool-get-chatgpt-ads-diagnosis"><code>get_chatgpt_ads_diagnosis</code></a></td></tr>
                             <tr><td>Plan an assessment and see what it costs</td><td><a href="#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a>, <a href="#tool-get-assessment-status"><code>get_assessment_status</code></a>, <a href="#tool-get-cost-estimate"><code>get_cost_estimate</code></a>, <a href="#tool-get-tool-dependencies"><code>get_tool_dependencies</code></a></td></tr>
                             <tr><td>Present the results as a report</td><td><a href="#tool-get-report-template"><code>get_report_template</code></a>, <a href="#tool-get-report-design-guide"><code>get_report_design_guide</code></a>, <a href="#tool-get-brand-logos"><code>get_brand_logos</code></a></td></tr>
                             <tr><td>Check my balance and spend</td><td><a href="#tool-get-wallet-balance"><code>get_wallet_balance</code></a>, <a href="#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a>, <a href="#tool-get-usage"><code>get_usage</code></a></td></tr>
@@ -121,7 +122,9 @@
                             <tr><td><code>rate_limited</code></td><td>Too many requests. Wait <code>retryAfterSeconds</code> and try again.</td></tr>
                             <tr><td><code>invalid_api_key</code>, <code>api_key_expired</code>, <code>api_key_revoked</code></td><td>The API key is wrong, past its expiry or was revoked. Create a new key.</td></tr>
                             <tr><td><code>brand_domain_not_allowed</code></td><td>The API key is not allowed to use that domain.</td></tr>
-                            <tr><td><code>run_in_progress</code></td><td>A run is already in progress for the brand.</td></tr>
+                            <tr><td><code>run_in_progress</code></td><td>A run is already in progress for the brand. For a ChatGPT Ads run, nothing was charged: poll <code>get_chatgpt_ads_run</code>.</td></tr>
+                            <tr><td><code>max_cost_exceeded</code></td><td>The cost of a ChatGPT Ads run is above the <code>max_cost</code> you passed. Nothing was charged. Quote it with <code>get_cost_estimate</code> and pass that total.</td></tr>
+                            <tr><td><code>chatgpt_ads_unavailable</code></td><td>ChatGPT Ads checks are not open for this account yet. Nothing was charged. Do not retry.</td></tr>
                             <tr><td><code>key_limit_reached</code></td><td>The brand already has the most active API keys allowed, and none the MCP manages can be replaced yet. Revoke keys you do not use, or try again in a few minutes.</td></tr>
                             <tr><td><code>subscription_canceled</code></td><td>The brand&#x27;s MoltMentions subscription is not active, so its tools are paused. Manage the subscription in your MoltMentions account. When another brand on the account has an active subscription, the error names it so you can pass that domain instead.</td></tr>
                             <tr><td><code>audit_in_progress</code></td><td>An audit is already running for the brand. Nothing was charged. Wait for it to finish with <code>get_audit</code>.</td></tr>
@@ -481,6 +484,113 @@
                     </table>
                 </section>
 
+                <section id="chatgpt-ads" class="content-section">
+                    <h2>ChatGPT Ads</h2>
+                    <p>Check which ads ChatGPT shows on the brand&rsquo;s prompts, and whether they are the brand&rsquo;s or its rivals&rsquo;. These eight tools are available when ChatGPT Ads tools are enabled for your connection; if your assistant does not list them, they are not enabled for you yet. See <a href="../concepts/chatgpt-ads">ChatGPT Ads</a> for how runs are charged and refunded. Every read covers the last 7 days unless you pass dates, and says which window it used. When the window holds no data, the answer has <code>has_data</code> false and <code>latest_run_at</code>: widen the window or start a run.</p>
+
+                    <h3 id="tool-start-chatgpt-ads-run"><code>start_chatgpt_ads_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Asks the brand&rsquo;s saved prompts in ChatGPT, in the countries you choose, and records the ads shown. One prompt in one country is one sample. Call <code>get_cost_estimate</code> with this tool first, show the price, and get a clear yes before calling it. Samples that show no ad are still charged. Failed or skipped samples are refunded when the run finishes. There are no automatic retries: start a new run to check again. A run can take a long time, so poll <code>get_chatgpt_ads_run</code>. It returns a <code>run_id</code>.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>prompt_ids</code></td><td>array of string</td><td>No</td><td>Saved prompt ids to check, 1 to 100. Leave it out for every active prompt.</td></tr>
+                            <tr><td><code>countries</code></td><td>array of string</td><td>No</td><td>Two-letter country codes, 1 to 5. Leave it out to check each prompt in its own country.</td></tr>
+                            <tr><td><code>max_cost</code></td><td>string</td><td>Yes</td><td>The quoted total in USD, such as 0.06, with up to 6 decimals. The call is refused if the cost is higher. Use the total that <code>get_cost_estimate</code> returned.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-chatgpt-ads-runs"><code>get_chatgpt_ads_runs</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Lists the brand&rsquo;s ChatGPT Ads runs, newest first, up to 20, with their state, sample counts and what was charged and refunded. This is the list of runs; for one run and its samples use <code>get_chatgpt_ads_run</code>.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-chatgpt-ads-run"><code>get_chatgpt_ads_run</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Returns one ChatGPT Ads run by its id: its state, counts and a page of its samples, each with its country, state, ads count and, if it was refunded, the reason. This is the run; for the list of runs use <code>get_chatgpt_ads_runs</code>. Poll it after <code>start_chatgpt_ads_run</code>.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The run&#x27;s id, as returned by start_chatgpt_ads_run or get_chatgpt_ads_runs.</td></tr>
+                            <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page. Leave it out for the default of 50, up to 100.</td></tr>
+                            <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-chatgpt-ads-report"><code>get_chatgpt_ads_report</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>The ads ChatGPT showed for the brand&rsquo;s prompts: headline, key figures, presence over time, ad share, advertisers, topics and the newest 100 ads. Ads are returned as stored, tracking parameters included.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-chatgpt-ads-prompt-scorecard"><code>get_chatgpt_ads_prompt_scorecard</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>One row per prompt: how often ads showed, how often the brand&rsquo;s and its rivals&rsquo; did, and a status of winning, contested, losing, open, insufficient_data or no_data.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>status</code></td><td>string</td><td>No</td><td>Only prompts with this status.</td></tr>
+                            <tr><td><code>topic</code></td><td>string</td><td>No</td><td>Only prompts for this topic.</td></tr>
+                            <tr><td><code>country</code></td><td>string</td><td>No</td><td>Two-letter country code.</td></tr>
+                            <tr><td><code>min_samples</code></td><td>number</td><td>No</td><td>Prompts with fewer samples are marked low confidence. 0 to 50, default 3.</td></tr>
+                            <tr><td><code>sort</code></td><td>string</td><td>No</td><td>One of priority, rival_ads, your_ads, ad_rate or samples. Default priority.</td></tr>
+                            <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page. Leave it out for the default of 50, up to 100.</td></tr>
+                            <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-chatgpt-ads-prompt-detail"><code>get_chatgpt_ads_prompt_detail</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>One prompt&rsquo;s score, rivals, creatives and samples with the ads each showed. Use a small limit such as 25.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The prompt&#x27;s id, from get_chatgpt_ads_prompt_scorecard.</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>min_samples</code></td><td>number</td><td>No</td><td>0 to 50, default 3.</td></tr>
+                            <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page. Leave it out for the default of 25, up to 100.</td></tr>
+                            <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-chatgpt-ads-rivals"><code>get_chatgpt_ads_rivals</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>The advertisers that showed ads on the brand&rsquo;s prompts, with how many prompts and ads each had.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page. Leave it out for the default of 20, up to 50.</td></tr>
+                            <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-chatgpt-ads-diagnosis"><code>get_chatgpt_ads_diagnosis</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Why the brand shows few or no ads: a state and headline, what was checked, the last run and a ranked list of findings.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
                 <section id="balance" class="content-section">
                     <h2>Balance and usage</h2>
                     <p>See your prepaid balance and what you have spent. Reading them is free.</p>
@@ -532,7 +642,7 @@
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>items</code></td><td>array of object</td><td>Yes</td><td>The steps of the plan (1 to 10). Each step names a <code>tool</code> that uses your balance and the amounts it needs: <code>count</code> (prompts, topics or briefs, 1 to 10), <code>onsite_count</code> and <code>earned_count</code> (5 to 10 each), <code>step_id</code>, or <code>engines</code> and <code>prompts</code> for <code>start_run</code>.</td></tr>
+                            <tr><td><code>items</code></td><td>array of object</td><td>Yes</td><td>The steps of the plan (1 to 10). Each step names a <code>tool</code> that uses your balance and the amounts it needs: <code>count</code> (prompts, topics or briefs, 1 to 10), <code>onsite_count</code> and <code>earned_count</code> (5 to 10 each), <code>step_id</code>, or <code>engines</code> and <code>prompts</code> for <code>start_run</code>. For <code>start_chatgpt_ads_run</code> pass <code>prompts</code> and, if you set countries, <code>countries</code>: the cost is prompts times countries, 1 to 500 samples.</td></tr>
                         </tbody>
                     </table>
 
@@ -636,6 +746,7 @@
                     <a href="#runs" class="toc-link">Runs and answers</a>
                     <a href="#sources" class="toc-link">Cited sources</a>
                     <a href="#recommendations" class="toc-link">Recommendations and audits</a>
+                    <a href="#chatgpt-ads" class="toc-link">ChatGPT Ads</a>
                     <a href="#balance" class="toc-link">Balance and usage</a>
                     <a href="#planning" class="toc-link">Plan and estimate</a>
                     <a href="#reports" class="toc-link">Reports</a>
