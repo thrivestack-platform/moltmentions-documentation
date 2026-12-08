@@ -55,8 +55,8 @@
                             </div>
                             <div class="hm-url">
                                 <span class="hm-url__label">MCP</span>
-                                <code>https://api.app.thrivestack.ai/moltmentions/mcp</code>
-                                <button type="button" class="copy-chip" data-copy="https://api.app.thrivestack.ai/moltmentions/mcp" aria-label="Copy the MCP server URL"><i class="fa-regular fa-copy"></i> Copy</button>
+                                <code>https://mcp.moltmentions.dev/v1/mcp</code>
+                                <button type="button" class="copy-chip" data-copy="https://mcp.moltmentions.dev/v1/mcp" aria-label="Copy the MCP server URL"><i class="fa-regular fa-copy"></i> Copy</button>
                             </div>
                         </div>
                     </div>
@@ -145,7 +145,7 @@
 <p>MoltMentions isn&rsquo;t in Claude&rsquo;s connector directory, so add it as a custom connector. In Claude, click <strong>+</strong> in the message box, choose <strong>Add connector</strong>, then <strong>Add custom connector</strong>, and enter this server URL. Claude opens MoltMentions so you can sign in and allow access.</p>
 <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Server URL</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
-<pre><code>https://api.app.thrivestack.ai/moltmentions/mcp</code></pre>
+<pre><code>https://mcp.moltmentions.dev/v1/mcp</code></pre>
 </div>
 <p class="sc__more"><a href="mcp/setup#client-claude">Full guide for Claude</a>, including setup with an API key.</p>
 </div>
@@ -153,7 +153,7 @@
 <p>Run this once. Then start <code>claude</code>, run <code>/mcp</code>, and select <code>moltmentions</code> to sign in and allow access.</p>
 <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
-<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;</code></pre>
+<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://mcp.moltmentions.dev/v1/mcp&quot;</code></pre>
 </div>
 <p class="sc__more"><a href="mcp/setup#client-claude-code">Full guide for Claude Code</a>, including setup with an API key.</p>
 </div>
@@ -164,7 +164,7 @@
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;moltmentions&quot;: {
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;
     }
   }
 }</code></pre>
@@ -179,7 +179,7 @@
   &quot;servers&quot;: {
     &quot;moltmentions&quot;: {
       &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;
     }
   }
 }</code></pre>

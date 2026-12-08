@@ -36,7 +36,7 @@ Repository secrets: `PROD_AWS_ACCESS_KEY_ID`, `PROD_AWS_SECRET_ACCESS_KEY`, `PRO
 
 ## Facts that must stay true
 
-- MCP URL: `https://api.app.thrivestack.ai/moltmentions/mcp`. API base: `https://api.moltmentions.dev/v1`.
+- MCP URL: `https://mcp.moltmentions.dev/v1/mcp`. API base: `https://api.moltmentions.dev/v1`.
 - Do not hard-code prices, except the minimum top-up and the ChatGPT Ads per-sample price (a decided public fact, stated on the ChatGPT Ads page, the reference and the billing page only). Link to https://moltmentions.dev/pricing.
 - The tools page lists the tools the server registers. Update it, and the changelog, with every release.
 - Brand rules: see the MoltMentions brand guidelines (no em dashes, "MoltMentions" as one word, "$1" only as "$1 credits to start").

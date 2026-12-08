@@ -72,8 +72,8 @@
                     <div class="mcp-url-card">
                         <div class="mcp-url-label">Server URL</div>
                         <div class="mcp-url-row">
-                            <code>https://api.app.thrivestack.ai/moltmentions/mcp</code>
-                            <button type="button" class="mcp-btn" data-copy="https://api.app.thrivestack.ai/moltmentions/mcp"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <code>https://mcp.moltmentions.dev/v1/mcp</code>
+                            <button type="button" class="mcp-btn" data-copy="https://mcp.moltmentions.dev/v1/mcp"><i class="fa-regular fa-copy"></i> Copy</button>
                         </div>
                         <div class="mcp-chips">
                             <span class="mcp-chip"><i class="fa-solid fa-bolt"></i> Streamable HTTP (Remote)</span>
@@ -103,7 +103,7 @@
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;moltmentions&quot;: {
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;
     }
   }
 }</code></pre>
@@ -118,7 +118,7 @@
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;moltmentions&quot;: {
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;,
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;,
       &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
     }
   }
@@ -153,7 +153,7 @@
 </li>
 <li class="mcp-step">
 <h3>Enter the server details</h3>
-<p>Enter a name and the server URL, then click <strong>Continue</strong>:</p><ul><li><strong>Name</strong>: MoltMentions (or any name you like)</li><li><strong>MCP server URL</strong>: <code>https://api.app.thrivestack.ai/moltmentions/mcp</code></li></ul><p>The name is only a label in your connectors list.</p>
+<p>Enter a name and the server URL, then click <strong>Continue</strong>:</p><ul><li><strong>Name</strong>: MoltMentions (or any name you like)</li><li><strong>MCP server URL</strong>: <code>https://mcp.moltmentions.dev/v1/mcp</code></li></ul><p>The name is only a label in your connectors list.</p>
 </li>
 <li class="mcp-step">
 <h3>Sign in and allow access</h3>
@@ -175,7 +175,7 @@
     &quot;moltmentions&quot;: {
       &quot;command&quot;: &quot;npx&quot;,
       &quot;args&quot;: [
-        &quot;-y&quot;, &quot;mcp-remote&quot;, &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;,
+        &quot;-y&quot;, &quot;mcp-remote&quot;, &quot;https://mcp.moltmentions.dev/v1/mcp&quot;,
         &quot;--header&quot;, &quot;Authorization: Bearer YOUR_API_KEY&quot;
       ]
     }
@@ -195,7 +195,7 @@
 <h3>Add the server</h3>
 <p>Run this once:</p><div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
-<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;</code></pre>
+<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://mcp.moltmentions.dev/v1/mcp&quot;</code></pre>
 </div><p></p>
 </li>
 <li class="mcp-step">
@@ -208,7 +208,7 @@
 <div class="mcp-more-body">
 <p>Replace <code>YOUR_API_KEY</code> with your <a href="#create-api-key">key</a>:</p><div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
-<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot; --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</code></pre>
+<pre><code>claude mcp add --transport http --scope user moltmentions &quot;https://mcp.moltmentions.dev/v1/mcp&quot; --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</code></pre>
 </div><p>Then start Claude Code:</p><div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Shell</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
 <pre><code>claude</code></pre>
@@ -233,7 +233,7 @@
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;moltmentions&quot;: {
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;
     }
   }
 }</code></pre>
@@ -252,7 +252,7 @@
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;moltmentions&quot;: {
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;,
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;,
       &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
     }
   }
@@ -274,7 +274,7 @@
   &quot;servers&quot;: {
     &quot;moltmentions&quot;: {
       &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;
     }
   }
 }</code></pre>
@@ -294,7 +294,7 @@
   &quot;servers&quot;: {
     &quot;moltmentions&quot;: {
       &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;,
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;,
       &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
     }
   }
@@ -319,7 +319,7 @@
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;moltmentions&quot;: {
-      &quot;url&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;,
+      &quot;url&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;,
       &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
     }
   }
@@ -340,7 +340,7 @@
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;moltmentions&quot;: {
-      &quot;httpUrl&quot;: &quot;https://api.app.thrivestack.ai/moltmentions/mcp&quot;,
+      &quot;httpUrl&quot;: &quot;https://mcp.moltmentions.dev/v1/mcp&quot;,
       &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot; }
     }
   }
@@ -360,7 +360,7 @@
 <ol class="mcp-steps">
 <li class="mcp-step">
 <h3>Set the server URL</h3>
-<p>Configure your client&rsquo;s MCP server URL to <code>https://api.app.thrivestack.ai/moltmentions/mcp</code>.</p>
+<p>Configure your client&rsquo;s MCP server URL to <code>https://mcp.moltmentions.dev/v1/mcp</code>.</p>
 </li>
 <li class="mcp-step">
 <h3>Authenticate</h3>
@@ -408,7 +408,7 @@
 <details><summary>&ldquo;Key limit reached&rdquo;<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>With OAuth, the server keeps one API key for you named <strong>ThriveStack MCP (managed)</strong>. You will see it in your list of API keys. Please leave it in place.</li><li>A brand can have a limited number of active API keys. When the brand is full, the server replaces its own idle key, but never one you created. If that is not possible, revoke API keys you no longer use on the API keys page and try again.</li></ul></div></details>
 <details><summary>&ldquo;Brand domain not allowed&rdquo;<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>An API key works only for the brand it was created for. Pass that brand&rsquo;s domain, or create a key for the other brand.</li></ul></div></details>
 <details><summary>Tool not found<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>Available tools depend on the server version. See <a href="tools">Tools</a> for the current list, then reconnect your client to refresh its tool list.</li></ul></div></details>
-<details><summary>Connection timeout<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>Check your internet connection.</li><li>Make sure the URL is exactly <code>https://api.app.thrivestack.ai/moltmentions/mcp</code>.</li></ul></div></details>
+<details><summary>Connection timeout<i class="fa-solid fa-chevron-down"></i></summary><div class="mcp-faq-body"><ul><li>Check your internet connection.</li><li>Make sure the URL is exactly <code>https://mcp.moltmentions.dev/v1/mcp</code>.</li></ul></div></details>
 </div>
                     <p style="margin-top: 1rem;">Still stuck? Email <a href="mailto:support@thrivestack.ai">support@thrivestack.ai</a>.</p>
                 </section>
