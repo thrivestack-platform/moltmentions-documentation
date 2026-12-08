@@ -28,6 +28,7 @@
                 ['Billing and balance', 'get-started/billing'],
                 { group: 'Concepts' },
                 ['API capabilities', 'concepts/capabilities'],
+                ['ChatGPT Ads', 'concepts/chatgpt-ads'],
             ],
         },
         {

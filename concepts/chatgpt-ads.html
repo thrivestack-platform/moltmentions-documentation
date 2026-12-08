@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How a ChatGPT Ads check works: samples, what is charged and refunded, limits, polling and how to read the results.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>ChatGPT Ads | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/concepts/chatgpt-ads">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="ChatGPT Ads | MoltMentions Docs">
+    <meta property="og:description" content="How a ChatGPT Ads check works: samples, what is charged and refunded, limits, polling and how to read the results.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/concepts/chatgpt-ads">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>Concepts</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">Concepts</span>
+                    <h1 class="doc-page-title">ChatGPT Ads</h1>
+                    <p class="doc-page-description">
+                        Check which ads ChatGPT shows on your prompts: what a run and a sample are, what is charged and refunded, the limits, and how to read the results.
+                    </p>
+                </header>
+                <section id="what-is-a-run" class="content-section">
+                    <h2>What a run is</h2>
+                    <p>A ChatGPT Ads run asks ChatGPT the prompts you track and records the ads it shows. <strong>One prompt in one country is one sample</strong>, and one sample is one conversation of three turns with ChatGPT. A run of 5 prompts in 2 countries is 10 samples.</p>
+                    <p>You choose the prompts (by id, or leave them out for every active prompt) and, if you want, up to five countries. With no countries, each prompt is checked in its own country, or in the US if it has none.</p>
+                </section>
+                <section id="ads-are-sometimes" class="content-section">
+                    <h2>Ads only appear sometimes</h2>
+                    <p>ChatGPT does not show an ad on every answer. On our data, about 1 in 3 samples shows an ad. Counted per follow-up turn instead of per sample, the rate is lower: about 1 in 4 turns in our pilot. Do not expect an ad on every sample, and do not read a sample with no ad as a failure.</p>
+                    <blockquote class="note-callout">A sample that shows no ad is a valid result and is still charged. Only a sample that failed or was skipped is refunded.</blockquote>
+                </section>
+                <section id="price" class="content-section">
+                    <h2>Price and what is charged</h2>
+                    <p>A sample costs <strong>$0.012</strong>. The price is per sample, whatever ChatGPT shows. The whole run is charged from your prepaid balance when the start is accepted, so the 202 response already carries the amount in <code>charged</code>.</p>
+                    <ul>
+                        <li>To see the cost first, call <a href="../api/reference#op-wallet-quote"><code>POST /v1/wallet/quote</code></a> with the action <code>ads.run</code> and the number of samples as the quantity. In Claude, the assistant calls <code>get_cost_estimate</code> and waits for your yes.</li>
+                        <li>To cap the spend, send <code>max_cost</code>. If the quote is higher, the start is refused with <code>400 max_cost_exceeded</code> and nothing is charged.</li>
+                        <li>If your balance cannot cover the run, the start is refused with <code>402 insufficient_credit</code>. Nothing is charged and no run is created.</li>
+                    </ul>
+                    <p>See <a href="../get-started/billing">Billing and balance</a> for how the prepaid balance works.</p>
+                </section>
+                <section id="refunds" class="content-section">
+                    <h2>Refunds and retries</h2>
+                    <ul>
+                        <li>A sample that failed or was skipped is refunded once, when the run finishes. Refunds are applied within about a minute after that. The sample shows <code>refunded: true</code> and a <code>reason</code>.</li>
+                        <li>A sample that completed is kept, with or without an ad.</li>
+                        <li>There are no automatic retries. If samples failed and you want them checked again, start a new run. It is a new charge.</li>
+                        <li>A retry of the same start with the same <code>Idempotency-Key</code> is answered from the stored response and charged once.</li>
+                    </ul>
+                    <p>Each run shows the split in <code>billing</code>: <code>charged_samples</code>, <code>refunded_samples</code> and <code>retained_samples</code>. <code>refunded_samples</code> is 0 while the run is still going.</p>
+                </section>
+                <section id="limits" class="content-section">
+                    <h2>Limits</h2>
+                    <table class="params-table"><thead><tr><th>Limit</th><th>Value</th><th>If you go over</th></tr></thead><tbody>
+<tr><td>Samples per run</td><td>500</td><td><code>400 too_many_samples</code></td></tr>
+<tr><td>Open runs per brand</td><td>1</td><td><code>409 run_in_progress</code>. Nothing is charged. Poll the open run.</td></tr>
+<tr><td>Countries per run</td><td>5</td><td><code>400 too_many_countries</code></td></tr>
+<tr><td>Prompt ids per run</td><td>100</td><td><code>400 too_many_prompt_ids</code></td></tr>
+<tr><td>Window for the results</td><td>92 days</td><td>The default window is the last 7 days.</td></tr>
+</tbody></table>
+                    <p>ChatGPT Ads calls also have their own rate limit, separate from reads and writes elsewhere in the API. A <code>429</code> carries <code>Retry-After</code>.</p>
+                </section>
+                <section id="polling" class="content-section">
+                    <h2>Start a run and poll it</h2>
+                    <p>Starting a run answers <code>202 Accepted</code> with a <code>run_id</code> and a <code>status_url</code>. Poll <a href="../api/reference#op-chatgpt-ads-runs-get"><code>GET /v1/chatgpt-ads/runs/{id}</code></a> until <code>state</code> is not <code>running</code>. A small run takes minutes. A large run can take hours, so poll every minute or so and do not hold a connection open.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl https://api.moltmentions.dev/v1/chatgpt-ads/runs \
+  -H 'Authorization: Bearer tsk_live_YOUR_KEY' \
+  -H 'Idempotency-Key: 6f1d0c2e-9a47-4b1e-8d35-0c7a2b9e4f10' \
+  -H 'Content-Type: application/json' \
+  -d '{"brand_domain":"acme.com","countries":["US"],"max_cost":"0.060000"}'</code></pre>
+</div>
+                    <p>When the run ends, <code>state</code> is <code>completed</code> (every sample done), <code>partial</code> (some failed or were skipped), <code>failed</code> or <code>skipped</code>. The run's <code>counts</code> and its <code>samples</code> say which.</p>
+                </section>
+                <section id="reading" class="content-section">
+                    <h2>Reading the results</h2>
+                    <ul>
+                        <li><strong>Window.</strong> The report, scorecard, rivals and diagnosis cover the last 7 days unless you send <code>start_date</code> and <code>end_date</code>. Every answer echoes the window it used in <code>window</code>.</li>
+                        <li><strong><code>has_data</code> and <code>latest_run_at</code>.</strong> If no sample completed in the window, <code>has_data</code> is <code>false</code>. <code>latest_run_at</code> says when the brand's last data arrived, so you know whether to widen the window or start a run.</li>
+                        <li><strong>Tracking links.</strong> Ads are returned as stored. Their links are passed through unchanged, tracking parameters included. Strip them yourself if you show the links to people.</li>
+                        <li><strong>Paging.</strong> The run, the scorecard, the prompt detail and the rivals take <code>limit</code> and <code>cursor</code>. Pass <code>page.next_cursor</code> back as <code>cursor</code>.</li>
+                    </ul>
+                    <table class="params-table ops-table"><thead><tr><th>To see</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
+<tr><td>Start a run<br><span class="bill bill-paid">Billed per sample</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-chatgpt-ads-runs-start"><code>/v1/<wbr>chatgpt-ads/<wbr>runs</code></a></td><td><a href="../mcp/tools#tool-start-chatgpt-ads-run"><code>start_<wbr>chatgpt_<wbr>ads_<wbr>run</code></a></td></tr>
+<tr><td>Your runs<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-runs-list"><code>/v1/<wbr>chatgpt-ads/<wbr>runs</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-runs"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>runs</code></a></td></tr>
+<tr><td>One run and its samples<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-runs-get"><code>/v1/<wbr>chatgpt-ads/<wbr>runs/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-run"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>run</code></a></td></tr>
+<tr><td>The ads report<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-report"><code>/v1/<wbr>chatgpt-ads/<wbr>report</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-report"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>report</code></a></td></tr>
+<tr><td>Win or lose per prompt<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-prompts"><code>/v1/<wbr>chatgpt-ads/<wbr>prompts</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-prompt-scorecard"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>prompt_<wbr>scorecard</code></a></td></tr>
+<tr><td>One prompt in detail<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-prompts-get"><code>/v1/<wbr>chatgpt-ads/<wbr>prompts/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-prompt-detail"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>prompt_<wbr>detail</code></a></td></tr>
+<tr><td>Rival advertisers<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-rivals"><code>/v1/<wbr>chatgpt-ads/<wbr>rivals</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-rivals"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>rivals</code></a></td></tr>
+<tr><td>Why few ads show<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-diagnosis"><code>/v1/<wbr>chatgpt-ads/<wbr>diagnosis</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-diagnosis"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>diagnosis</code></a></td></tr>
+</tbody></table>
+                </section>
+                <section id="availability" class="content-section">
+                    <h2>Availability</h2>
+                    <p>ChatGPT Ads checks are opened account by account. If yours is not open, every ChatGPT Ads route answers <code>503 chatgpt_ads_unavailable</code>. Nothing is charged.</p>
+                    <p>The MCP tools are available when ChatGPT Ads tools are enabled for your connection. If you do not see them in your assistant, use the API.</p>
+                </section>
+
+                <div class="page-nav">
+                    <a href="../concepts/capabilities" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">API capabilities</span></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 8, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#what-is-a-run" class="toc-link active">What a run is</a>
+                    <a href="#ads-are-sometimes" class="toc-link">Ads only appear sometimes</a>
+                    <a href="#price" class="toc-link">Price and what is charged</a>
+                    <a href="#refunds" class="toc-link">Refunds and retries</a>
+                    <a href="#limits" class="toc-link">Limits</a>
+                    <a href="#polling" class="toc-link">Start a run and poll it</a>
+                    <a href="#reading" class="toc-link">Reading the results</a>
+                    <a href="#availability" class="toc-link">Availability</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>
