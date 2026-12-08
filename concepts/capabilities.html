@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The eight areas of the MoltMentions API, the resources in each and every operation on them, with the endpoint, the MCP tool and the billing.">
+    <meta name="description" content="The seven areas of the MoltMentions API, the resources in each and every operation on them, with the endpoint, the MCP tool and the billing.">
     <script>
         (function() {
             try {
@@ -18,7 +18,7 @@
     <link rel="canonical" href="https://docs.moltmentions.dev/concepts/capabilities">
     <meta property="og:site_name" content="MoltMentions Docs">
     <meta property="og:title" content="API capabilities | MoltMentions Docs">
-    <meta property="og:description" content="The eight areas of the MoltMentions API, the resources in each and every operation on them, with the endpoint, the MCP tool and the billing.">
+    <meta property="og:description" content="The seven areas of the MoltMentions API, the resources in each and every operation on them, with the endpoint, the MCP tool and the billing.">
     <meta property="og:url" content="https://docs.moltmentions.dev/concepts/capabilities">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -62,7 +62,7 @@
                     <span class="doc-page-header-eyebrow">Concepts</span>
                     <h1 class="doc-page-title">API capabilities</h1>
                     <p class="doc-page-description">
-                        How the API is organised: eight areas, the resources in each, and every operation on them.
+                        How the API is organised: seven areas, the resources in each, and every operation on them.
                     </p>
                 </header>
                 <section id="model" class="content-section">
@@ -70,21 +70,20 @@
                     <p>The API is organised in three levels. An <strong>area</strong> is a part of the job (Answers, Analytics, Actions...). A <strong>resource</strong> is the thing the endpoints are about (the brand kit, prompts, runs, page audits). An <strong>operation</strong> is what one endpoint does to a resource: create, read, update, save, generate or run.</p>
                     <p>Every endpoint is exactly one operation on exactly one resource. The same model drives the API reference, the MCP tools and the API Playground, so a name here is the name everywhere. Each endpoint has a plain-sentence title and, where the MCP server has a matching tool, its tool name.</p>
                     <div class="table-wrap"><table class="params-table"><thead><tr><th>Area</th><th>What it covers</th><th>Resources</th><th>Endpoints</th><th>Status</th></tr></thead><tbody>
-<tr><td><span class="bdot" style="--b:#22d3ee" aria-hidden="true"></span><a href="#area-answers">Answers</a></td><td>How AI answers about your brand: the brand kit, topics, prompts, runs and the answers themselves.</td><td>5</td><td>16</td><td><span class="bill bill-free">Live</span></td></tr>
+<tr><td><span class="bdot" style="--b:#22d3ee" aria-hidden="true"></span><a href="#area-answers">Answers</a></td><td>How AI answers about your brand: the brand kit, topics, prompts, runs, the answers themselves and the ads ChatGPT shows.</td><td>7</td><td>24</td><td><span class="bill bill-free">Live</span></td></tr>
 <tr><td><span class="bdot" style="--b:#8ea2ff" aria-hidden="true"></span><a href="#area-analytics">Analytics</a></td><td>How often AI names you, and which websites and pages it cites.</td><td>2</td><td>4</td><td><span class="bill bill-free">Live</span></td></tr>
 <tr><td><span class="bdot" style="--b:#34d399" aria-hidden="true"></span><a href="#area-actions">Actions</a></td><td>What to publish and fix so AI cites you: content ideas, page audits and crawl checks.</td><td>4</td><td>14</td><td><span class="bill bill-free">Live</span></td></tr>
-<tr><td><span class="bdot" style="--b:#fb923c" aria-hidden="true"></span><a href="#area-ads">ChatGPT Ads</a></td><td>Which ads ChatGPT shows on your prompts, and whether they are yours or your rivals'.</td><td>2</td><td>8</td><td><span class="bill bill-free">Live</span></td></tr>
 <tr><td><span class="bdot" style="--b:#fbbf24" aria-hidden="true"></span>Articles</td><td>Planned. No endpoints yet.</td><td>0</td><td>0</td><td><span class="bill bill-soon">Soon</span></td></tr>
 <tr><td><span class="bdot" style="--b:#f472b6" aria-hidden="true"></span>Attribution</td><td>Planned: traffic and revenue from AI answers. No endpoints yet.</td><td>0</td><td>0</td><td><span class="bill bill-soon">Soon</span></td></tr>
 <tr><td><span class="bdot" style="--b:#c4b5fd" aria-hidden="true"></span>Automate</td><td>Planned. No endpoints yet.</td><td>0</td><td>0</td><td><span class="bill bill-soon">Soon</span></td></tr>
 <tr><td><span class="bdot" style="--b:#64748b" aria-hidden="true"></span><a href="#area-account">Account</a></td><td>Your prepaid credit and what you have spent.</td><td>2</td><td>5</td><td><span class="bill bill-free">Live</span></td></tr>
 </tbody></table></div>
-                    <p>That is eight areas: the six on moltmentions.com, plus ChatGPT Ads and Account. Articles, Attribution and Automate have no public endpoints yet.</p>
+                    <p>That is seven areas: the six on moltmentions.com, plus ChatGPT Ads and Account. Articles, Attribution and Automate have no public endpoints yet.</p>
                     <blockquote class="note-callout">The API reference has one page per group of resources, so a few endpoints below are listed here before they have a reference page. They are marked <em>no page yet</em>. Their MCP tools are in the <a href="../mcp/tools">tools reference</a>.</blockquote>
                 </section>
                 <section id="area-answers" class="content-section">
                     <h2><span class="bdot" style="--b:#22d3ee" aria-hidden="true"></span>Answers</h2>
-                    <p>How AI answers about your brand: the brand kit, topics, prompts, runs and the answers themselves.</p>
+                    <p>How AI answers about your brand: the brand kit, topics, prompts, runs, the answers themselves and the ads ChatGPT shows.</p>
                     <h3 id="res-brand-kit">Brand kit</h3>
                     <p>Who you are, who buys, who you compete with.</p>
                     <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
@@ -120,6 +119,22 @@
                     <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool</th></tr></thead><tbody>
 <tr><td><span class="kind">Read</span> List answers for a prompt<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-answers-list"><code>/v1/<wbr>prompts/<wbr>{id}/<wbr>answers</code></a></td><td><a href="../mcp/tools#tool-get-prompt-answers"><code>get_<wbr>prompt_<wbr>answers</code></a></td></tr>
 <tr><td><span class="kind">Read</span> Get run results<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-answers-results"><code>/v1/<wbr>runs/<wbr>{id}/<wbr>results</code></a></td><td><a href="../mcp/tools#tool-get-run-results"><code>get_<wbr>run_<wbr>results</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-ads-runs">ChatGPT Ads runs</h3>
+                    <p>Checking your prompts for ads in ChatGPT, one sample per prompt and country. Billed per sample; see <a href="chatgpt-ads">ChatGPT Ads</a> for how a run is charged and refunded. The MCP tools are available when ChatGPT Ads tools are enabled for your connection.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool (when enabled)</th></tr></thead><tbody>
+<tr><td><span class="kind">Run</span> Start a ChatGPT Ads run<br><span class="bill bill-paid">Billed per sample</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-chatgpt-ads-runs-start"><code>/v1/<wbr>chatgpt-ads/<wbr>runs</code></a></td><td><a href="../mcp/tools#tool-start-chatgpt-ads-run"><code>start_<wbr>chatgpt_<wbr>ads_<wbr>run</code></a></td></tr>
+<tr><td><span class="kind">Read</span> List ChatGPT Ads runs<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-runs-list"><code>/v1/<wbr>chatgpt-ads/<wbr>runs</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-runs"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>runs</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get a ChatGPT Ads run<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-runs-get"><code>/v1/<wbr>chatgpt-ads/<wbr>runs/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-run"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>run</code></a></td></tr>
+</tbody></table></div>
+                    <h3 id="res-ads-results">ChatGPT Ads results</h3>
+                    <p>What the runs found: the ads, who shows them and why few show.</p>
+                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool (when enabled)</th></tr></thead><tbody>
+<tr><td><span class="kind">Read</span> Get the ChatGPT Ads report<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-report"><code>/v1/<wbr>chatgpt-ads/<wbr>report</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-report"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>report</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get the ChatGPT Ads prompt scorecard<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-prompts"><code>/v1/<wbr>chatgpt-ads/<wbr>prompts</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-prompt-scorecard"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>prompt_<wbr>scorecard</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get ChatGPT Ads detail for a prompt<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-prompts-get"><code>/v1/<wbr>chatgpt-ads/<wbr>prompts/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-prompt-detail"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>prompt_<wbr>detail</code></a></td></tr>
+<tr><td><span class="kind">Read</span> List ChatGPT Ads rivals<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-rivals"><code>/v1/<wbr>chatgpt-ads/<wbr>rivals</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-rivals"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>rivals</code></a></td></tr>
+<tr><td><span class="kind">Read</span> Get the ChatGPT Ads diagnosis<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-diagnosis"><code>/v1/<wbr>chatgpt-ads/<wbr>diagnosis</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-diagnosis"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>diagnosis</code></a></td></tr>
 </tbody></table></div>
                 </section>
                 <section id="area-analytics" class="content-section">
@@ -172,26 +187,6 @@
 <tr><td><span class="kind">Read</span> Get a page audit<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <code>/v1/<wbr>page-audits/<wbr>{id}</code> <span class="muted">no page yet</span></td><td><code>get_<wbr>page_<wbr>audit</code></td></tr>
 </tbody></table></div>
                 </section>
-                <section id="area-ads" class="content-section">
-                    <h2><span class="bdot" style="--b:#fb923c" aria-hidden="true"></span>ChatGPT Ads</h2>
-                    <p>Which ads ChatGPT shows on your prompts, and whether they are yours or your rivals'. See <a href="chatgpt-ads">ChatGPT Ads</a> for how a run is charged and refunded. The MCP tools are available when ChatGPT Ads tools are enabled for your connection.</p>
-                    <h3 id="res-ads-runs">Ads runs</h3>
-                    <p>Checking your prompts for ads, one sample per prompt and country.</p>
-                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool (when enabled)</th></tr></thead><tbody>
-<tr><td><span class="kind">Run</span> Start a ChatGPT Ads run<br><span class="bill bill-paid">Billed per sample</span></td><td><span class="http-m http-post">POST</span> <a href="../api/reference#op-chatgpt-ads-runs-start"><code>/v1/<wbr>chatgpt-ads/<wbr>runs</code></a></td><td><a href="../mcp/tools#tool-start-chatgpt-ads-run"><code>start_<wbr>chatgpt_<wbr>ads_<wbr>run</code></a></td></tr>
-<tr><td><span class="kind">Read</span> List ChatGPT Ads runs<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-runs-list"><code>/v1/<wbr>chatgpt-ads/<wbr>runs</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-runs"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>runs</code></a></td></tr>
-<tr><td><span class="kind">Read</span> Get a ChatGPT Ads run<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-runs-get"><code>/v1/<wbr>chatgpt-ads/<wbr>runs/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-run"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>run</code></a></td></tr>
-</tbody></table></div>
-                    <h3 id="res-ads-results">Ads results</h3>
-                    <p>What the runs found: the ads, who shows them and why few show.</p>
-                    <div class="table-wrap"><table class="params-table ops-table"><thead><tr><th>Operation</th><th>Endpoint</th><th>MCP tool (when enabled)</th></tr></thead><tbody>
-<tr><td><span class="kind">Read</span> Get the ChatGPT Ads report<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-report"><code>/v1/<wbr>chatgpt-ads/<wbr>report</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-report"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>report</code></a></td></tr>
-<tr><td><span class="kind">Read</span> Get the ChatGPT Ads prompt scorecard<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-prompts"><code>/v1/<wbr>chatgpt-ads/<wbr>prompts</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-prompt-scorecard"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>prompt_<wbr>scorecard</code></a></td></tr>
-<tr><td><span class="kind">Read</span> Get ChatGPT Ads detail for a prompt<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-prompts-get"><code>/v1/<wbr>chatgpt-ads/<wbr>prompts/<wbr>{id}</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-prompt-detail"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>prompt_<wbr>detail</code></a></td></tr>
-<tr><td><span class="kind">Read</span> List ChatGPT Ads rivals<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-rivals"><code>/v1/<wbr>chatgpt-ads/<wbr>rivals</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-rivals"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>rivals</code></a></td></tr>
-<tr><td><span class="kind">Read</span> Get the ChatGPT Ads diagnosis<br><span class="bill bill-free">Free</span></td><td><span class="http-m http-get">GET</span> <a href="../api/reference#op-chatgpt-ads-diagnosis"><code>/v1/<wbr>chatgpt-ads/<wbr>diagnosis</code></a></td><td><a href="../mcp/tools#tool-get-chatgpt-ads-diagnosis"><code>get_<wbr>chatgpt_<wbr>ads_<wbr>diagnosis</code></a></td></tr>
-</tbody></table></div>
-                </section>
                 <section id="area-account" class="content-section">
                     <h2><span class="bdot" style="--b:#64748b" aria-hidden="true"></span>Account</h2>
                     <p>Your prepaid credit and what you have spent.</p>
@@ -241,7 +236,6 @@
                     <a href="#area-answers" class="toc-link">Answers</a>
                     <a href="#area-analytics" class="toc-link">Analytics</a>
                     <a href="#area-actions" class="toc-link">Actions</a>
-                    <a href="#area-ads" class="toc-link">ChatGPT Ads</a>
                     <a href="#area-account" class="toc-link">Account</a>
                     <a href="#soon" class="toc-link">Coming: Articles, Attribution, Automate</a>
                 </nav>
