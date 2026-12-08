@@ -80,7 +80,7 @@
                                 <section id="organised" class="content-section">
                     <h2>How the API is organised</h2>
 
-                    <p>Routes are grouped into seven areas: Answers, Analytics, Actions, Articles, Attribution, Automate and Account. Each area holds resources, and each route is one operation on one resource. The sidebar follows the same grouping. Articles, Attribution and Automate have no public routes yet.</p>
+                    <p>Routes are grouped into eight areas: Answers, Analytics, Actions, ChatGPT Ads, Articles, Attribution, Automate and Account. Each area holds resources, and each route is one operation on one resource. The sidebar follows the same grouping. Articles, Attribution and Automate have no public routes yet.</p>
                     <p>Some routes read what another produced, such as answers after a run. <a href="../concepts/capabilities">API capabilities</a> lists every operation and what each one needs.</p>
                 </section>
 <section id="envelope" class="content-section">
@@ -120,17 +120,18 @@
                 <section id="jobs" class="content-section">
                     <h2>Jobs: runs, audits and recommendations</h2>
 
-                    <p>Work that takes a while answers <code>202 Accepted</code> with an id and a status URL. Poll the status URL until the status is a finished one. A refused or failed start is never charged.</p>
+                    <p>Work that takes a while answers <code>202 Accepted</code> with an id and a status URL. Poll the status URL until the status is a finished one. A large ChatGPT Ads run can take hours. A refused or failed start is never charged.</p>
                     <table class="params-table"><thead><tr><th>Start</th><th>Poll</th></tr></thead><tbody>
 <tr><td><a href="reference#op-runs-start"><code>POST /v1/runs</code></a></td><td><a href="reference#op-runs-get"><code>GET /v1/runs/{id}</code></a></td></tr>
 <tr><td><a href="reference#op-audits-create"><code>POST /v1/audits</code></a></td><td><a href="reference#op-audits-get"><code>GET /v1/audits/{id}</code></a></td></tr>
+<tr><td><a href="reference#op-chatgpt-ads-runs-start"><code>POST /v1/chatgpt-ads/runs</code></a></td><td><a href="reference#op-chatgpt-ads-runs-get"><code>GET /v1/chatgpt-ads/runs/{id}</code></a></td></tr>
 <tr><td><a href="reference#op-recommendations-content-generate"><code>POST /v1/recommendations/content/generate</code></a></td><td><a href="reference#op-recommendations-content-job"><code>GET /v1/recommendations/content/jobs</code></a></td></tr>
 </tbody></table>
                 </section>
                 <section id="idempotency" class="content-section">
                     <h2>Idempotency</h2>
 
-                    <p>Routes that can charge you take an <code>Idempotency-Key</code> header. Send a new unique value for each action and reuse it only to retry that same action. A retry with the same key is answered from the stored response and charged once. Starting a run, an audit or a recommendation job requires the header.</p>
+                    <p>Routes that can charge you take an <code>Idempotency-Key</code> header. Send a new unique value for each action and reuse it only to retry that same action. A retry with the same key is answered from the stored response and charged once. Starting a run, an audit, a recommendation job or a ChatGPT Ads run requires the header.</p>
                 </section>
                 <section id="errors" class="content-section">
                     <h2>Errors</h2>
@@ -149,13 +150,13 @@
 }</code></pre>
 </div>
                     <table class="params-table"><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>400</code></td><td>Malformed or invalid input. <code>param</code> names the field.</td></tr>
+<tr><td><code>400</code></td><td>Malformed or invalid input. <code>param</code> names the field. ChatGPT Ads starts add <code>no_active_prompts</code>, <code>unknown_prompt_ids</code>, <code>too_many_samples</code>, <code>too_many_countries</code>, <code>too_many_prompt_ids</code> and <code>max_cost_exceeded</code>. Nothing was charged.</td></tr>
 <tr><td><code>401</code></td><td>No key, or a key that is unknown, expired or revoked.</td></tr>
 <tr><td><code>402</code></td><td>Not enough credit or another billing block. The message says what the call costs. Nothing was charged. See <a href="../get-started/billing">Billing and balance</a>.</td></tr>
 <tr><td><code>403</code></td><td>The key may not use that brand.</td></tr>
-<tr><td><code>409</code></td><td>The brand is not in a state where the call can go ahead, such as <code>run_in_progress</code>, <code>brand_kit_not_ready</code> or <code>prompts_not_ready</code>. Nothing was charged.</td></tr>
+<tr><td><code>409</code></td><td>The brand is not in a state where the call can go ahead, such as <code>run_in_progress</code> (also for a brand with an open ChatGPT Ads run), <code>brand_kit_not_ready</code> or <code>prompts_not_ready</code>. Nothing was charged.</td></tr>
 <tr><td><code>429</code></td><td>Too many requests. Wait <code>Retry-After</code> seconds.</td></tr>
-<tr><td><code>503</code></td><td>A dependency is down. Nothing was done or charged. Retry after <code>Retry-After</code> seconds.</td></tr>
+<tr><td><code>503</code></td><td>A dependency is down. Nothing was done or charged. Retry after <code>Retry-After</code> seconds. <code>chatgpt_ads_unavailable</code> means ChatGPT Ads checks are not open for the account yet.</td></tr>
 </tbody></table>
                 </section>
                 <section id="routes" class="content-section">
@@ -169,6 +170,7 @@
 <tr><td><a href="reference#op-prompts-metrics">Metrics and sources</a></td><td>Mention and citation rates, cited domains and URLs</td></tr>
 <tr><td><a href="reference#op-recommendations-content-list">Recommendations</a></td><td>Content fixes from a finished run</td></tr>
 <tr><td><a href="reference#op-audits-create">Audits</a></td><td>Check one site for AI readiness</td></tr>
+<tr><td><a href="reference#op-chatgpt-ads-runs-start">ChatGPT Ads</a></td><td>Start a run, read runs, the report, the prompt scorecard, rivals and the diagnosis. See <a href="../concepts/chatgpt-ads">ChatGPT Ads</a></td></tr>
 <tr><td><a href="reference#op-wallet-balance">Wallet</a></td><td>Balance, quote, ledger, usage and top-up</td></tr>
 </tbody></table>
                 </section>
