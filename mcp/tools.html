@@ -511,7 +511,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-run"><code>get_chatgpt_ads_run</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one ChatGPT Ads run by its id: its state, counts and a page of its results, one per prompt and country, each with its country, state, ads count and, if it was refunded, the reason. This is the run; for the list of runs use <code>get_chatgpt_ads_runs</code>. Poll it after <code>start_chatgpt_ads_run</code>.</p>
+                    <p>Returns one ChatGPT Ads run by its id: its state, counts and a page of its results, one per prompt and country, each with its country, state, ads count and, if it was refunded, the reason (country_not_supported, temporarily_unavailable or could_not_check). This is the run; for the list of runs use <code>get_chatgpt_ads_runs</code>. Poll it after <code>start_chatgpt_ads_run</code>.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>

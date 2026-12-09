@@ -88,7 +88,7 @@
                 <section id="refunds" class="content-section">
                     <h2>Refunds</h2>
                     <ul>
-                        <li>A prompt that could not be checked is refunded once, when the run finishes, usually within a minute. Its row shows <code>refunded: true</code> and a <code>reason</code>.</li>
+                        <li>A prompt that could not be checked is refunded once, when the run finishes, usually within a minute. Its row shows <code>refunded: true</code> and a <code>reason</code>: <code>country_not_supported</code> (ChatGPT ads cannot be checked in that country yet), <code>temporarily_unavailable</code> or <code>could_not_check</code> (start a new run for either).</li>
                         <li>A prompt that was checked is charged, with or without an ad.</li>
                         <li>There is no automatic retry. To check those prompts again, start a new run. It is a new charge.</li>
                         <li>A retry of the same start with the same <code>Idempotency-Key</code> is answered from the stored response and charged once.</li>
