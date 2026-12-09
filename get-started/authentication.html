@@ -91,9 +91,10 @@
                 <section id="errors" class="content-section">
                     <h2>When a key fails</h2>
 
+                    <p>A failed call returns the standard error body, with the code in <code>error.code</code> (such as <code>INVALID_API_KEY</code>). See <a href="../api/#errors">Errors</a> and the <a href="../api/errors">full list of codes</a>.</p>
                     <table class="params-table"><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>401</code></td><td>No key, or the key is unknown, expired or revoked. Check the header, then create a new key.</td></tr>
-<tr><td><code>403</code></td><td>The key is valid but may not use that brand.</td></tr>
+<tr><td><code>403</code></td><td>The key is valid but this call is not allowed for it.</td></tr>
 <tr><td><code>429</code></td><td>Too many requests. Wait <code>Retry-After</code> seconds.</td></tr>
 </tbody></table>
                 </section>

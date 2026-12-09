@@ -37,6 +37,7 @@
                 { group: 'Reference' },
                 ['Overview', 'api/'],
                 ['Endpoints', 'api/reference'],
+                ['Error codes', 'api/errors'],
             ],
         },
         {

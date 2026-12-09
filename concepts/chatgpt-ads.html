@@ -80,8 +80,8 @@
                     <p>Checking a prompt costs <strong>$0.012</strong>, for each country, whatever ChatGPT shows. The whole run is charged from your prepaid balance when the start is accepted, so the 202 response already carries the amount in <code>charged</code>.</p>
                     <ul>
                         <li>To see the cost first, call <a href="../api/reference#op-wallet-quote"><code>POST /v1/wallet/quote</code></a> with the action <code>ads.run</code> and the number of prompts checked (prompts times countries) as the quantity. In Claude, the assistant calls <code>get_cost_estimate</code> and waits for your yes.</li>
-                        <li>To cap the spend, send <code>max_cost</code>. If the quote is higher, the start is refused with <code>400 max_cost_exceeded</code> and nothing is charged.</li>
-                        <li>If your balance cannot cover the run, the start is refused with <code>402 insufficient_credit</code>. Nothing is charged and no run is created.</li>
+                        <li>To cap the spend, send <code>max_cost</code>. If the quote is higher, the start is refused with <code>400 MAX_COST_EXCEEDED</code> and nothing is charged.</li>
+                        <li>If your balance cannot cover the run, the start is refused with <code>402 INSUFFICIENT_CREDIT</code>. Nothing is charged and no run is created.</li>
                     </ul>
                     <p>See <a href="../get-started/billing">Billing and balance</a> for how the prepaid balance works.</p>
                 </section>
@@ -98,10 +98,10 @@
                 <section id="limits" class="content-section">
                     <h2>Limits</h2>
                     <table class="params-table"><thead><tr><th>Limit</th><th>Value</th><th>If you go over</th></tr></thead><tbody>
-<tr><td>Prompts checked per run (prompts times countries)</td><td>500</td><td><code>400 too_many_samples</code></td></tr>
-<tr><td>Open runs per brand</td><td>1</td><td><code>409 run_in_progress</code>. Nothing is charged. Poll the open run.</td></tr>
-<tr><td>Countries per run</td><td>5</td><td><code>400 invalid_request</code> (<code>param</code> is <code>countries</code>)</td></tr>
-<tr><td>Prompt ids per run</td><td>100</td><td><code>400 too_many_prompt_ids</code></td></tr>
+<tr><td>Prompts checked per run (prompts times countries)</td><td>500</td><td><code>400 TOO_MANY_SAMPLES</code></td></tr>
+<tr><td>Open runs per brand</td><td>1</td><td><code>409 RUN_IN_PROGRESS</code>. Nothing is charged. Poll the open run.</td></tr>
+<tr><td>Countries per run</td><td>5</td><td><code>400 INVALID_REQUEST</code> (<code>details</code> names <code>countries</code>)</td></tr>
+<tr><td>Prompt ids per run</td><td>100</td><td><code>400 TOO_MANY_PROMPT_IDS</code></td></tr>
 <tr><td>Window for the results</td><td>92 days</td><td>The default window is the last 7 days.</td></tr>
 </tbody></table>
                     <p>ChatGPT Ads calls also have their own rate limit, separate from reads and writes elsewhere in the API. A <code>429</code> carries <code>Retry-After</code>.</p>
@@ -140,7 +140,7 @@
                 </section>
                 <section id="availability" class="content-section">
                     <h2>Availability</h2>
-                    <p>ChatGPT Ads checks are opened account by account. If yours is not open, every ChatGPT Ads route answers <code>503 chatgpt_ads_unavailable</code>. Nothing is charged.</p>
+                    <p>ChatGPT Ads checks are opened account by account. If yours is not open, every ChatGPT Ads route answers <code>503 CHATGPT_ADS_UNAVAILABLE</code>. Nothing is charged.</p>
                     <p>The MCP tools are available when ChatGPT Ads tools are enabled for your connection. If you do not see them in your assistant, use the API.</p>
                 </section>
 

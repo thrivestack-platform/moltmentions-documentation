@@ -106,7 +106,7 @@
 }</code></pre>
 </div>
                     <ul>
-                        <li><code>meta.request_id</code> is also sent as the <code>X-Request-Id</code> header. Quote it when you contact support.</li>
+                        <li><code>meta.request_id</code> is also sent as the <code>X-Request-Id</code> header. Quote it when you contact support. An error carries the id in the header only.</li>
                         <li><code>meta.cost</code> is what <em>this call</em> cost, as a decimal string in USD. A free call shows <code>"0.000000"</code>. On a job that has just started, <code>state</code> is <code>estimated</code>.</li>
                         <li>New fields can appear in <code>meta</code> at any time. Ignore the ones you do not know.</li>
                     </ul>
@@ -115,7 +115,7 @@
                     <h2>Pagination</h2>
 
                     <p>List routes take <code>limit</code> (default 25, maximum 100) and <code>cursor</code>. When <code>page.next_cursor</code> is not <code>null</code>, pass it back as <code>cursor</code> to get the next page. <code>page.total_count</code> can be <code>null</code> where counting is slow.</p>
-                    <p>A cursor is opaque. Do not parse it. It works for 24 hours, only on the route and with the filters and <code>limit</code> it was issued for. Anything else returns <code>400 invalid_cursor</code>.</p>
+                    <p>A cursor is opaque. Do not parse it. It works for 24 hours, only on the route and with the filters and <code>limit</code> it was issued for. Anything else returns <code>400 INVALID_CURSOR</code>.</p>
                 </section>
                 <section id="jobs" class="content-section">
                     <h2>Jobs: runs, audits and recommendations</h2>
@@ -140,23 +140,38 @@
                     <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Error</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
 <pre><code>{
+  &quot;success&quot;: false,
   &quot;error&quot;: {
-    &quot;type&quot;: &quot;invalid_request&quot;,
-    &quot;code&quot;: &quot;invalid_cursor&quot;,
-    &quot;message&quot;: &quot;The cursor does not match this request.&quot;,
-    &quot;param&quot;: &quot;cursor&quot;,
-    &quot;request_id&quot;: &quot;req_01HV...&quot;
+    &quot;code&quot;: &quot;INVALID_CURSOR&quot;,
+    &quot;status_code&quot;: 400,
+    &quot;message&quot;: &quot;The cursor is not valid. Start the list again without a cursor, and use the cursor from the latest page for the next one.&quot;,
+    &quot;details&quot;: [{ &quot;field&quot;: &quot;cursor&quot;, &quot;message&quot;: &quot;The cursor does not match this request.&quot; }],
+    &quot;timestamp&quot;: &quot;2026-12-09T09:30:00.000Z&quot;
   }
 }</code></pre>
 </div>
+                    <table class="params-table"><thead><tr><th>Field</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>success</code></td><td>Always <code>false</code> on an error.</td></tr>
+<tr><td><code>error.code</code></td><td>A stable name in UPPER_SNAKE_CASE. Branch on this. Every code is listed on <a href="errors">Error codes</a>.</td></tr>
+<tr><td><code>error.status_code</code></td><td>The HTTP status, repeated in the body.</td></tr>
+<tr><td><code>error.message</code></td><td>What happened, then what to do about it. It is written for people: show it, but do not parse it.</td></tr>
+<tr><td><code>error.details</code></td><td>For a bad field, a list of <code>{ &quot;field&quot;, &quot;message&quot; }</code>. For everything else, an object with the error <code>type</code> (such as <code>authentication_error</code> or <code>billing_error</code>) and, when waiting helps, <code>retry_after_sec</code>. Other keys, such as a limit, can appear.</td></tr>
+<tr><td><code>error.timestamp</code></td><td>When the error was made, in UTC.</td></tr>
+</tbody></table>
+                    <ul>
+                        <li>The request id is the <code>X-Request-Id</code> response header. An error body does not carry it. Quote it when you contact support.</li>
+                        <li>On <code>429</code> and <code>503</code>, wait the number of seconds in the <code>Retry-After</code> header (also <code>details.retry_after_sec</code>).</li>
+                        <li>A refused call is never charged.</li>
+                    </ul>
+                    <p>The status says what kind of problem it is:</p>
                     <table class="params-table"><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>400</code></td><td>Malformed or invalid input. <code>param</code> names the field. ChatGPT Ads starts add <code>no_active_prompts</code>, <code>unknown_prompt_ids</code>, <code>too_many_samples</code>, <code>too_many_prompt_ids</code> and <code>max_cost_exceeded</code>. Nothing was charged.</td></tr>
+<tr><td><code>400</code></td><td>Malformed or invalid input. <code>details</code> names the field. ChatGPT Ads starts add <code>NO_ACTIVE_PROMPTS</code>, <code>UNKNOWN_PROMPT_IDS</code>, <code>TOO_MANY_SAMPLES</code>, <code>TOO_MANY_PROMPT_IDS</code> and <code>MAX_COST_EXCEEDED</code>. Nothing was charged.</td></tr>
 <tr><td><code>401</code></td><td>No key, or a key that is unknown, expired or revoked.</td></tr>
-<tr><td><code>402</code></td><td>Not enough credit or another billing block. The message says what the call costs. Nothing was charged. See <a href="../get-started/billing">Billing and balance</a>.</td></tr>
-<tr><td><code>403</code></td><td>The key may not use that brand.</td></tr>
-<tr><td><code>409</code></td><td>The brand is not in a state where the call can go ahead, such as <code>run_in_progress</code> (also for a brand with an open ChatGPT Ads run), <code>brand_kit_not_ready</code> or <code>prompts_not_ready</code>. Nothing was charged.</td></tr>
+<tr><td><code>402</code></td><td>Not enough credit or another billing block, such as <code>INSUFFICIENT_CREDIT</code>, <code>SPEND_LIMIT_REACHED</code>, <code>ACCOUNT_SUSPENDED</code> or <code>PAYMENT_METHOD_REQUIRED</code>. The message says what the call costs. Nothing was charged. See <a href="../get-started/billing">Billing and balance</a>.</td></tr>
+<tr><td><code>403</code></td><td>The key is valid but this call is not allowed for it: <code>FORBIDDEN</code>, <code>API_KEY_NOT_ALLOWED</code> (the route needs a login token, not a key), <code>PLAN_NOT_SUPPORTED</code> or <code>KEY_OWNER_ACCESS_REVOKED</code>.</td></tr>
+<tr><td><code>409</code></td><td>The brand is not in a state where the call can go ahead, such as <code>RUN_IN_PROGRESS</code> (also for a brand with an open ChatGPT Ads run), <code>BRAND_KIT_NOT_READY</code> or <code>PROMPTS_NOT_READY</code>. Nothing was charged.</td></tr>
 <tr><td><code>429</code></td><td>Too many requests. Wait <code>Retry-After</code> seconds.</td></tr>
-<tr><td><code>503</code></td><td>A dependency is down. Nothing was done or charged. Retry after <code>Retry-After</code> seconds. <code>chatgpt_ads_unavailable</code> means ChatGPT Ads checks are not open for the account yet.</td></tr>
+<tr><td><code>503</code></td><td>A dependency is down. Nothing was done or charged. Retry after <code>Retry-After</code> seconds. <code>CHATGPT_ADS_UNAVAILABLE</code> means ChatGPT Ads checks are not open for the account yet.</td></tr>
 </tbody></table>
                 </section>
                 <section id="routes" class="content-section">

@@ -33,14 +33,31 @@
         return `<span class="mark" style="--mark:url('../assets/logos/${m[0]}.svg')${m[1] ? `;--mark-color:${m[1]}` : ''}" aria-hidden="true"></span>`;
     }
     const SCOPE_NOTE = { read: 'Read data. Free.', write: 'Change saved data.', run: 'Start work that can be charged.' };
+    // The public error body: {success, error: {code, status_code, message, details, timestamp}}. `code` is UPPER_SNAKE_CASE,
+    // `message` says what happened and then what to do, and the request id is the X-Request-Id header, not a body field.
     const ERRORS = {
-        400: { title: 'Invalid request', description: 'Malformed or invalid input. `param` names the field; a missing required field is reported once the key is verified.', type: 'invalid_request_error', code: 'invalid_request', message: 'The request is not valid' },
-        401: { title: 'Unauthorized', description: 'No key, or a key that is unknown, expired or revoked.', type: 'authentication_error', code: 'invalid_api_key', message: 'The API key is not valid' },
-        402: { title: 'Payment required', description: '`insufficient_credit` (top up), `spend_limit_reached`, `account_suspended` or `payment_method_required`. Nothing was charged.', type: 'billing_error', code: 'insufficient_credit', message: 'Your balance is too low for this call' },
-        403: { title: 'Forbidden', description: 'The key may not use that brand (`brand_domain_not_allowed`).', type: 'authorization_error', code: 'brand_domain_not_allowed', message: 'This key cannot use that brand' },
-        429: { title: 'Rate limited', description: 'Too many requests. Wait `Retry-After` seconds.', type: 'rate_limit_error', code: 'rate_limited', message: 'Too many requests' },
-        503: { title: 'Unavailable', description: 'A dependency is down, so nothing was done or charged. Retry after `Retry-After` seconds.', type: 'api_error', code: 'service_unavailable', message: 'Try again shortly' },
+        400: { title: 'Invalid request', description: 'Malformed or invalid input. `details` lists each wrong field as `{field, message}`; a missing required field is reported once the key is verified.', type: 'invalid_request_error', code: 'INVALID_REQUEST', message: 'The request is not valid. Correct the request as described in `details` and send it again.' },
+        401: { title: 'Unauthorized', description: 'No key, or a key that is unknown, expired or revoked.', type: 'authentication_error', code: 'INVALID_API_KEY', message: 'The key sent with this request was not recognised. Check that you copied the whole key and that it is for this environment.' },
+        402: { title: 'Payment required', description: '`INSUFFICIENT_CREDIT` (top up), `SPEND_LIMIT_REACHED`, `ACCOUNT_SUSPENDED` or `PAYMENT_METHOD_REQUIRED`. Nothing was charged.', type: 'billing_error', code: 'INSUFFICIENT_CREDIT', message: 'This account has no credit left (this call costs $0.012000), so it was not made and you were not charged. Top up in your dashboard, then retry.' },
+        403: { title: 'Forbidden', description: 'The key may not use this route or brand (`FORBIDDEN`).', type: 'authorization_error', code: 'FORBIDDEN', message: 'This request is not allowed for this key or brand. Check that you are using the right key for the right brand.' },
+        429: { title: 'Rate limited', description: 'Too many requests. Wait the `Retry-After` seconds (also `details.retry_after_sec`).', type: 'rate_limit_error', code: 'RATE_LIMITED', message: 'Too many requests for this key. Wait for the number of seconds in the Retry-After header, send fewer requests per second, then retry.', retryAfterSec: 1 },
+        503: { title: 'Unavailable', description: 'A dependency is down, so nothing was done or charged. Retry after `Retry-After` seconds (also `details.retry_after_sec`).', type: 'api_error', code: 'SERVICE_UNAVAILABLE', message: 'The API could not check your key right now. Retry after the number of seconds in the Retry-After header. Nothing was billed.', retryAfterSec: 1 },
     };
+    const EXAMPLE_ERROR_TIME = '2026-12-09T09:30:00.000Z';
+    function errorExample(status, e, field) {
+        const fieldError = status === 400 && field;
+        const details = fieldError
+            ? [{ field, message: `${field} is required` }]
+            : Object.assign({ type: e.type }, e.retryAfterSec ? { retry_after_sec: e.retryAfterSec } : {});
+        return {
+            success: false,
+            error: {
+                code: e.code, status_code: status,
+                message: fieldError ? `${field} is required. Add it and send the request again.` : e.message,
+                details, timestamp: EXAMPLE_ERROR_TIME,
+            },
+        };
+    }
 
     const endpoints = R.endpoints;
     const byId = {};
@@ -250,7 +267,7 @@
             const e = ERRORS[status];
             return {
                 status, title: e.title, description: e.description,
-                example: { error: { type: e.type, code: e.code, message: status === 400 && required ? `${required} is required` : e.message, param: status === 400 ? required : null, request_id: 'req_5b19c2e7a1' } },
+                example: errorExample(status, e, required),
             };
         });
         return [{ status: ok.status, title: ok.title, description: ok.description, example: ok.example }].concat(errors);

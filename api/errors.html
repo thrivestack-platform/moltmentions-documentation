@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every error code the MoltMentions API returns, with what it means and what to do.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Error codes | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/api/errors">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="Error codes | MoltMentions Docs">
+    <meta property="og:description" content="Every error code the MoltMentions API returns, with what it means and what to do.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/api/errors">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>API reference</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">API reference</span>
+                    <h1 class="doc-page-title">Error codes</h1>
+                    <p class="doc-page-description">
+                        Every error code the MoltMentions API returns, with what it means and what to do.
+                    </p>
+                </header>
+
+                <section id="reading" class="content-section">
+                    <h2>Reading an error</h2>
+
+                    <p>Every error has the same body. Branch on <code>error.code</code>, which is UPPER_SNAKE_CASE and does not change. The wording of <code>message</code> can be improved over time, so show it to a person but do not parse it. The full description of the body is in <a href="./#errors">Errors</a> on the API overview.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Error</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;INVALID_CURSOR&quot;,
+    &quot;status_code&quot;: 400,
+    &quot;message&quot;: &quot;The cursor is not valid. Start the list again without a cursor, and use the cursor from the latest page for the next one.&quot;,
+    &quot;details&quot;: [{ &quot;field&quot;: &quot;cursor&quot;, &quot;message&quot;: &quot;The cursor does not match this request.&quot; }],
+    &quot;timestamp&quot;: &quot;2026-12-09T09:30:00.000Z&quot;
+  }
+}</code></pre>
+</div>
+                    <p>The codes are grouped by HTTP status. Each row says what the code means and what to do about it; the <code>message</code> you receive is the specific description of what happened, followed by that advice.</p>
+                </section>
+                <section id="status-400" class="content-section">
+                    <h2>400 Bad request</h2>
+
+                    <p>The request itself is wrong. Nothing was charged.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="above-ceiling"><td><code>ABOVE_CEILING</code></td><td>The limit is above the account's maximum</td><td>Send a limit at or below your account's maximum.</td></tr>
+<tr id="brand-mismatch"><td><code>BRAND_MISMATCH</code></td><td>The brand_domain and brand_id name different brands</td><td>Send one of them, or two that name the same brand.</td></tr>
+<tr id="brand-required"><td><code>BRAND_REQUIRED</code></td><td>The call must name one brand</td><td>Name the brand with brand_domain or brand_id.</td></tr>
+<tr id="invalid-amount"><td><code>INVALID_AMOUNT</code></td><td>The top-up amount is not valid</td><td>Send amount_micros of at least 5000000 ($5), in whole cents.</td></tr>
+<tr id="invalid-cursor"><td><code>INVALID_CURSOR</code></td><td>The cursor is not valid</td><td>Start the list again without a cursor, and use the cursor from the latest page for the next one.</td></tr>
+<tr id="invalid-request"><td><code>INVALID_REQUEST</code></td><td>The request is not valid</td><td>Correct the field listed in details, or the request as described, and send it again.</td></tr>
+<tr id="invalid-url"><td><code>INVALID_URL</code></td><td>The website address is not valid</td><td>Send a full website address that starts with https:// and points to a public site.</td></tr>
+<tr id="invalid-window"><td><code>INVALID_WINDOW</code></td><td>The date window is not valid</td><td>Send a start that is not after the end, spanning at most 92 days.</td></tr>
+<tr id="max-cost-exceeded"><td><code>MAX_COST_EXCEEDED</code></td><td>The run would cost more than max_cost</td><td>Raise max_cost, or ask for fewer samples.</td></tr>
+<tr id="no-active-prompts"><td><code>NO_ACTIVE_PROMPTS</code></td><td>The brand has no active prompts</td><td>Track at least one prompt, then try again.</td></tr>
+<tr id="too-many-countries"><td><code>TOO_MANY_COUNTRIES</code></td><td>The run names too many countries</td><td>Send fewer countries.</td></tr>
+<tr id="too-many-prompt-ids"><td><code>TOO_MANY_PROMPT_IDS</code></td><td>The run names too many prompts</td><td>Send fewer prompt ids.</td></tr>
+<tr id="too-many-samples"><td><code>TOO_MANY_SAMPLES</code></td><td>The run asks for too many samples</td><td>Lower the number of samples, prompts or countries.</td></tr>
+<tr id="unknown-prompt-ids"><td><code>UNKNOWN_PROMPT_IDS</code></td><td>Some prompt ids are not tracked for this brand</td><td>Send only ids from GET /v1/prompts.</td></tr>
+<tr id="url-unreachable"><td><code>URL_UNREACHABLE</code></td><td>The website could not be reached</td><td>Check that the site is public and loads in a browser, then try again.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-401" class="content-section">
+                    <h2>401 Unauthorized</h2>
+
+                    <p>The key or token is missing or not accepted.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="api-key-expired"><td><code>API_KEY_EXPIRED</code></td><td>The API key has expired</td><td>Create a new key in your dashboard and use it instead.</td></tr>
+<tr id="api-key-revoked"><td><code>API_KEY_REVOKED</code></td><td>The API key has been revoked</td><td>Create a new key in your dashboard and use it instead.</td></tr>
+<tr id="invalid-api-key"><td><code>INVALID_API_KEY</code></td><td>The API key is not valid</td><td>Check that you copied the whole key and that it is for this environment. Create a new key in your dashboard if you are not sure.</td></tr>
+<tr id="invalid-token"><td><code>INVALID_TOKEN</code></td><td>The login token is not valid</td><td>Sign in again to get a new login token.</td></tr>
+<tr id="missing-api-key"><td><code>MISSING_API_KEY</code></td><td>No API key was sent</td><td>Send your API key in the Authorization header as <code>Authorization: Bearer &lt;key&gt;</code>, or in the X-Api-Key header. Create a key in your dashboard if you do not have one.</td></tr>
+<tr id="missing-token"><td><code>MISSING_TOKEN</code></td><td>No login token was sent</td><td>Send your login token as <code>Authorization: Bearer &lt;token&gt;</code>. Sign in again if you do not have one.</td></tr>
+<tr id="token-expired"><td><code>TOKEN_EXPIRED</code></td><td>The login token has expired</td><td>Sign in again to get a new login token.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-402" class="content-section">
+                    <h2>402 Payment required</h2>
+
+                    <p>A billing block. Nothing was charged. See <a href="../get-started/billing">Billing and balance</a>.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="account-suspended"><td><code>ACCOUNT_SUSPENDED</code></td><td>This account is suspended</td><td>Update billing in your dashboard to restore access.</td></tr>
+<tr id="entitlement-exhausted"><td><code>ENTITLEMENT_EXHAUSTED</code></td><td>A plan limit has been reached</td><td>Ask for less, or contact support to raise the limit.</td></tr>
+<tr id="insufficient-credit"><td><code>INSUFFICIENT_CREDIT</code></td><td>Not enough credit</td><td>Top up in your dashboard (POST /v1/wallet/topup), then retry. GET /v1/wallet/balance shows what is available.</td></tr>
+<tr id="payment-method-required"><td><code>PAYMENT_METHOD_REQUIRED</code></td><td>There is no payment method on this account</td><td>Add a payment method in your dashboard, then retry.</td></tr>
+<tr id="payment-required"><td><code>PAYMENT_REQUIRED</code></td><td>A plan or payment change is needed</td><td>Check your plan and billing in your dashboard, then retry.</td></tr>
+<tr id="report-locked"><td><code>REPORT_LOCKED</code></td><td>This report is locked on your plan</td><td>Upgrade your plan in your dashboard to unlock the full report.</td></tr>
+<tr id="spend-limit-reached"><td><code>SPEND_LIMIT_REACHED</code></td><td>The spend limit has been reached</td><td>Raise the spend limit in your dashboard, then retry.</td></tr>
+<tr id="subscription-not-eligible"><td><code>SUBSCRIPTION_NOT_ELIGIBLE</code></td><td>Your plan does not include this</td><td>Start or upgrade a plan in your dashboard, then retry.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-403" class="content-section">
+                    <h2>403 Forbidden</h2>
+
+                    <p>The key is valid but this call is not allowed for it.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="api-key-not-allowed"><td><code>API_KEY_NOT_ALLOWED</code></td><td>An API key cannot be used here</td><td>Call this route with your login token, not with an API key.</td></tr>
+<tr id="forbidden"><td><code>FORBIDDEN</code></td><td>This request is not allowed</td><td>Check that you are using the right key for the right brand. If this is unexpected, contact support and quote the X-Request-Id response header.</td></tr>
+<tr id="key-owner-access-revoked"><td><code>KEY_OWNER_ACCESS_REVOKED</code></td><td>The key's owner no longer has access</td><td>Create a new key as a user who still has access to this account and brand.</td></tr>
+<tr id="plan-not-supported"><td><code>PLAN_NOT_SUPPORTED</code></td><td>This plan cannot use the public API</td><td>Use a MoltMentions account, which is the only plan the public API supports for now.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-404" class="content-section">
+                    <h2>404 Not found</h2>
+
+                    <p>The route, brand or resource does not exist for this account.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="audit-not-found"><td><code>AUDIT_NOT_FOUND</code></td><td>The audit was not found</td><td>Check the audit id with GET /v1/audits.</td></tr>
+<tr id="brand-not-found"><td><code>BRAND_NOT_FOUND</code></td><td>The brand was not found</td><td>Create it with POST /v1/brands (MCP: create_brand), or list the account's brands with GET /v1/brands (MCP: list_brands), then retry.</td></tr>
+<tr id="content-recommendation-job-not-found"><td><code>CONTENT_RECOMMENDATION_JOB_NOT_FOUND</code></td><td>The recommendation job was not found</td><td>Start one with POST /v1/recommendations/content/generate.</td></tr>
+<tr id="probe-not-found"><td><code>PROBE_NOT_FOUND</code></td><td>The run was not found</td><td>Check the run id, or start a run with POST /v1/runs.</td></tr>
+<tr id="prompt-not-found"><td><code>PROMPT_NOT_FOUND</code></td><td>The prompt was not found</td><td>Check the prompt id with GET /v1/prompts.</td></tr>
+<tr id="resource-not-found"><td><code>RESOURCE_NOT_FOUND</code></td><td>Not found</td><td>Check the id, and that it belongs to this brand.</td></tr>
+<tr id="route-not-found"><td><code>ROUTE_NOT_FOUND</code></td><td>No such route</td><td>Check the path and the version prefix (/v1) against the API reference.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-other4" class="content-section">
+                    <h2>405, 413, 415 and 422</h2>
+
+                    <p>A method, size, media type or repeated-key problem.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="method-not-allowed"><td><code>METHOD_NOT_ALLOWED</code><br><span class="muted">405</span></td><td>This route does not support that method</td><td>Use one of the methods listed in the Allow header.</td></tr>
+<tr id="payload-too-large"><td><code>PAYLOAD_TOO_LARGE</code><br><span class="muted">413</span></td><td>The request body is too large</td><td>Send a smaller body. The size limit for this route is in the API reference.</td></tr>
+<tr id="unsupported-media-type"><td><code>UNSUPPORTED_MEDIA_TYPE</code><br><span class="muted">415</span></td><td>The request body must be JSON</td><td>Send the body as JSON and set the header <code>Content-Type: application/json</code>.</td></tr>
+<tr id="idempotency-key-reuse"><td><code>IDEMPOTENCY_KEY_REUSE</code><br><span class="muted">422</span></td><td>That Idempotency-Key was used for a different request</td><td>Use a new Idempotency-Key for a new request, or resend the original request with the same key.</td></tr>
+<tr id="no-matching-prompts"><td><code>NO_MATCHING_PROMPTS</code><br><span class="muted">422</span></td><td>No prompt matches your filters</td><td>Loosen or remove the filters, or check the prompt ids with GET /v1/prompts, then start the run again.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-409" class="content-section">
+                    <h2>409 Conflict</h2>
+
+                    <p>The brand or key is not in a state where the call can go ahead.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="answers-not-kept"><td><code>ANSWERS_NOT_KEPT</code></td><td>The answers were not saved</td><td>Save the answers of a run first, then generate the recommendations.</td></tr>
+<tr id="audit-in-progress"><td><code>AUDIT_IN_PROGRESS</code></td><td>An audit is already in progress for this brand</td><td>Wait for it to finish (GET /v1/audits shows its status), then start another.</td></tr>
+<tr id="brand-archived"><td><code>BRAND_ARCHIVED</code></td><td>The brand is archived</td><td>Restore the brand, or use another one.</td></tr>
+<tr id="brand-busy"><td><code>BRAND_BUSY</code></td><td>A prompt generation is already running for this brand</td><td>Wait for it to finish (retry after the number of seconds in the Retry-After header), then try again.</td></tr>
+<tr id="brand-kit-conflict"><td><code>BRAND_KIT_CONFLICT</code></td><td>The brand kit was changed by someone else</td><td>Read the current brand kit, apply your change to it and save again.</td></tr>
+<tr id="brand-kit-not-ready"><td><code>BRAND_KIT_NOT_READY</code></td><td>The brand's setup is not finished</td><td>Run POST /v1/brand-kit/enrich for each step (details, buyers, competitors, personas, topics), save each result with PUT /v1/brand/preferences, then retry.</td></tr>
+<tr id="brand-name-taken"><td><code>BRAND_NAME_TAKEN</code></td><td>That brand name is taken</td><td>Choose a different name.</td></tr>
+<tr id="conflict"><td><code>CONFLICT</code></td><td>The request conflicts with the current state</td><td>Read the current state and try again. If it continues, contact support and quote the X-Request-Id response header.</td></tr>
+<tr id="idempotency-in-progress"><td><code>IDEMPOTENCY_IN_PROGRESS</code></td><td>The first request with this Idempotency-Key is still running</td><td>Wait a moment, then retry with the same Idempotency-Key to get its answer.</td></tr>
+<tr id="idempotency-replay-unavailable"><td><code>IDEMPOTENCY_REPLAY_UNAVAILABLE</code></td><td>The saved answer is too large to replay</td><td>Read the result from the matching read route instead.</td></tr>
+<tr id="key-limit-reached"><td><code>KEY_LIMIT_REACHED</code></td><td>The limit on keys has been reached</td><td>Revoke a key you no longer use, then create the new one.</td></tr>
+<tr id="key-not-active"><td><code>KEY_NOT_ACTIVE</code></td><td>The key is not active</td><td>Use an active key, or create a new one.</td></tr>
+<tr id="no-completed-run"><td><code>NO_COMPLETED_RUN</code></td><td>This brand has not been run yet</td><td>Start a run with POST /v1/runs, wait for it to finish (GET /v1/runs/latest shows its status), then retry.</td></tr>
+<tr id="prompts-not-kept"><td><code>PROMPTS_NOT_KEPT</code></td><td>The tracked prompts were run once and not saved</td><td>Save the tracked prompts first, then run them again.</td></tr>
+<tr id="prompts-not-ready"><td><code>PROMPTS_NOT_READY</code></td><td>This brand has no saved prompts</td><td>Run POST /v1/prompts/generate-for-topics, save the prompts with PUT /v1/prompts, then retry.</td></tr>
+<tr id="run-in-progress"><td><code>RUN_IN_PROGRESS</code></td><td>A run is already in progress for this brand</td><td>Wait for it to finish (GET /v1/runs/latest shows its status), then start a new run.</td></tr>
+<tr id="run-not-started"><td><code>RUN_NOT_STARTED</code></td><td>The run was not started</td><td>Retry with the same Idempotency-Key. If it continues, contact support and quote the X-Request-Id response header.</td></tr>
+<tr id="subscription-paused"><td><code>SUBSCRIPTION_PAUSED</code></td><td>This account's subscription is paused</td><td>Resume the subscription in your dashboard, then retry.</td></tr>
+<tr id="wallet-plan-required"><td><code>WALLET_PLAN_REQUIRED</code></td><td>The Wallet plan has not started</td><td>Make the first $5 payment from your dashboard to start the Wallet plan, then top up.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-429" class="content-section">
+                    <h2>429 Too many requests</h2>
+
+                    <p>Wait for the <code>Retry-After</code> seconds, then retry.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="concurrency-limited"><td><code>CONCURRENCY_LIMITED</code></td><td>Too many calls are running at once</td><td>Wait for one of your running calls to finish, then retry.</td></tr>
+<tr id="rate-limited"><td><code>RATE_LIMITED</code></td><td>Too many requests</td><td>Wait for the number of seconds in the Retry-After header, send fewer requests per second, then retry.</td></tr>
+<tr id="upstream-rate-limited"><td><code>UPSTREAM_RATE_LIMITED</code></td><td>The service behind the API is rate limited right now</td><td>Wait for the number of seconds in the Retry-After header, then retry.</td></tr>
+</tbody></table>
+                </section>
+                <section id="status-5xx" class="content-section">
+                    <h2>500, 502, 503 and 504</h2>
+
+                    <p>Something failed on our side or behind the API. Retry; <code>Retry-After</code> says when on a 503.</p>
+                    <table class="params-table"><thead><tr><th>Code</th><th>What it means</th><th>What to do</th></tr></thead><tbody>
+<tr id="internal-error"><td><code>INTERNAL_ERROR</code><br><span class="muted">500</span></td><td>Something went wrong on our side</td><td>Retry in a moment. If it continues, contact support and quote the X-Request-Id response header.</td></tr>
+<tr id="upstream-error"><td><code>UPSTREAM_ERROR</code><br><span class="muted">502</span></td><td>The service behind the API failed</td><td>Retry in a minute. Nothing was billed. If it continues, contact support and quote the X-Request-Id response header.</td></tr>
+<tr id="billing-unavailable"><td><code>BILLING_UNAVAILABLE</code><br><span class="muted">503</span></td><td>Billing could not be checked</td><td>Retry shortly. The call was not made and you were not charged.</td></tr>
+<tr id="chatgpt-ads-unavailable"><td><code>CHATGPT_ADS_UNAVAILABLE</code><br><span class="muted">503</span></td><td>ChatGPT Ads is not available</td><td>Try again later. If it continues, contact support and quote the X-Request-Id response header.</td></tr>
+<tr id="identity-unavailable"><td><code>IDENTITY_UNAVAILABLE</code><br><span class="muted">503</span></td><td>The API could not authorize your request</td><td>Retry shortly. If it continues, contact support and quote the X-Request-Id response header.</td></tr>
+<tr id="service-unavailable"><td><code>SERVICE_UNAVAILABLE</code><br><span class="muted">503</span></td><td>A service the API depends on is unavailable</td><td>Retry after the number of seconds in the Retry-After header. Nothing was billed.</td></tr>
+<tr id="upstream-timeout"><td><code>UPSTREAM_TIMEOUT</code><br><span class="muted">504</span></td><td>The service behind the API took too long</td><td>Retry, and for slow calls such as prompt generation send fewer topics at once. Nothing was billed. If it continues, contact support and quote the X-Request-Id response header.</td></tr>
+</tbody></table>
+                </section>
+
+
+                <div class="page-nav">
+                    <a href="./" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">API overview</span></a>
+                    <a href="reference#op-brand-kit-enrich" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">Endpoints</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 9, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#reading" class="toc-link active">Reading an error</a>
+                    <a href="#status-400" class="toc-link">400 Bad request</a>
+                    <a href="#status-401" class="toc-link">401 Unauthorized</a>
+                    <a href="#status-402" class="toc-link">402 Payment required</a>
+                    <a href="#status-403" class="toc-link">403 Forbidden</a>
+                    <a href="#status-404" class="toc-link">404 Not found</a>
+                    <a href="#status-other4" class="toc-link">405, 413, 415 and 422</a>
+                    <a href="#status-409" class="toc-link">409 Conflict</a>
+                    <a href="#status-429" class="toc-link">429 Too many requests</a>
+                    <a href="#status-5xx" class="toc-link">500, 502, 503 and 504</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>
