@@ -489,7 +489,7 @@
                     <p>Check which ads ChatGPT shows on the brand&rsquo;s prompts, and whether they are the brand&rsquo;s or its rivals&rsquo;. These eight tools are available when ChatGPT Ads tools are enabled for your connection; if your assistant does not list them, they are not enabled for you yet. See <a href="../concepts/chatgpt-ads">ChatGPT Ads</a> for how runs are charged and refunded. Every read covers the last 7 days unless you pass dates, and says which window it used. When the window holds no data, the answer has <code>has_data</code> false and <code>latest_run_at</code>: widen the window or start a run.</p>
 
                     <h3 id="tool-start-chatgpt-ads-run"><code>start_chatgpt_ads_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Asks the brand&rsquo;s saved prompts in ChatGPT, in the countries you choose, and records the ads shown. One prompt in one country is one sample. Call <code>get_cost_estimate</code> with this tool first, show the price, and get a clear yes before calling it. Samples that show no ad are still charged. Failed or skipped samples are refunded when the run finishes. There are no automatic retries: start a new run to check again. A run can take a long time, so poll <code>get_chatgpt_ads_run</code>. It returns a <code>run_id</code>.</p>
+                    <p>Asks the brand&rsquo;s saved prompts in ChatGPT, in the countries you choose, and records the ads shown. You pay per prompt, for each country. Call <code>get_cost_estimate</code> with this tool first, show the price, and get a clear yes before calling it. A prompt that shows no ad is still charged. Prompts that could not be checked are refunded when the run finishes. There is no automatic retry: start a new run to check again. A run can take a long time, so poll <code>get_chatgpt_ads_run</code>. It returns a <code>run_id</code>.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -502,7 +502,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-runs"><code>get_chatgpt_ads_runs</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists the brand&rsquo;s ChatGPT Ads runs, newest first, up to 20, with their state, sample counts and what was charged and refunded. This is the list of runs; for one run and its samples use <code>get_chatgpt_ads_run</code>.</p>
+                    <p>Lists the brand&rsquo;s ChatGPT Ads runs, newest first, up to 20, with their state, how many prompts were checked and what was charged and refunded. This is the list of runs; for one run and its prompts use <code>get_chatgpt_ads_run</code>.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -511,7 +511,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-run"><code>get_chatgpt_ads_run</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one ChatGPT Ads run by its id: its state, counts and a page of its samples, each with its country, state, ads count and, if it was refunded, the reason. This is the run; for the list of runs use <code>get_chatgpt_ads_runs</code>. Poll it after <code>start_chatgpt_ads_run</code>.</p>
+                    <p>Returns one ChatGPT Ads run by its id: its state, counts and a page of its results, one per prompt and country, each with its country, state, ads count and, if it was refunded, the reason. This is the run; for the list of runs use <code>get_chatgpt_ads_runs</code>. Poll it after <code>start_chatgpt_ads_run</code>.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -544,7 +544,7 @@
                             <tr><td><code>status</code></td><td>string</td><td>No</td><td>Only prompts with this status.</td></tr>
                             <tr><td><code>topic</code></td><td>string</td><td>No</td><td>Only prompts for this topic.</td></tr>
                             <tr><td><code>country</code></td><td>string</td><td>No</td><td>Two-letter country code.</td></tr>
-                            <tr><td><code>min_samples</code></td><td>number</td><td>No</td><td>Prompts with fewer samples are marked low confidence. 0 to 50, default 3.</td></tr>
+                            <tr><td><code>min_samples</code></td><td>number</td><td>No</td><td>Prompts checked fewer times are marked low confidence. 0 to 50, default 3.</td></tr>
                             <tr><td><code>sort</code></td><td>string</td><td>No</td><td>One of priority, rival_ads, your_ads, ad_rate or samples. Default priority.</td></tr>
                             <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page. Leave it out for the default of 50, up to 100.</td></tr>
                             <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
@@ -552,7 +552,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-prompt-detail"><code>get_chatgpt_ads_prompt_detail</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>One prompt&rsquo;s score, rivals, creatives and samples with the ads each showed. Use a small limit such as 25.</p>
+                    <p>One prompt&rsquo;s score, rivals, creatives and the ads shown for it. Use a small limit such as 25.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
