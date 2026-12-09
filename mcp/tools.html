@@ -486,23 +486,32 @@
 
                 <section id="chatgpt-ads" class="content-section">
                     <h2>ChatGPT Ads</h2>
-                    <p>Check which ads ChatGPT shows on the brand&rsquo;s prompts, and whether they are the brand&rsquo;s or its rivals&rsquo;. These eight tools are available when ChatGPT Ads tools are enabled for your connection; if your assistant does not list them, they are not enabled for you yet. See <a href="../concepts/chatgpt-ads">ChatGPT Ads</a> for how runs are charged and refunded. Every read covers the last 7 days unless you pass dates, and says which window it used. When the window holds no data, the answer has <code>has_data</code> false and <code>latest_run_at</code>: widen the window or start a run.</p>
+                    <p>Check which ads ChatGPT shows on the brand&rsquo;s prompts, and whether they are the brand&rsquo;s or its rivals&rsquo;. Available when ChatGPT Ads tools are enabled for your connection; if your assistant does not list them, they are not enabled for you yet. See <a href="../concepts/chatgpt-ads">ChatGPT Ads</a> for how runs are charged and refunded.</p>
+                    <ul>
+                        <li><strong>Window:</strong> reads cover the last 7 days unless you pass dates. The answer says which window it used.</li>
+                        <li><strong>No data:</strong> the answer has <code>has_data</code> false and <code>latest_run_at</code>. Widen the window or start a run.</li>
+                    </ul>
 
                     <h3 id="tool-start-chatgpt-ads-run"><code>start_chatgpt_ads_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Asks the brand&rsquo;s saved prompts in ChatGPT, in the countries you choose, and records the ads shown. You pay per prompt, for each country. Call <code>get_cost_estimate</code> with this tool first, show the price, and get a clear yes before calling it. A prompt that shows no ad is still charged. Prompts that could not be checked are refunded when the run finishes. There is no automatic retry: start a new run to check again. A run can take a long time, so poll <code>get_chatgpt_ads_run</code>. It returns a <code>run_id</code>.</p>
+                    <p>Asks the brand&rsquo;s saved prompts in ChatGPT, in the countries you choose, and records the ads shown. It returns a <code>run_id</code>. A run can take a long time, so poll <code>get_chatgpt_ads_run</code>.</p>
+                    <ul>
+                        <li><strong>Price:</strong> you pay per prompt, for each country. Call <code>get_cost_estimate</code> first, show the price and get a clear yes.</li>
+                        <li><strong>Charged:</strong> a prompt that shows no ad is still charged.</li>
+                        <li><strong>Refunded:</strong> prompts that could not be checked, when the run finishes. There is no automatic retry: start a new run to check again.</li>
+                    </ul>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
-                            <tr><td><code>prompt_ids</code></td><td>array of string</td><td>No</td><td>Saved prompt ids to check, 1 to 100. Leave it out for every active prompt.</td></tr>
-                            <tr><td><code>countries</code></td><td>array of string</td><td>No</td><td>Two-letter country codes, 1 to 5. Leave it out to check each prompt in its own country.</td></tr>
-                            <tr><td><code>max_cost</code></td><td>string</td><td>Yes</td><td>The quoted total in USD, such as 0.06, with up to 6 decimals. The call is refused if the cost is higher. Use the total that <code>get_cost_estimate</code> returned.</td></tr>
+                            <tr><td><code>prompt_ids</code></td><td>array of string</td><td>No</td><td>Saved prompt ids to check, 1 to 100. Default: every active prompt.</td></tr>
+                            <tr><td><code>countries</code></td><td>array of string</td><td>No</td><td>Two-letter country codes, 1 to 5. Default: each prompt in its own country.</td></tr>
+                            <tr><td><code>max_cost</code></td><td>string</td><td>Yes</td><td>The total <code>get_cost_estimate</code> returned, in USD, such as 0.06. The call is refused if the cost is higher.</td></tr>
                         </tbody>
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-runs"><code>get_chatgpt_ads_runs</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists the brand&rsquo;s ChatGPT Ads runs, newest first, up to 20, with their state, how many prompts were checked and what was charged and refunded. This is the list of runs; for one run and its prompts use <code>get_chatgpt_ads_run</code>.</p>
+                    <p>Lists the brand&rsquo;s runs, newest first (up to 20), with their state, prompts checked, and what was charged and refunded. For one run use <code>get_chatgpt_ads_run</code>.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -511,7 +520,11 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-run"><code>get_chatgpt_ads_run</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one ChatGPT Ads run by its id: its state, counts and a page of its results, one per prompt and country, each with its country, state, ads count and, if it was refunded, the reason (country_not_supported, temporarily_unavailable or could_not_check). This is the run; for the list of runs use <code>get_chatgpt_ads_runs</code>. Poll it after <code>start_chatgpt_ads_run</code>.</p>
+                    <p>Returns one run by its id: its state, counts and a page of results, one per prompt and country. Poll it after <code>start_chatgpt_ads_run</code>. For the list of runs use <code>get_chatgpt_ads_runs</code>.</p>
+                    <ul>
+                        <li><strong>Each result:</strong> country, state, ads count and, if it was refunded, a reason.</li>
+                        <li><strong>Reasons:</strong> <code>country_not_supported</code>, <code>temporarily_unavailable</code> or <code>could_not_check</code>.</li>
+                    </ul>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -528,8 +541,8 @@
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
-                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
-                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Default: 7 days ago.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Default: today.</td></tr>
                         </tbody>
                     </table>
 
@@ -539,8 +552,8 @@
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
-                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
-                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Default: 7 days ago.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Default: today.</td></tr>
                             <tr><td><code>status</code></td><td>string</td><td>No</td><td>Only prompts with this status.</td></tr>
                             <tr><td><code>topic</code></td><td>string</td><td>No</td><td>Only prompts for this topic.</td></tr>
                             <tr><td><code>country</code></td><td>string</td><td>No</td><td>Two-letter country code.</td></tr>
@@ -558,8 +571,8 @@
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
                             <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The prompt&#x27;s id, from get_chatgpt_ads_prompt_scorecard.</td></tr>
-                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
-                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Default: 7 days ago.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Default: today.</td></tr>
                             <tr><td><code>min_samples</code></td><td>number</td><td>No</td><td>0 to 50, default 3.</td></tr>
                             <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page. Leave it out for the default of 25, up to 100.</td></tr>
                             <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
@@ -572,8 +585,8 @@
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
-                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
-                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Default: 7 days ago.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Default: today.</td></tr>
                             <tr><td><code>limit</code></td><td>number</td><td>No</td><td>How many items to return in one page. Leave it out for the default of 20, up to 50.</td></tr>
                             <tr><td><code>cursor</code></td><td>string</td><td>No</td><td>The next_cursor from the previous page, to get the next page.</td></tr>
                         </tbody>
@@ -585,8 +598,8 @@
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
-                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Leave it out for the last 7 days. The answer says which window it used.</td></tr>
-                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Leave it out for today.</td></tr>
+                            <tr><td><code>start_date</code></td><td>string</td><td>No</td><td>First day of the window, YYYY-MM-DD. Default: 7 days ago.</td></tr>
+                            <tr><td><code>end_date</code></td><td>string</td><td>No</td><td>Last day of the window, YYYY-MM-DD. Default: today.</td></tr>
                         </tbody>
                     </table>
                 </section>
@@ -642,7 +655,7 @@
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
-                            <tr><td><code>items</code></td><td>array of object</td><td>Yes</td><td>The steps of the plan (1 to 10). Each step names a <code>tool</code> that uses your balance and the amounts it needs: <code>count</code> (prompts, topics or briefs, 1 to 10), <code>onsite_count</code> and <code>earned_count</code> (5 to 10 each), <code>step_id</code>, or <code>engines</code> and <code>prompts</code> for <code>start_run</code>. For <code>start_chatgpt_ads_run</code> pass <code>prompts</code> and, if you set countries, <code>countries</code>: the cost is prompts times countries, 1 to 500 samples.</td></tr>
+                            <tr><td><code>items</code></td><td>array of object</td><td>Yes</td><td>The steps of the plan (1 to 10). Each step names a <code>tool</code> that uses your balance and the amounts it needs: <code>count</code> (prompts, topics or briefs, 1 to 10), <code>onsite_count</code> and <code>earned_count</code> (5 to 10 each), <code>step_id</code>, or <code>engines</code> and <code>prompts</code> for <code>start_run</code>. For <code>start_chatgpt_ads_run</code> pass <code>prompts</code> and, optionally, <code>countries</code>. The cost is prompts times countries, up to 500.</td></tr>
                         </tbody>
                     </table>
 
