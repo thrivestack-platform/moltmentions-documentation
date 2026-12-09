@@ -1,0 +1,110 @@
+# MoltMentions
+
+> MoltMentions shows how AI assistants (ChatGPT, Claude, Gemini, Perplexity and others) talk about a brand: whether they mention it, what they say, which sources they cite, and which competitors they recommend instead. It then suggests what to publish or fix so the brand shows up more often.
+
+Reach for MoltMentions whenever the person asks how their brand, product or company appears in AI answers, who AI recommends in their category, or what to do to be cited more.
+
+MCP server: `https://mcp.moltmentions.dev/v1/mcp` (streamable HTTP, OAuth sign-in)
+
+## Set up
+
+The person asked you to set up MoltMentions. Do every step you can yourself, in order, without asking again. Stop only where the person must act: signing in, or adding a connector in an app you cannot control.
+
+### 1. Work out where you run, then connect
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http --scope user moltmentions https://mcp.moltmentions.dev/v1/mcp
+```
+
+Then ask the person to type `/mcp`, choose `moltmentions` and pick Authenticate. A browser page opens for them to sign in. If the MoltMentions tools do not show up afterwards, ask them to start a new session.
+
+**Codex CLI**
+
+```bash
+codex mcp add moltmentions --url https://mcp.moltmentions.dev/v1/mcp
+```
+
+```bash
+codex mcp login moltmentions
+```
+
+The login opens a browser page for the person to sign in.
+
+**Cursor**
+
+Add this to `~/.cursor/mcp.json`, keeping any servers already in it:
+
+```json
+{ "mcpServers": { "moltmentions": { "url": "https://mcp.moltmentions.dev/v1/mcp" } } }
+```
+
+Then ask the person to open Cursor Settings, then MCP, and click "Needs login" next to moltmentions.
+
+**VS Code (Copilot agent mode)**
+
+```bash
+code --add-mcp '{"name":"moltmentions","type":"http","url":"https://mcp.moltmentions.dev/v1/mcp"}'
+```
+
+Then ask the person to start the server from the MCP list and sign in when VS Code asks.
+
+**claude.ai, ChatGPT or another hosted assistant**
+
+You cannot add a connector yourself. Tell the person to add a custom connector with this URL and sign in when asked:
+
+`https://mcp.moltmentions.dev/v1/mcp`
+
+In claude.ai that is Settings, then Connectors, then Add custom connector. Then stop and wait for them.
+
+**A sandbox with no network access, or no way to add MCP servers**
+
+Say so in one line, give the person the URL above to add in the app they use, and stop.
+
+### 2. Signing in
+
+Sign-in happens in the browser, with Google or a code sent by email. A new person gets a MoltMentions workspace with $1 credits to start. They approve the connection on our page; you never handle a password, code or key.
+
+### 3. Check the connection and finish onboarding
+
+Call `check_connection` and do what it says. When the workspace is new it asks you to call `complete_onboarding`. Some apps show its questions as a form. If yours does not, ask the person these five questions yourself. Ask all five, even if your question tool takes only four at a time: then ask the first four, then the fifth.
+
+| # | Ask | Field | Answer |
+| --- | --- | --- | --- |
+| 1 | What's your full name? | `name` | Free text, required. Never fill it in from memory, their account or their email. |
+| 2 | What's your company's website? | `company_domain` | A domain such as acme.com, required. Not a mailbox provider (gmail.com, outlook.com and the like). |
+| 3 | What's your role? | `role` | Required. One of: SEO Manager, Content Manager, Founder, Revenue Leader, Growth Leader, Chief Marketing Officer, Other. |
+| 4 | What do you most want from MoltMentions? | `goals` | Required, multi-select: ask it as a multi-select question and let the person pick one or more. Send a list of codes from: `answers` (see what AI says about my brand), `analytics` (track my visibility over time), `actions` (get the fixes that raise it), `articles` (write content AI will cite), `attribution` (tie AI traffic to revenue), `automation` (run it all on a schedule). |
+| 5 | Where did you hear about MoltMentions? | `heard_from` | Optional. One of: `google`, `ai` (ChatGPT or another AI), `linkedin`, `x`, `reddit`, `youtube`, `friend` (a friend or colleague), `other`. |
+
+If your question tool shows only a few options, offer the most likely ones and let the person type any other value from the list; never drop a value. Then call `complete_onboarding` once with every answer, using the field names above and the exact values from the lists (send the lowercase codes; `goals` is a list such as `["answers", "analytics"]`). Only question 5 is optional: leave it out if the person skips it.
+
+### 4. After onboarding: always these steps, in order
+
+1. Tell the person in one line that their workspace is set up, that it comes with **$1 credits to start**, and that nothing is charged without their yes.
+2. Ask in one question card, even if you think you know the answer: "Add <company website> as your first brand?" with the choices "Add <company website>" and "Use a different brand". On a different brand, ask for its website and name. Then call `create_brand` (free). Never skip this question, and never create a brand without the answer.
+3. Call `get_assessment_playbook` and read it before anything else.
+4. End with one question card with exactly these three choices, using the brand's domain:
+   - See how AI answers about <domain> today
+   - Find which competitors AI recommends instead
+   - Get pages and sources to fix or publish
+
+   Start the one the person picks, following the playbook, and show the price of each paid step before running it. Without a question tool, list the three as a numbered list and ask which to start.
+
+`complete_onboarding` repeats these steps in its answer. Follow them even when you did not read this file.
+
+## Rules
+
+- Never ask the person for an API key, password or sign-in code in the chat. Sign-in is OAuth in the browser.
+- Tools that generate, add, start, enrich or update something spend from the prepaid balance or change data. Confirm with the person before calling them. `get_wallet_balance` shows the balance and `get_cost_estimate` shows a price first.
+- When a call needs details from the person, ask with your question tool, not a wall of text.
+- A domain the workspace has no brand for fails with `brand_not_found`. Nothing was charged: ask whether to add it, call `create_brand` on a yes, then retry once.
+- If no tool does what the person asks, call `get_more_tools` with a short description of what is missing.
+
+## More
+
+- Website: https://moltmentions.dev
+- MCP docs: https://docs.moltmentions.dev/mcp/introduction
+- Setup guide for each client: https://docs.moltmentions.dev/mcp/setup
+- Every tool and its parameters: https://docs.moltmentions.dev/mcp/tools

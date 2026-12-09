@@ -15,6 +15,7 @@ Source of https://docs.moltmentions.dev. A static HTML site: no build step, no f
 | `styles.css`, `mcp/mcp.css` | Brand tokens and components |
 | `scripts/build-search-index.js` | Builds `search-index.json` (generated in CI, not committed) |
 | `infra/s3-cors.json` | CORS rules applied to the bucket on deploy |
+| `artifacts/` | Plain files AI assistants read by link, published at their path inside `artifacts/` (`artifacts/setup/llms.txt` is https://docs.moltmentions.dev/setup/llms.txt). `setup/llms.txt` sets up MoltMentions from an assistant: keep it in step with `complete_onboarding` in thrivestack-mcp |
 
 ## Local preview
 
@@ -23,6 +24,10 @@ npx serve -l 8080 .
 ```
 
 Open http://localhost:8080. Links have no `.html` ("/api/reference", "/api/"), so use a server that maps them, such as `npx serve` above. `python3 -m http.server` and VS Code Live Server only serve files that exist and show "Cannot GET". A new page needs an entry in `SECTIONS` in `script.js`.
+
+## Artifacts
+
+A file in `artifacts/` is published at its path inside the folder, with an explicit content type and a 5-minute cache: `artifacts/setup/llms.txt` is `/setup/llms.txt`. The deploy step handles `.txt`, `.md` and `.json`; add a type there before adding another kind of file. The main sync skips `artifacts/`, so the files are not also served under `/artifacts/`. Locally, `npx serve` shows them under `/artifacts/...`.
 
 ## Clean URLs
 
