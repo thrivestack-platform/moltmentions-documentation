@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Where to find the MoltMentions MCP server: the Official MCP Registry, Glama and GitHub, with the details your client needs to connect.">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme') || 'dark';
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>MCP Directories | MoltMentions Docs</title>
+    <link rel="canonical" href="https://docs.moltmentions.dev/mcp/directories">
+    <meta property="og:site_name" content="MoltMentions Docs">
+    <meta property="og:title" content="MCP Directories | MoltMentions Docs">
+    <meta property="og:description" content="Where to find the MoltMentions MCP server: the Official MCP Registry, Glama and GitHub, with the details your client needs to connect.">
+    <meta property="og:url" content="https://docs.moltmentions.dev/mcp/directories">
+    <link rel="icon" href="../favicon.ico" sizes="48x48">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../mcp/mcp.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../" class="logo"></a>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search documentation... (Ctrl+K)">
+            </div>
+        </div>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" class="btn-primary" target="_blank" rel="noopener noreferrer">Get API key</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="layout-container">
+        <aside class="left-sidebar" id="sidebar"></aside>
+        <div class="resizer" id="sidebar-resizer"></div>
+
+        <main class="main-content">
+            <div class="content-wrapper mcp-doc">
+                <div class="breadcrumbs">
+                    <a href="../">Documentation</a> <i class="fa-solid fa-chevron-right"></i> <span>MCP</span>
+                </div>
+                <header class="doc-page-header">
+                    <span class="doc-page-header-eyebrow">MCP</span>
+                    <h1 class="doc-page-title">MCP Directories</h1>
+                    <p class="doc-page-description">
+                        Where to find the MoltMentions MCP server, and the details your client needs to connect.
+                    </p>
+                </header>
+
+                <section id="listings" class="content-section">
+                    <h2>Where it is listed</h2>
+                    <p>MoltMentions is a hosted MCP server. There is nothing to install: a directory entry only tells your client where the server is. These listings are maintained by us.</p>
+                    <div class="mcp-kv">
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Glama</div>
+                            <div class="mcp-kv-val"><a href="https://glama.ai/mcp/connectors/dev.moltmentions/mcp" target="_blank" rel="noopener noreferrer">MoltMentions on Glama</a>. The listing shows the server status and its tools, and the owner of the listing is verified.</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Official MCP Registry</div>
+                            <div class="mcp-kv-val"><a href="https://registry.modelcontextprotocol.io/v0/servers/dev.moltmentions%2Fmcp/versions/latest" target="_blank" rel="noopener noreferrer">dev.moltmentions/mcp</a>. The <code>dev.moltmentions</code> namespace is verified through DNS on moltmentions.dev, so the entry is tied to this domain.</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">GitHub</div>
+                            <div class="mcp-kv-val"><a href="https://github.com/thrivestack-platform/moltmentions-mcp" target="_blank" rel="noopener noreferrer">thrivestack-platform/moltmentions-mcp</a>. The public repository for the MoltMentions MCP server.</div>
+                        </div>
+                    </div>
+                    <blockquote class="note-callout"><i class="fa-solid fa-circle-info" style="margin-right: 4px;"></i>Other directories may list MoltMentions too, often by copying the Official MCP Registry. If an entry differs from the details below, trust this page.</blockquote>
+                </section>
+
+                <section id="connection-details" class="content-section">
+                    <h2>Connection details</h2>
+                    <p>Whichever listing you start from, these are the details the server expects:</p>
+                    <div class="mcp-kv">
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Name</div>
+                            <div class="mcp-kv-val"><code>dev.moltmentions/mcp</code></div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Server URL</div>
+                            <div class="mcp-kv-val"><code>https://mcp.moltmentions.dev/v1/mcp</code></div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Transport</div>
+                            <div class="mcp-kv-val">Streamable HTTP</div>
+                        </div>
+                        <div class="mcp-kv-row">
+                            <div class="mcp-kv-key">Authentication</div>
+                            <div class="mcp-kv-val">OAuth 2.1, or an API key sent as an <code>Authorization: Bearer</code> header</div>
+                        </div>
+                    </div>
+                    <p>The server needs a MoltMentions account. A request without a token is refused, so a directory that checks the server without credentials will show it as unavailable until it is given a test key.</p>
+                </section>
+
+                <section id="connect" class="content-section">
+                    <h2>Connect from a listing</h2>
+                    <ol>
+                        <li><strong>Copy the server URL</strong> from the table above, or use the one your directory shows.</li>
+                        <li><strong>Add it to your client</strong> as a remote server. <a href="setup">Setup</a> has the steps for Claude, Claude Code, Cursor, VS Code and others.</li>
+                        <li><strong>Sign in.</strong> Clients with OAuth open a sign-in window. Other clients use an API key, which you create in your account. <a href="../get-started/authentication">Authentication</a> explains both.</li>
+                    </ol>
+                </section>
+
+                <section id="report-a-problem" class="content-section">
+                    <h2>Report a problem</h2>
+                    <p>If a listing shows wrong details or a broken link, email <a href="mailto:support@moltmentions.dev">support@moltmentions.dev</a> with the directory name and a link to the entry.</p>
+                </section>
+
+                <div class="page-nav">
+                    <a href="../mcp/setup" class="nav-card prev-card"><i class="fa-solid fa-arrow-left"></i><span class="nav-label">Previous</span><span class="nav-title">MCP: Setup</span></a>
+                    <a href="../mcp/use-cases" class="nav-card next-card"><span class="nav-label">Next</span><span class="nav-title">MCP: Use Cases</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <footer class="content-footer">
+                    <p>Was this page helpful?</p>
+                    <div class="feedback-btns">
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-up"></i> Yes</button>
+                        <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
+                    </div>
+                    <div class="footer-links">
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 9, 2026</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="toc-container sticky-top">
+                <h4>On this page</h4>
+                <nav id="toc" class="toc-nav">
+                    <a href="#listings" class="toc-link active">Where it is listed</a>
+                    <a href="#connection-details" class="toc-link">Connection details</a>
+                    <a href="#connect" class="toc-link">Connect from a listing</a>
+                    <a href="#report-a-problem" class="toc-link">Report a problem</a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="../mcp/mcp.js"></script>
+</body>
+</html>

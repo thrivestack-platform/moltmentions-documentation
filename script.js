@@ -45,6 +45,7 @@
                 { group: 'Connect' },
                 ['Introduction', 'mcp/introduction'],
                 ['Setup', 'mcp/setup'],
+                ['Directories', 'mcp/directories'],
                 { group: 'Use it' },
                 ['Use Cases', 'mcp/use-cases'],
                 ['Prompts', 'mcp/prompts'],
