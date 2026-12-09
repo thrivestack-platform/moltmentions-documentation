@@ -15,7 +15,7 @@
     const LANG_KEY = 'docs_lang';
     const PRICING_URL = 'https://moltmentions.dev/pricing';
     const KEYS_URL = 'https://app.thrivestack.ai/analyze/moltmentions/keys';
-    const SUPPORT_URL = 'mailto:support@thrivestack.ai';
+    const SUPPORT_URL = 'mailto:support@moltmentions.dev';
 
     const SECTIONS = [
         {
