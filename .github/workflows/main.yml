@@ -38,7 +38,7 @@ jobs:
 
     - name: Copy files to S3 bucket
       run: |
-        aws s3 sync ./ s3://${{ secrets.PROD_AWS_S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "README.md"
+        aws s3 sync ./ s3://${{ secrets.PROD_AWS_S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "README.md" --exclude "artifacts/*"
 
     # The site is linked without .html ("/api/reference", "/api/"). S3 and CloudFront do not map those to the
     # files, so each page is also stored under its clean key. Runs after the sync because --delete removes
@@ -52,6 +52,23 @@ jobs:
             *) key="${p%.html}" ;;
           esac
           aws s3api put-object --bucket "${{ secrets.PROD_AWS_S3_BUCKET_NAME }}" --key "$key" --body "$f" --content-type "text/html; charset=utf-8" > /dev/null
+          echo "Published /$key"
+        done
+
+    # Files AI assistants read by link (setup instructions and the like) live in artifacts/ and are published at
+    # their path inside it: artifacts/setup/llms.txt is /setup/llms.txt. Runs after the sync, whose --delete removes
+    # keys that are not files in the repo, and sets the type and caching explicitly instead of guessing.
+    - name: Publish artifacts (plain files for AI assistants)
+      run: |
+        find artifacts -type f | while read -r f; do
+          key="${f#artifacts/}"
+          case "$f" in
+            *.txt) type="text/plain; charset=utf-8" ;;
+            *.md) type="text/markdown; charset=utf-8" ;;
+            *.json) type="application/json; charset=utf-8" ;;
+            *) echo "Skipping $f: add its content type to this step first"; continue ;;
+          esac
+          aws s3 cp "$f" "s3://${{ secrets.PROD_AWS_S3_BUCKET_NAME }}/$key" --content-type "$type" --cache-control "public, max-age=300"
           echo "Published /$key"
         done
 
