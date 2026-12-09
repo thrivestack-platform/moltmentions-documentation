@@ -15,6 +15,7 @@ Source of https://docs.moltmentions.dev. A static HTML site: no build step, no f
 | `styles.css`, `mcp/mcp.css` | Brand tokens and components |
 | `scripts/build-search-index.js` | Builds `search-index.json` (generated in CI, not committed) |
 | `infra/s3-cors.json` | CORS rules applied to the bucket on deploy |
+| `llms.txt` | Setup and onboarding instructions AI assistants read, served as plain text at https://docs.moltmentions.dev/llms.txt. Keep it in step with `complete_onboarding` in thrivestack-mcp |
 
 ## Local preview
 
