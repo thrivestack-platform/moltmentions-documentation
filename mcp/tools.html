@@ -67,14 +67,14 @@
                 </header>
 
                 <section id="overview" class="content-section">
-                    <p>This page documents <strong>46 tools</strong> of the MoltMentions MCP server. Each tool is badged by what it does with your balance.</p>
+                    <p>This page documents <strong>67 tools</strong> of the MoltMentions MCP server. Each tool is badged by what it does with your balance.</p>
                     <div class="tool-stats" role="list">
-                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">34</span><span class="tool-stat__l">Read only</span><span class="tool-stat__d">Free. Change nothing.</span></div>
-                        <div class="tool-stat is-paid" role="listitem"><span class="tool-stat__n">9</span><span class="tool-stat__l">Use your balance</span><span class="tool-stat__d">Your assistant asks first.</span></div>
-                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">1</span><span class="tool-stat__l">Save data</span><span class="tool-stat__d">No balance used.</span></div>
+                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">43</span><span class="tool-stat__l">Read only</span><span class="tool-stat__d">Free. Change nothing.</span></div>
+                        <div class="tool-stat is-paid" role="listitem"><span class="tool-stat__n">15</span><span class="tool-stat__l">Use your balance</span><span class="tool-stat__d">Your assistant asks first.</span></div>
+                        <div class="tool-stat" role="listitem"><span class="tool-stat__n">7</span><span class="tool-stat__l">Save data</span><span class="tool-stat__d">No balance used.</span></div>
                         <div class="tool-stat" role="listitem"><span class="tool-stat__n">2</span><span class="tool-stat__l">Send feedback</span><span class="tool-stat__d">Tell the team.</span></div>
                     </div>
-                    <p>Most tools take a <code>domain</code>: the brand's website, such as <code>acme.com</code>. If you sign in with an API key, the key only works for the brand it was created for.</p>
+                    <p>Most tools take a <code>domain</code>: the brand's website, such as <code>acme.com</code>. An API key works for every brand of its account.</p>
                     <p>Your AI assistant calls these automatically from your questions. You do not need to name a tool.</p>
                 </section>
 
@@ -83,8 +83,9 @@
                     <table class="params-table">
                         <thead><tr><th>I want to&hellip;</th><th>Tools</th></tr></thead>
                         <tbody>
+                            <tr><td>Create and manage brands</td><td><a href="#tool-list-brands"><code>list_brands</code></a>, <a href="#tool-create-brand"><code>create_brand</code></a>, <a href="#tool-get-brand"><code>get_brand</code></a>, <a href="#tool-rename-brand"><code>rename_brand</code></a>, <a href="#tool-delete-brand"><code>delete_brand</code></a>, <a href="#tool-get-supported-countries"><code>get_supported_countries</code></a></td></tr>
                             <tr><td>Build a profile of a brand from its website</td><td><a href="#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a>, <a href="#tool-get-brand-preferences"><code>get_brand_preferences</code></a>, <a href="#tool-update-brand-preferences"><code>update_brand_preferences</code></a></td></tr>
-                            <tr><td>Write new prompts</td><td><a href="#tool-generate-prompts-for-topics"><code>generate_prompts_for_topics</code></a>, <a href="#tool-generate-prompts"><code>generate_prompts</code></a>, <a href="#tool-add-prompts"><code>add_prompts</code></a>, <a href="#tool-add-topics"><code>add_topics</code></a></td></tr>
+                            <tr><td>Write new prompts</td><td><a href="#tool-generate-prompts-for-topics"><code>generate_prompts_for_topics</code></a>, <a href="#tool-generate-prompts"><code>generate_prompts</code></a>, <a href="#tool-save-prompts"><code>save_prompts</code></a>, <a href="#tool-archive-prompt"><code>archive_prompt</code></a>, <a href="#tool-add-topics"><code>add_topics</code></a></td></tr>
                             <tr><td>See my saved prompts and how they perform</td><td><a href="#tool-list-prompts"><code>list_prompts</code></a>, <a href="#tool-get-prompt"><code>get_prompt</code></a>, <a href="#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a>, <a href="#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a></td></tr>
                             <tr><td>Ask my prompts on the AI engines</td><td><a href="#tool-start-run"><code>start_run</code></a>, <a href="#tool-get-run"><code>get_run</code></a></td></tr>
                             <tr><td>Read what the engines answered</td><td><a href="#tool-get-run-results"><code>get_run_results</code></a>, <a href="#tool-get-latest-run"><code>get_latest_run</code></a>, <a href="#tool-get-prompt-answers"><code>get_prompt_answers</code></a></td></tr>
@@ -95,6 +96,8 @@
                             <tr><td>Plan an assessment and see what it costs</td><td><a href="#tool-get-assessment-playbook"><code>get_assessment_playbook</code></a>, <a href="#tool-get-assessment-status"><code>get_assessment_status</code></a>, <a href="#tool-get-cost-estimate"><code>get_cost_estimate</code></a>, <a href="#tool-get-tool-dependencies"><code>get_tool_dependencies</code></a></td></tr>
                             <tr><td>Present the results as a report</td><td><a href="#tool-get-report-template"><code>get_report_template</code></a>, <a href="#tool-get-report-design-guide"><code>get_report_design_guide</code></a>, <a href="#tool-get-brand-logos"><code>get_brand_logos</code></a></td></tr>
                             <tr><td>Check my balance and spend</td><td><a href="#tool-get-wallet-balance"><code>get_wallet_balance</code></a>, <a href="#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a>, <a href="#tool-get-usage"><code>get_usage</code></a></td></tr>
+                            <tr><td>Keep results for 30, 60 or 90 days</td><td><a href="#tool-keep-run"><code>keep_run</code></a>, <a href="#tool-keep-prompts"><code>keep_prompts</code></a>, <a href="#tool-keep-content-recommendations"><code>keep_content_recommendations</code></a>, <a href="#tool-keep-audit-results"><code>keep_audit_results</code></a></td></tr>
+                            <tr><td>Check how AI crawlers read my site, or one page</td><td><a href="#tool-run-crawl-insights"><code>run_crawl_insights</code></a>, <a href="#tool-get-crawl-insights"><code>get_crawl_insights</code></a>, <a href="#tool-list-crawl-insights"><code>list_crawl_insights</code></a>, <a href="#tool-run-page-audit"><code>run_page_audit</code></a>, <a href="#tool-get-page-audit"><code>get_page_audit</code></a>, <a href="#tool-list-page-audits"><code>list_page_audits</code></a></td></tr>
                                                     <tr><td>Tell the team something is missing or broken</td><td><a href="#tool-send-feedback"><code>send_feedback</code></a>, <a href="#tool-get-more-tools"><code>get_more_tools</code></a></td></tr>
                         </tbody>
                     </table>
@@ -104,7 +107,7 @@
                     <h2>Response format</h2>
                     <ul>
                         <li><strong>Results:</strong> each tool returns the JSON of the MoltMentions API for that call.</li>
-                        <li><strong>Lists:</strong> list tools take <code>limit</code> (1 to 200, default 50) and <code>cursor</code>. When a result has a <code>next_cursor</code>, pass it back as <code>cursor</code> for the next page.</li>
+                        <li><strong>Lists:</strong> list tools take <code>limit</code> (1 to 100, default 25) and <code>cursor</code>. When a result has a <code>next_cursor</code>, pass it back as <code>cursor</code> for the next page.</li>
                         <li><strong>Cost:</strong> a paid call is followed by a short note with what it was billed.</li>
                         <li><strong>Repeats:</strong> if a call is answered from an earlier identical call, the note says so and nothing more is charged.</li>
                     </ul>
@@ -116,7 +119,6 @@
                             <tr><td><code>invalid_request</code></td><td>An argument is missing or not valid. <code>param</code> names it.</td></tr>
                             <tr><td><code>insufficient_credit</code></td><td>Your balance is too low for this call. Nothing was charged. Add funds in your MoltMentions account.</td></tr>
                             <tr><td><code>payment_required</code></td><td>The call needs a plan or payment change on your account. Nothing was charged.</td></tr>
-                            <tr><td><code>entitlement_exhausted</code></td><td>Your plan's limit is reached, for example the number of active prompts. Nothing was charged. Remove some or change your plan.</td></tr>
                             <tr><td><code>upstream_error</code></td><td>A service behind MoltMentions failed. Nothing was billed. Try again, and quote the request id if it continues.</td></tr>
                             <tr><td><code>spend_limit_reached</code></td><td>Your monthly spend limit is reached. Nothing was charged.</td></tr>
                             <tr><td><code>rate_limited</code></td><td>Too many requests. Wait <code>retryAfterSeconds</code> and try again.</td></tr>
@@ -126,7 +128,10 @@
                             <tr><td><code>max_cost_exceeded</code></td><td>The cost of a ChatGPT Ads run is above the <code>max_cost</code> you passed. Nothing was charged. Quote it with <code>get_cost_estimate</code> and pass that total.</td></tr>
                             <tr><td><code>chatgpt_ads_unavailable</code></td><td>ChatGPT Ads checks are not open for this account yet. Nothing was charged. Do not retry.</td></tr>
                             <tr><td><code>key_limit_reached</code></td><td>The brand already has the most active API keys allowed, and none the MCP manages can be replaced yet. Revoke keys you do not use, or try again in a few minutes.</td></tr>
-                            <tr><td><code>subscription_canceled</code></td><td>The brand&#x27;s MoltMentions subscription is not active, so its tools are paused. Manage the subscription in your MoltMentions account. When another brand on the account has an active subscription, the error names it so you can pass that domain instead.</td></tr>
+                            <tr><td><code>subscription_paused</code></td><td>The account&#x27;s subscription is paused. Nothing was charged. Resume it in your MoltMentions account.</td></tr>
+                            <tr><td><code>brand_not_found</code></td><td>No brand of the account has that domain or id. Nothing was charged. Create it with <code>create_brand</code>.</td></tr>
+                            <tr><td><code>prompts_not_ready</code></td><td>The brand has no saved prompts, so a run cannot start. Nothing was charged. Generate prompts, then save them with <code>save_prompts</code>.</td></tr>
+                            <tr><td><code>brand_busy</code></td><td>Another prompt generation is already running for the brand. Wait for it to finish and try again.</td></tr>
                             <tr><td><code>audit_in_progress</code></td><td>An audit is already running for the brand. Nothing was charged. Wait for it to finish with <code>get_audit</code>.</td></tr>
                             <tr><td><code>brand_kit_not_ready</code></td><td>The brand has no description, value offering and category saved yet, which <code>create_outline_briefs</code> needs. Nothing was charged. Build and save the brand profile first (<code>enrich_brand_kit</code>, then <code>update_brand_preferences</code>).</td></tr>
                         </tbody>
@@ -188,6 +193,66 @@
                     </table>
                 </section>
 
+                <section id="brands" class="content-section">
+                    <h2>Brands</h2>
+                    <p>Create and manage the brands on your account. A new brand must be set up (enrich_brand_kit, then update_brand_preferences) before it can have topics or prompts.</p>
+
+                    <h3 id="tool-list-brands"><code>list_brands</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Lists the account&rsquo;s brands: id, name, domain and when each was created.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>sort</code></td><td>string</td><td>No</td><td>created_at, name, -created_at or -name.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-create-brand"><code>create_brand</code> <span class="mcp-badge muted">Saves data</span></h3>
+                    <p>Creates a brand for a website. If the account already has a brand on that domain, that brand is returned and nothing is created. A domain whose brand was deleted cannot be used again. Free.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>name</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s name, up to 200 characters.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-brand"><code>get_brand</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Returns one brand by its id.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s id, as listed by list_brands.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>Only needed when you are signed in with your ThriveStack account and have more than one brand.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-rename-brand"><code>rename_brand</code> <span class="mcp-badge muted">Saves data</span></h3>
+                    <p>Renames a brand. Its domain never changes. Free.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s id, as listed by list_brands.</td></tr>
+                            <tr><td><code>name</code></td><td>string</td><td>Yes</td><td>The new name, up to 200 characters.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>Only needed when you are signed in with your ThriveStack account and have more than one brand.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-delete-brand"><code>delete_brand</code> <span class="mcp-badge muted">Saves data</span></h3>
+                    <p>Deletes a brand: its prompts, runs and recommendations are no longer listed, and its domain cannot be used for a new brand in this account. Confirm with the user first.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s id, as listed by list_brands.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>Only needed when you are signed in with your ThriveStack account and have more than one brand.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-supported-countries"><code>get_supported_countries</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Returns every country MoltMentions supports, as its display name and ISO 3166-1 alpha-2 code. Use it to find the code for a country filter or a headquarters setting. Free; needs no account or domain.</p>
+                    <p>No parameters.</p>
+
+                </section>
+
                 <section id="prompts" class="content-section">
                     <h2>Prompts and topics</h2>
                     <p>Write the questions your buyers ask, keep them in your library, and read how they perform.</p>
@@ -246,20 +311,28 @@
                         </tbody>
                     </table>
 
-                    <h3 id="tool-add-prompts"><code>add_prompts</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Generates prompts for one topic and saves them to the brand&#x27;s library. It can take up to a minute and a half.</p>
-                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <h3 id="tool-save-prompts"><code>save_prompts</code> <span class="mcp-badge muted">Saves data</span></h3>
+                    <p>Saves the prompts you chose to the brand&rsquo;s library, each under its topic: the ones <code>generate_prompts_for_topics</code> or <code>generate_prompts</code> suggested. Only saved prompts are asked by the next <code>start_run</code>. It only adds: prompts already saved stay, and one that is already saved is skipped, so a repeat is harmless. Returns <code>added</code> and <code>active_count</code>. Free. Show the suggestions and confirm which to save first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
                             <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
-                            <tr><td><code>count</code></td><td>number</td><td>Yes</td><td>How many prompts to generate and save: a whole number from 1 to 25.</td></tr>
-                            <tr><td><code>topic</code></td><td>string</td><td>Yes</td><td>The topic to write prompts for, up to 200 characters.</td></tr>
+                            <tr><td><code>topics</code></td><td>array of object</td><td>Yes</td><td>The prompts to save, grouped by topic (1 to 20 topics). Each topic is { topic, prompts }, with 1 to 50 prompts; a prompt is { text } and may carry country, language, buyers_intent, persona and branding as suggested.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-archive-prompt"><code>archive_prompt</code> <span class="mcp-badge muted">Saves data</span></h3>
+                    <p>Archives one tracked prompt: later runs no longer ask it, and its past answers are kept. Only a tracked prompt can be archived; any other id is refused as not found. Free. Confirm with the user first.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The tracked prompt&#x27;s id, as listed by list_prompts.</td></tr>
                         </tbody>
                     </table>
 
                     <h3 id="tool-add-topics"><code>add_topics</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Adds new topics to a brand. No prompts are generated; add_prompts does that for a topic.</p>
+                    <p>Adds new topics to a brand. No prompts are generated: use <code>generate_prompts</code> for a topic, then <code>save_prompts</code>.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -482,6 +555,76 @@
                             <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The audit&#x27;s id, as listed by list_audits.</td></tr>
                         </tbody>
                     </table>
+                    <h3 id="tool-run-crawl-insights"><code>run_crawl_insights</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Checks how well AI crawlers can read the brand&rsquo;s website (https://&lt;domain&gt;): 16 checks (robots.txt, llms.txt, sitemaps, HTTPS, server-side rendering, canonical and Open Graph tags, speed and more), each with a status, a priority and the fix. It reads the brand&rsquo;s own site only. It finishes inside the call (up to a minute and a half) and returns an <code>id</code>; read the checks with <code>get_crawl_insights</code>. A site that does not answer is an error and nothing is charged.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-crawl-insights"><code>get_crawl_insights</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Returns the result of one <code>run_crawl_insights</code>: the score, the technology detected and the checks with their status, priority and fix. Free to read again.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The id returned by run_crawl_insights.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>Only needed when you are signed in with your ThriveStack account and have more than one brand.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-list-crawl-insights"><code>list_crawl_insights</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Lists the brand&rsquo;s earlier crawl insights, newest first (at most 50): the id, date and score of each.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-run-page-audit"><code>run_page_audit</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Audits one page of the brand&rsquo;s website: its content and structured-data checks, each with a status, a priority and the fix. Give one https page of the brand&rsquo;s own domain or a subdomain; other sites, localhost, IP addresses, ports and credentials are refused. Only that page is read. It finishes inside the call (up to a minute and a half) and returns an <code>id</code>; read the checks with <code>get_page_audit</code>. A page that does not answer is an error and nothing is charged.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>page_url</code></td><td>string</td><td>Yes</td><td>The one page to audit, such as https://acme.com/pricing.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-page-audit"><code>get_page_audit</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Returns the result of one <code>run_page_audit</code>: the score and the page&rsquo;s checks. Free to read again.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The id returned by run_page_audit.</td></tr>
+                            <tr><td><code>domain</code></td><td>string</td><td>No</td><td>Only needed when you are signed in with your ThriveStack account and have more than one brand.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-list-page-audits"><code>list_page_audits</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Lists the brand&rsquo;s earlier page audits, newest first (at most 50): the id, page, date and score of each.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-create-outline-briefs"><code>create_outline_briefs</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Returns, for each on-site recommendation you name, the brief to write its content outline from: the brand&rsquo;s description and category, the structure of that kind of page, the answer-engine rules and the schema types. No outline is written for you; your assistant writes it from the brief. Billed per brief returned. The brand must have a description, a value offering and a category saved, or it answers <code>brand_kit_not_ready</code> and nothing is charged.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>recommendation_ids</code></td><td>array of string</td><td>Yes</td><td>Ids of on-site recommendations, as listed by list_content_recommendations, 1 to 10.</td></tr>
+                        </tbody>
+                    </table>
+
                 </section>
 
                 <section id="chatgpt-ads" class="content-section">
@@ -585,6 +728,59 @@
                     </table>
                 </section>
 
+                <section id="keep" class="content-section">
+                    <h2>Keeping results</h2>
+                    <p>Results are stored for a default time. Keep a result longer, for 30, 60 or 90 days. Ask the user first: it charges the balance, and a keep is not refunded.</p>
+
+                    <h3 id="tool-keep-run"><code>keep_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Keeps a run and its answers. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The run&#x27;s id, as returned by start_run or get_latest_run.</td></tr>
+                            <tr><td><code>keep_days</code></td><td>number</td><td>Yes</td><td>How long to keep it, in days: exactly 30, 60 or 90.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-keep-prompts"><code>keep_prompts</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Keeps tracked prompts, by id. Prompts that are not kept can be run once; keeping them lets them run again. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>ids</code></td><td>array of string</td><td>Yes</td><td>The tracked prompt ids to keep, as listed by list_prompts (1 to 100).</td></tr>
+                            <tr><td><code>keep_days</code></td><td>number</td><td>Yes</td><td>How long to keep it, in days: exactly 30, 60 or 90.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-keep-content-recommendations"><code>keep_content_recommendations</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Keeps all of the brand&rsquo;s content recommendations, on-site and earned, in one call. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>keep_days</code></td><td>number</td><td>Yes</td><td>How long to keep it, in days: exactly 30, 60 or 90.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-keep-audit-results"><code>keep_audit_results</code> <span class="mcp-badge orange">Uses balance</span></h3>
+                    <p>Keeps crawl insights and page audits, by id. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>domain</code></td><td>string</td><td>Yes</td><td>The brand&#x27;s website, e.g. acme.com</td></tr>
+                            <tr><td><code>ids</code></td><td>array of string</td><td>Yes</td><td>The ids of the crawl insights or page audits to keep (1 to 100).</td></tr>
+                            <tr><td><code>keep_days</code></td><td>number</td><td>Yes</td><td>How long to keep it, in days: exactly 30, 60 or 90.</td></tr>
+                        </tbody>
+                    </table>
+
+                </section>
+
                 <section id="balance" class="content-section">
                     <h2>Balance and usage</h2>
                     <p>See your prepaid balance and what you have spent. Reading them is free.</p>
@@ -667,6 +863,19 @@
                     <p>The rules for presenting an assessment as a clear dashboard: what to show, where each number comes from and how to explain it in plain words. Reading it is free.</p>
                     <p>No parameters.</p>
 
+                    <h3 id="tool-get-recommendations-report-template"><code>get_recommendations_report_template</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Returns the template of the Recommended Actions Report (technical fixes from crawl insights and page audits, plus content recommendations), in two parts: call it with part 1, then part 2. Fill only the data block and publish the result. This is not the AI Visibility Report. Free.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>part</code></td><td>number</td><td>Yes</td><td>1 for the head, style and markup; 2 for the script with the data block and the closing tags.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 id="tool-get-recommendations-report-design-guide"><code>get_recommendations_report_design_guide</code> <span class="mcp-badge green">Read-only</span></h3>
+                    <p>Returns the guide for filling the Recommended Actions Report: where each variable comes from, what to write yourself, how to escape the data and what to check before showing it. Free.</p>
+                    <p>No parameters.</p>
+
                     <h3 id="tool-get-brand-logos"><code>get_brand_logos</code> <span class="mcp-badge green">Read-only</span></h3>
                     <p>The site icons of up to 20 websites as inline images, for a report page that cannot load images from the web. A site with no icon is listed under <code>not_found</code>. Reading it is free.</p>
                     <table class="params-table">
@@ -708,6 +917,19 @@
                     <h3 id="tool-check-connection"><code>check_connection</code> <span class="mcp-badge green">Read-only</span></h3>
                     <p>Confirms the MoltMentions connection is working and your sign-in was accepted. Returns the server time.</p>
                     <p>No parameters.</p>
+                    <h3 id="tool-complete-onboarding"><code>complete_onboarding</code> <span class="mcp-badge muted">Saves data</span></h3>
+                    <p>Finishes setting up a new workspace: saves the company website, and the user&rsquo;s name, role, goals and where they heard of MoltMentions. It creates no brand (use <code>create_brand</code>). Call it when <code>check_connection</code> says onboarding is not done. Send only what the user told you in this conversation. Free.</p>
+                    <table class="params-table">
+                        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>company_domain</code></td><td>string</td><td>No</td><td>The website of the user&#x27;s company, e.g. acme.com.</td></tr>
+                            <tr><td><code>name</code></td><td>string</td><td>No</td><td>The user&#x27;s full name, as they typed it.</td></tr>
+                            <tr><td><code>role</code></td><td>string</td><td>No</td><td>One of: SEO Manager, Content Manager, Founder, Revenue Leader, Growth Leader, Chief Marketing Officer, Other.</td></tr>
+                            <tr><td><code>goals</code></td><td>array of string</td><td>No</td><td>One or more of: answers, analytics, actions, articles, attribution, automation.</td></tr>
+                            <tr><td><code>heard_from</code></td><td>string</td><td>No</td><td>One of: google, ai, linkedin, x, reddit, youtube, friend, other.</td></tr>
+                        </tbody>
+                    </table>
+
                 </section>
 
                 
@@ -723,7 +945,7 @@
                         <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
                     </div>
                     <div class="footer-links">
-                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 10, 2026</a>
                     </div>
                 </footer>
             </div>
@@ -736,11 +958,13 @@
                     <a href="#which-tool" class="toc-link active">Which tool answers my question?</a>
                     <a href="#response-format" class="toc-link">Response format</a>
                     <a href="#brand" class="toc-link">Brand profile</a>
+                    <a href="#brands" class="toc-link">Brands</a>
                     <a href="#prompts" class="toc-link">Prompts and topics</a>
                     <a href="#runs" class="toc-link">Runs and answers</a>
                     <a href="#sources" class="toc-link">Cited sources</a>
                     <a href="#recommendations" class="toc-link">Recommendations and audits</a>
                     <a href="#chatgpt-ads" class="toc-link">ChatGPT Ads</a>
+                    <a href="#keep" class="toc-link">Keeping results</a>
                     <a href="#balance" class="toc-link">Balance and usage</a>
                     <a href="#planning" class="toc-link">Plan and estimate</a>
                     <a href="#reports" class="toc-link">Reports</a>

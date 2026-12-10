@@ -161,6 +161,7 @@
                     <ul>
                         <li>The request id is the <code>X-Request-Id</code> response header. An error body does not carry it. Quote it when you contact support.</li>
                         <li>On <code>429</code> and <code>503</code>, wait the number of seconds in the <code>Retry-After</code> header (also <code>details.retry_after_sec</code>).</li>
+                        <li>Reads allow a burst of 20 requests and refill at 10 a second. Every response carries <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code> and <code>RateLimit-Reset</code> so you can pace yourself.</li>
                         <li>A refused call is never charged.</li>
                     </ul>
                     <p>The status says what kind of problem it is:</p>
@@ -203,7 +204,7 @@
                         <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
                     </div>
                     <div class="footer-links">
-                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 10, 2026</a>
                     </div>
                 </footer>
             </div>

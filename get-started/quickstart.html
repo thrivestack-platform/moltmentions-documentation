@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Get a key, build a brand profile, write prompts, run them on AI engines and read the result, with curl.">
+    <meta name="description" content="Get a key, create a brand, set it up, choose prompts, run them on AI engines and read the result, with curl.">
     <script>
         (function() {
             try {
@@ -74,8 +74,9 @@
                 </section>
                 <section id="first-assessment" class="content-section">
                     <h2>Your first assessment</h2>
+                    <p>The steps run in this order: create the brand, set it up, choose prompts, run them, read the result. The whole flow costs well under 1 dollar of balance for one brand; each step below says what it costs.</p>
                     <h3>1. Get an API key</h3>
-                    <p>Sign up at <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" target="_blank" rel="noopener noreferrer">MoltMentions</a>, open <strong>API keys</strong> in the app and create a key. It starts with <code>tsk_live_</code> and is shown once, so copy it now. See <a href="authentication">Authentication</a>.</p>
+                    <p>Sign up at <a href="https://app.thrivestack.ai/auth/moltmentions/sign-up" target="_blank" rel="noopener noreferrer">MoltMentions</a>, open <strong>API keys</strong> in the app and create a key. It starts with <code>tsk_live_</code> and is shown once, so copy it now. Send it as <code>Authorization: Bearer</code> on every call.</p>
                     <h3>2. Check your balance</h3>
                     <p>The API is prepaid. Confirm your balance before anything that spends it. This call is free.</p>
                     <div class="mcp-code">
@@ -83,17 +84,35 @@
 <pre><code>curl https://api.moltmentions.dev/v1/wallet/balance \
   -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27;</code></pre>
 </div>
-                    <h3>3. Build the brand profile</h3>
-                    <p>Build the profile from the website. The full pass runs every step. To control each step, add <code>step_id</code>. Save the result with <code>PUT /v1/brand/preferences</code>.</p>
+                    <h3>3. Create the brand</h3>
+                    <p>A new key has no brand yet. Create one from its website. Free. Send the same domain again and you get the same brand back.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl -X POST https://api.moltmentions.dev/v1/brands \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;name&quot;: &quot;Acme&quot;}&#x27;</code></pre>
+</div>
+                    <p>You get the brand with its <code>brand_id</code>. Without a brand, other calls answer <code>404 BRAND_NOT_FOUND</code>.</p>
+                    <h3>4. Set the brand up</h3>
+                    <p>A new brand must be set up before it can have topics or prompts: until it is, <code>POST /v1/topics</code>, <code>POST /v1/prompts/generate</code> and <code>PUT /v1/prompts</code> answer <code>409 BRAND_KIT_NOT_READY</code>. Build the profile from the website one step at a time (<code>details</code>, <code>buyers</code>, <code>competitors</code>, <code>personas</code>, <code>topics</code>), and save what each step returns with <code>PUT /v1/brand/preferences</code>. Enrich returns what it found and saves nothing. Billed per step; a full pass costs $0.315, and a domain MoltMentions already knows is answered from the cache for free (<code>cached: true</code>).</p>
                     <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
 <pre><code>curl -X POST https://api.moltmentions.dev/v1/brand-kit/enrich \
   -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
-  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;}&#x27;</code></pre>
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;step_id&quot;: &quot;details&quot;}&#x27;</code></pre>
 </div>
-                    <h3>4. Write and save prompts</h3>
-                    <p>Generate prompts for a topic. This saves nothing. Keep the ones you want with <code>PUT /v1/prompts</code>.</p>
+                    <p>Save the fields it returned, then repeat with the next <code>step_id</code>:</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl -X PUT https://api.moltmentions.dev/v1/brand/preferences \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;description&quot;: &quot;Invoicing software for small agencies.&quot;, &quot;industry&quot;: &quot;Financial software&quot;}&#x27;</code></pre>
+</div>
+                    <h3>5. Choose the prompts</h3>
+                    <p>Generate prompts for a topic. This only suggests them: nothing is tracked yet, and each suggestion comes with an <code>id</code>. Billed per topic ($0.20145), quoted before the call. It can take up to a minute and a half.</p>
                     <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
 <pre><code>curl -X POST https://api.moltmentions.dev/v1/prompts/generate-for-topics \
@@ -101,19 +120,32 @@
   -H &#x27;Content-Type: application/json&#x27; \
   -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;topics&quot;: [&quot;project management for agencies&quot;]}&#x27;</code></pre>
 </div>
-                    <h3>5. Price the run, then start it</h3>
-                    <p>Ask for a quote with <code>POST /v1/wallet/quote</code>, then start the run on the engines you choose. A run needs an <code>Idempotency-Key</code>.</p>
+                    <p>Track the ones you want by sending their ids to <code>PUT /v1/prompts</code>. Free. A run asks only tracked prompts. To track prompts you wrote yourself, use <code>POST /v1/prompts/save</code>.</p>
                     <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Request</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
-<pre><code>curl -X POST https://api.moltmentions.dev/v1/runs \
+<pre><code>curl -X PUT https://api.moltmentions.dev/v1/prompts \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;ids&quot;: [&quot;PROMPT_ID_1&quot;, &quot;PROMPT_ID_2&quot;]}&#x27;</code></pre>
+</div>
+                    <h3>6. Price the run, then start it</h3>
+                    <p>Ask for a quote with <code>POST /v1/wallet/quote</code>. It is free and charges nothing. Then start the run on the engines you choose. A run needs an <code>Idempotency-Key</code>, and it is charged when accepted by the price of each engine per answer. Starting a run with no tracked prompts answers <code>409 PROMPTS_NOT_READY</code>, and starting one while another is open answers <code>409 RUN_IN_PROGRESS</code>.</p>
+                    <div class="mcp-code">
+<div class="mcp-code-head"><span class="mcp-code-lang">Requests</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+<pre><code>curl -X POST https://api.moltmentions.dev/v1/wallet/quote \
+  -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;items&quot;: [{&quot;action&quot;: &quot;runs.start&quot;, &quot;prompts&quot;: 20, &quot;engines&quot;: [&quot;chatgpt&quot;, &quot;gemini&quot;]}]}&#x27;
+
+curl -X POST https://api.moltmentions.dev/v1/runs \
   -H &#x27;Authorization: Bearer tsk_live_YOUR_KEY&#x27; \
   -H &#x27;Idempotency-Key: run-acme-001&#x27; \
   -H &#x27;Content-Type: application/json&#x27; \
   -d &#x27;{&quot;brand_domain&quot;: &quot;acme.com&quot;, &quot;engines&quot;: [&quot;chatgpt&quot;, &quot;gemini&quot;]}&#x27;</code></pre>
 </div>
-                    <p>You get <code>202</code> with a run id and a status URL.</p>
-                    <h3>6. Wait for the run, then read it</h3>
-                    <p>Poll the run until it finishes, then read the results and the metrics.</p>
+                    <p>You get <code>202</code> with a run <code>id</code>, <code>status</code> <code>queued</code> and a <code>status_url</code>.</p>
+                    <h3>7. Wait for the run, then read it</h3>
+                    <p>A run takes from about a minute to several minutes. Poll the run until its <code>status</code> is <code>succeeded</code>, then read the results and the metrics.</p>
                     <div class="mcp-code">
 <div class="mcp-code-head"><span class="mcp-code-lang">Requests</span><button type="button" class="mcp-btn"><i class="fa-regular fa-copy"></i> Copy</button></div>
 <pre><code>curl https://api.moltmentions.dev/v1/runs/RUN_ID \
@@ -149,7 +181,7 @@ curl &#x27;https://api.moltmentions.dev/v1/prompts/metrics?brand_domain=acme.com
                         <button class="btn-icon"><i class="fa-regular fa-thumbs-down"></i> No</button>
                     </div>
                     <div class="footer-links">
-                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 4, 2026</a>
+                        <a class="last-updated" href="#" tabindex="-1" aria-disabled="true">Last updated: December 10, 2026</a>
                     </div>
                 </footer>
             </div>

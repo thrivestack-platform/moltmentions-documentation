@@ -1,5 +1,5 @@
 /*
- * API reference explorer. Three panes, as in the MoltMentions API Playground: the endpoint list, the endpoint's
+ * API reference explorer. Three panes, the endpoint list, the endpoint's
  * documentation, and the request you can edit. Built on the tokens in ../styles.css.
  */
 
@@ -147,7 +147,7 @@
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong) transparent;
 }
-/* Two boxes, as in the old Playground: the request you edit, then what comes back. Their top edge meets the breadcrumb. */
+/* Two boxes: the request you edit, then what comes back. Their top edge meets the breadcrumb. */
 .try-card { flex: none; border: 1px solid var(--border-color); border-radius: var(--r-lg); background: var(--bg-soft); overflow: hidden; }
 
 .try-bar { display: flex; align-items: baseline; gap: 0.8rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid var(--border-color); }

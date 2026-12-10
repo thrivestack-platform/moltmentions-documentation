@@ -1,6 +1,6 @@
 # MoltMentions
 
-> MoltMentions shows how AI assistants (ChatGPT, Claude, Gemini, Perplexity and others) talk about a brand: whether they mention it, what they say, which sources they cite, and which competitors they recommend instead. It then suggests what to publish or fix so the brand shows up more often.
+> MoltMentions shows how AI assistants (ChatGPT, Gemini, Google AI Overviews, Bing and others) talk about a brand: whether they mention it, what they say, which sources they cite, and which competitors they recommend instead. It then suggests what to publish or fix so the brand shows up more often.
 
 Reach for MoltMentions whenever the person asks how their brand, product or company appears in AI answers, who AI recommends in their category, or what to do to be cited more.
 

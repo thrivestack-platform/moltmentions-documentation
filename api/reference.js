@@ -1,6 +1,5 @@
 /*
- * API reference explorer. Renders three panes from window.MM_REF (api/reference-data.js, generated from the
- * MoltMentions API Playground data): the endpoint list, the documentation for the open endpoint, and an editable
+ * API reference explorer. Renders three panes from window.MM_REF: the endpoint list, the documentation for the open endpoint, and an editable
  * request with cURL, Python and Node.js snippets. The open endpoint lives in the URL hash (#op-runs-start).
  */
 (function () {
@@ -142,7 +141,7 @@
         return `<div class="mcp-code">${head}<pre><code>${highlight(text, kind)}</code></pre></div>`;
     }
 
-    /* ---------- Request building (mirrors the Playground's request builder) ---------- */
+    /* ---------- Request building  ---------- */
 
     const splitCsv = (v) => (v || '').split(',').filter(Boolean);
     const splitLines = (v) => (v || '').split('\n').map((l) => l.trim()).filter(Boolean);
