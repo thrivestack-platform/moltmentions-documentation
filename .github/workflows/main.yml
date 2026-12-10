@@ -38,14 +38,14 @@ jobs:
 
     - name: Copy files to S3 bucket
       run: |
-        aws s3 sync ./ s3://${{ secrets.PROD_AWS_S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "README.md" --exclude "artifacts/*"
+        aws s3 sync ./ s3://${{ secrets.PROD_AWS_S3_BUCKET_NAME }} --delete --exclude ".git/*" --exclude ".github/*" --exclude "README.md" --exclude "artifacts/*" --exclude "report-template/*"
 
     # The site is linked without .html ("/api/reference", "/api/"). S3 and CloudFront do not map those to the
     # files, so each page is also stored under its clean key. Runs after the sync because --delete removes
     # keys that are not files in the repo. The .html files stay, so old links keep working.
     - name: Publish clean URLs (no .html)
       run: |
-        find . -name '*.html' -not -path './.git/*' -not -path './.github/*' ! -name '404.html' ! -path './index.html' | while read -r f; do
+        find . -name '*.html' -not -path './.git/*' -not -path './.github/*' -not -path './report-template/*' ! -name '404.html' ! -path './index.html' | while read -r f; do
           p="${f#./}"
           case "$p" in
             */index.html) key="${p%index.html}" ;;

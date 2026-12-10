@@ -20,7 +20,7 @@ const STOPWORDS = new Set([
     "problem", "details", "example", "documentation", "overview", "step", "go", "moltmentions"
 ]);
 
-const EXCLUDED_DIRS = new Set([".git", ".github", "node_modules"]);
+const EXCLUDED_DIRS = new Set([".git", ".github", "node_modules", "report-template"]);
 
 function walkHtmlFiles(dir, files = []) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

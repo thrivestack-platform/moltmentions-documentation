@@ -15,6 +15,7 @@ Source of https://docs.moltmentions.dev. A static HTML site: no build step, no f
 | `styles.css`, `mcp/mcp.css` | Brand tokens and components |
 | `scripts/build-search-index.js` | Builds `search-index.json` (generated in CI, not committed) |
 | `infra/s3-cors.json` | CORS rules applied to the bucket on deploy |
+| `report-template/` | The report page Claude clones to build a MoltMentions report (`moltmentions-report-template.html`, one self-contained file). Not part of the site: it is excluded from the S3 sync, the clean URLs and the search index. Must match the copy in thrivestack-mcp (`prompts/report-template/`) |
 | `artifacts/` | Plain files AI assistants read by link, published at their path inside `artifacts/` (`artifacts/setup/llms.txt` is https://docs.moltmentions.dev/setup/llms.txt). `setup/llms.txt` sets up MoltMentions from an assistant: keep it in step with `complete_onboarding` in thrivestack-mcp |
 
 ## Local preview
