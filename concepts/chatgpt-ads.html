@@ -100,9 +100,9 @@
                     <table class="params-table"><thead><tr><th>Limit</th><th>Value</th><th>If you go over</th></tr></thead><tbody>
 <tr><td>Prompts checked per run (prompts times countries)</td><td>500</td><td><code>400 TOO_MANY_SAMPLES</code></td></tr>
 <tr><td>Open runs per brand</td><td>1</td><td><code>409 RUN_IN_PROGRESS</code>. Nothing is charged. Poll the open run.</td></tr>
-<tr><td>Countries per run</td><td>5</td><td><code>400 INVALID_REQUEST</code> (<code>details</code> names <code>countries</code>)</td></tr>
+<tr><td>Countries per run</td><td>5</td><td><code>400 TOO_MANY_COUNTRIES</code></td></tr>
 <tr><td>Prompt ids per run</td><td>100</td><td><code>400 TOO_MANY_PROMPT_IDS</code></td></tr>
-<tr><td>Window for the results</td><td>92 days</td><td>The default window is the last 7 days.</td></tr>
+<tr><td>Window for the results</td><td>92 days</td><td><code>400 INVALID_WINDOW</code>. The default window is the last 7 days.</td></tr>
 </tbody></table>
                     <p>ChatGPT Ads calls also have their own rate limit, separate from reads and writes elsewhere in the API. A <code>429</code> carries <code>Retry-After</code>.</p>
                 </section>
@@ -123,7 +123,11 @@
                     <h2>Reading the results</h2>
                     <ul>
                         <li><strong>Window.</strong> The report, scorecard, rivals and diagnosis cover the last 7 days unless you send <code>start_date</code> and <code>end_date</code>. Every answer echoes the window it used in <code>window</code>.</li>
-                        <li><strong><code>has_data</code> and <code>latest_run_at</code>.</strong> If no prompt was checked in the window, <code>has_data</code> is <code>false</code>. <code>latest_run_at</code> says when the brand's last data arrived, so you know whether to widen the window or start a run.</li>
+                        <li><strong><code>has_data</code> and <code>latest_run_at</code>.</strong> If no prompt was checked in the window, <code>has_data</code> is <code>false</code>. <code>latest_run_at</code> is when the brand's last run started, even if that was before the window, so you know whether to widen the window or start a run.</li>
+                        <li><strong>What <code>samples</code> counts.</strong> Fields and codes named <code>samples</code> count prompt checks: one prompt checked in one country is one sample. A run's <code>samples</code> is its prompts times its countries.</li>
+                        <li><strong>Verdicts and low confidence.</strong> The scorecard and the prompt detail give every prompt a verdict. A prompt checked fewer times than <code>min_samples</code> (1 to 50, default 3) still gets one, marked <code>low_confidence</code>. A prompt with no ad seen stays <code>insufficient_data</code> until it has that many checks. Treat a low confidence verdict as a first look, not a result.</li>
+                        <li><strong>Trend.</strong> <code>presence_over_time</code> has one point per week, labelled with the Monday that starts the week (UTC). A run on Thursday 10 December appears under 07 Dec.</li>
+                        <li><strong>Scorecard summary.</strong> <code>summary</code> counts every prompt of the brand in the window. It does not change when you filter by <code>status</code>, <code>topic</code> or <code>country</code>.</li>
                         <li><strong>Tracking links.</strong> Ads are returned as stored. Their links are passed through unchanged, tracking parameters included. Strip them yourself if you show the links to people.</li>
                         <li><strong>Paging.</strong> The run, the scorecard, the prompt detail and the rivals take <code>limit</code> and <code>cursor</code>. Pass <code>page.next_cursor</code> back as <code>cursor</code>.</li>
                     </ul>
