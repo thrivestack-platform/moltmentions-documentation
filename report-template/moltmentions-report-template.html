@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="moltmentions-template" content="14">
+<title>BRAND AI Visibility Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#09090B;--soft:#0F0F12;--card:#131316;--frame:#18181B;--ink:#FAFAFA;--body:#A1A1AA;--muted:#878790;--rule:#26262B;--orange:#F97316;--ofill:#C2410C;--chip:#FB923C;--osoft:rgba(249,115,22,.14);--rival:#52525B;--good:#34D399;--mid:#FBBF24;--bad:#F87171;--shadow:none;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#FFFFFF;--soft:#F7F7F8;--card:#FFFFFF;--frame:#F4F4F5;--ink:#09090B;--body:#3F3F46;--muted:#5F5F67;--rule:#E4E4E7;--orange:#C2410C;--chip:#C2410C;--osoft:rgba(194,65,12,.1);--rival:#A1A1AA;--good:#047857;--mid:#A16207;--bad:#B91C1C;--shadow:0 1px 3px rgba(9,9,11,.06);color-scheme:light}}
+:root[data-theme="light"]{--bg:#FFFFFF;--soft:#F7F7F8;--card:#FFFFFF;--frame:#F4F4F5;--ink:#09090B;--body:#3F3F46;--muted:#5F5F67;--rule:#E4E4E7;--orange:#C2410C;--chip:#C2410C;--osoft:rgba(194,65,12,.1);--rival:#A1A1AA;--good:#047857;--mid:#A16207;--bad:#B91C1C;--shadow:0 1px 3px rgba(9,9,11,.06);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--frame);color:var(--body);font:14px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin:0}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:16px}p{margin:0}a{color:var(--orange)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+body[data-stage="setup"] [data-only="dashboard"],body[data-stage="dashboard"] [data-only="setup"]{display:none}
+.app{max-width:1200px;margin:0 auto;padding:12px;display:flex;flex-direction:column;min-height:100vh}
+.topbar{display:flex;align-items:center;gap:14px;padding:6px 8px 12px;flex-wrap:nowrap}
+.wordmark{font:600 15px var(--sans);color:var(--ink)}.wordmark b{color:var(--orange);font-weight:600}
+.brandsel{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;padding:3px 12px;color:var(--ink);font-weight:600;font-size:13px;background:var(--card)}
+.grow{flex:1}
+.wallet{display:flex;gap:16px;font:13px var(--sans);color:var(--body)}.wallet b{color:var(--ink);font:600 13px var(--mono)}
+.pill{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;padding:4px 14px;font:600 12px var(--sans)}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;flex:1}
+.rail{position:sticky;top:12px;align-self:start;z-index:5;width:200px;display:flex;flex-direction:column;gap:6px}
+.navtog{align-self:flex-end;width:32px;height:32px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:600 16px var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(9,9,11,.08);padding:0;line-height:1}
+.side{display:flex;flex-direction:column;gap:2px;padding:8px;background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 8px 24px rgba(9,9,11,.10);max-height:calc(100vh - 24px);overflow-y:auto}
+body[data-nav="collapsed"] .shell{grid-template-columns:64px minmax(0,1fr)}
+body[data-nav="collapsed"] .rail{width:64px}
+body[data-nav="collapsed"] .navtog{align-self:center}
+body[data-nav="collapsed"] .side{padding:8px 6px;align-items:center}
+body[data-nav="collapsed"] [role="tab"]{font-size:0;width:40px;height:36px;padding:0;justify-content:center;gap:0}
+.ni{display:block;width:18px;height:18px;flex:none}
+.ni svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+body[data-nav="collapsed"] .ni{display:block}
+@media (max-width:720px){.rail{position:static;width:auto}.navtog{display:none}.side{max-height:none;overflow-x:auto;overflow-y:hidden}}
+.grp{font:11.5px var(--mono);color:var(--muted);padding:10px 10px 4px}
+[role="tab"]{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:999px;padding:7px 12px;color:var(--body);font-weight:500;text-align:left}
+[role="tab"][aria-selected="true"]{background:var(--osoft);color:var(--chip);font-weight:600}
+.tick{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:10px;color:transparent}
+.done .tick{background:var(--good);border-color:var(--good);color:#fff}
+.main{background:var(--bg);border:0;border-radius:14px;padding:20px 24px 28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+[role="tabpanel"]{display:flex;flex-direction:column;gap:16px}
+.eyebrow,.kick,th,.tag,.chip{font-family:var(--mono)}
+.eyebrow,.kick{font-size:11.5px;color:var(--muted)}
+.sub{color:var(--body);max-width:62ch}.hint{color:var(--muted);font-size:13px}.nm0{color:var(--muted);font:12px var(--mono)}
+.status{display:inline-flex;align-self:flex-start;font:12px var(--mono);border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+.status.ok{color:var(--good)}.status.wait{color:var(--muted)}
+.card,.score,.kit{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.logo{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:6px}
+.cell{display:inline-flex;align-items:center;color:var(--ink)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tb{font:12px var(--mono);color:var(--muted)}.tb b{color:var(--ink)}
+.tag{display:inline-block;font-size:11.5px;font-weight:500;border:1px solid currentColor;border-radius:999px;padding:0 9px;color:var(--muted);line-height:19px;white-space:nowrap}
+.tag.good{color:var(--good)}.tag.mid{color:var(--mid)}.tag.bad{color:var(--bad)}.tag.own{color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:4px 12px;font-size:12px;background:var(--soft);color:var(--body)}.chip.sans{font-family:var(--sans);font-size:13px}.chip.on{background:var(--osoft);color:var(--chip)}
+.seg{display:inline-flex;gap:2px;background:var(--soft);border-radius:999px;padding:3px;align-self:flex-start}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font:600 12.5px var(--sans);color:var(--body)}
+.seg button[aria-pressed="true"]{background:var(--osoft);color:var(--chip)}
+.shim{height:12px;border-radius:999px;background:var(--soft)}
+.score{padding:22px;gap:18px;container-type:inline-size}
+.sc-body{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:14px}
+.gcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--soft);border-radius:16px;padding:22px 14px}
+.gwrap{position:relative;width:100%;max-width:236px}.gauge{width:100%;display:block}
+.gv{position:absolute;left:0;right:0;bottom:-2px;text-align:center}.gv b{font:500 30px/1 var(--serif);color:var(--ink)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mt{background:var(--soft);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mt b{font:500 34px/1 var(--serif);color:var(--ink)}.mtd{font-size:13px;color:var(--muted)}
+@container (max-width:640px){.sc-body{grid-template-columns:1fr}.gwrap{max-width:220px}}
+@container (max-width:360px){.mgrid{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 60px;gap:6px 10px;align-items:center}
+.bar-row .nm{color:var(--ink);font-weight:600}
+.trk{height:18px;border-radius:999px;background:var(--soft);overflow:hidden}.trk i{display:block;height:100%;background:var(--rival);border-radius:999px}
+.bar-row.own .trk i{background:var(--orange)}
+.bar-row .v{font:12.5px var(--mono);color:var(--ink);text-align:right}.bar-row .rs{grid-column:1 / -1;font:12px var(--mono);color:var(--muted);margin-top:-6px}
+.trendbox{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--rule);padding-top:14px}
+.trendbox svg{width:100%;height:auto;display:block}.trendbox text{font:10px var(--mono);fill:var(--muted)}.trendbox text.lv{fill:var(--ink);font-weight:600}
+.tlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px}.lg{display:inline-flex;align-items:center;gap:6px}
+.more{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--rule);padding-top:10px}.more>div{display:flex;justify-content:space-between;align-items:center}
+.insight{border-left:3px solid var(--orange);padding-left:12px;color:var(--ink)}
+.ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ec-n{font:500 44px/1 var(--serif);color:var(--ink)}.ec-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ec-s span{display:block;font:11px var(--mono);color:var(--muted)}.ec-s b{color:var(--ink)}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.rk{display:inline-block;min-width:22px;color:var(--muted);font:12px var(--mono)}th .cell{white-space:nowrap}th.c{white-space:nowrap}
+.scroll{container-type:inline-size}
+.scroll>table{min-width:600px}.scroll>table.stack{min-width:780px}
+.scroll>table td:first-child,.scroll>table th:first-child{position:sticky;left:0;z-index:1;background:var(--card)}
+.scroll>table th:first-child{background:var(--soft)}
+.scroll>table tr.clk:hover>td:first-child{background:linear-gradient(var(--osoft),var(--osoft)),var(--card)}
+.scroll{scrollbar-width:thin}.scroll>table th{white-space:nowrap}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+th,td{padding:10px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--rule)}
+th{font-size:11.5px;color:var(--muted);font-weight:500;background:var(--soft)}tr:last-child td{border-bottom:0}
+th.r,td.r{text-align:right;white-space:nowrap}th.c,td.c{text-align:center}
+tr.you td{color:var(--orange);font-weight:600}
+.dbox{background:var(--soft);border:1px solid var(--rule);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.mstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.mstrip>div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.mstrip span{font:11px var(--mono);color:var(--muted)}.mstrip b{font:500 22px/1.2 var(--serif);color:var(--ink)}
+.reading{border-left:3px solid var(--orange);padding-left:12px;color:var(--ink)}
+.vc{display:inline-flex;align-items:center;gap:6px}.vc small{font:11px var(--mono);color:var(--muted)}.vc i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.vc .d-good{background:var(--good)}.vc .d-mid{background:var(--mid)}.vc .d-bad{background:var(--bad)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.lgrid span{display:block;font:11.5px var(--mono);color:var(--muted)}.lgrid b{color:var(--ink)}
+.uri{font:11.5px var(--mono);color:var(--muted);word-break:break-all}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{padding-top:14px;font:12px var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;margin-top:auto}
+.clk{cursor:pointer}td.pt{min-width:240px}.clk:hover>td{background:var(--osoft)}
+.field{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:13px var(--sans);min-width:0;flex:1 1 180px;max-width:300px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px}
+.pgb{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.pill[disabled]{opacity:.45;cursor:default}
+.tl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(60px,1fr) 56px;gap:10px;align-items:center}
+.tl .cell{min-width:0;overflow-wrap:anywhere}.tl .v{font:12.5px var(--mono);color:var(--ink);text-align:right}.tl.own .trk i{background:var(--orange)}
+.pl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--rule)}.pl .plt{flex:1 1 280px;color:var(--ink)}
+details>summary{cursor:pointer;padding:6px 0}
+.stackcol{display:flex;flex-direction:column;gap:16px}
+.drawer-bg{position:fixed;inset:0;background:rgba(9,9,11,.55);z-index:20}
+.drawer{container-type:inline-size;position:fixed;top:0;right:0;bottom:0;width:min(1040px,100%);background:var(--bg);border-left:1px solid var(--rule);z-index:21;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.35)}
+.dr-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.dr-body{overflow-y:auto;padding:16px;min-width:0}
+.dr-cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+.dr-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dr-side{display:flex;flex-direction:column;gap:6px;min-width:0;border-left:1px solid var(--rule);padding-left:18px}
+@container (max-width:780px){.dr-cols{grid-template-columns:minmax(0,1fr)}.dr-side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
+.etabs{align-self:flex-start;flex-wrap:wrap}.etabs button{display:inline-flex;align-items:center;gap:6px}.etabs .logo{margin:0}
+.bubble{align-self:flex-end;max-width:86%;background:var(--soft);border-radius:18px 18px 4px 18px;padding:12px 16px;color:var(--ink);font-size:15px}
+.ahead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.amd{color:var(--ink);overflow-wrap:anywhere}.amd h4{font:600 15px var(--sans);margin:14px 0 4px;color:var(--ink)}.amd p{margin:8px 0}.amd ul,.amd ol{margin:8px 0;padding-left:22px}.amd pre{background:var(--soft);border-radius:10px;padding:10px;overflow:auto;font:12px var(--mono)}
+.lockp{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.lockp h3{margin:0}
+.skel i{display:block;height:12px;border-radius:999px;background:var(--soft);margin:10px 0}.skel i:nth-child(2){width:92%}.skel i:nth-child(3){width:70%}
+.sh{font:11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:10px}
+.bl,.sl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.bl li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px}.bl li.own{background:var(--osoft)}.bl li .logo,.sl li .logo{margin:0}
+.bl .bn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:13px}.bl li.own .bn{color:var(--chip)}.bl .bc{font:11px var(--mono);color:var(--muted)}
+.sl li{display:flex;gap:10px;align-items:flex-start;padding:6px 8px}.sl a{display:block;font-size:12.5px;font-weight:500;line-height:1.35}.sl small{display:block;font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.kvs{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline}.kvs span{display:inline-flex;gap:8px;align-items:baseline}.kvs i{font:normal 12px var(--mono);color:var(--muted)}.kvs b{font:500 22px var(--serif);color:var(--ink)}.kvs small{font:12px var(--mono);color:var(--muted)}
+.vis{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}.vis b{color:var(--ink);font-weight:600}.vis small{font:12px var(--mono);color:var(--muted)}
+.stk{display:inline-flex;align-items:center}.stk .logo{margin:0 3px 0 0}.stk small{margin-left:8px;font:11px var(--mono);color:var(--muted)}
+.intent{display:inline-flex;align-items:center;gap:8px;color:var(--ink);white-space:nowrap}
+.thb{background:transparent;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){[role="tabpanel"]:not([hidden]){animation:rise .32s ease}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
+@media (max-width:720px){.shell{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;gap:6px}.grp{display:none}[role="tab"]{flex:none;white-space:nowrap}.main{padding:16px}}
+.na .v{color:var(--muted)}.ans{font-size:14px;line-height:1.55;max-width:70ch;margin:6px 0 4px}.srcl li{display:block;padding:6px 0}.srcl a{display:block;overflow-wrap:anywhere}.srcl .uri{display:inline-block;margin-right:8px}.na .trk i{width:0!important}
+.note{color:var(--muted);font-size:13px;max-width:70ch}
+.src-empty{display:flex;flex-direction:column;gap:8px}
+.kt{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.built{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:4px;row-gap:2px}
+.built .tagline{flex-basis:100%;text-align:right}
+.built{order:3;justify-items:end;text-align:right}
+.topbar .grow{order:2}
+.topbar .meta{order:1}
+.topbar .ttl{order:0;flex-basis:auto;padding-top:4px}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.topbar{position:relative;isolation:isolate;border-radius:14px}
+.topbar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background-image:radial-gradient(rgba(250,250,250,.28) .9px,transparent 1.3px);background-size:12px 12px;background-position:center top;-webkit-mask-image:radial-gradient(75% 110% at 50% 40%,transparent 20%,#000 80%);mask-image:radial-gradient(75% 110% at 50% 40%,transparent 20%,#000 80%)}
+[data-theme="light"] .topbar::before{background-image:radial-gradient(rgba(9,9,11,.24) .8px,transparent 1.2px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .topbar::before{background-image:radial-gradient(rgba(9,9,11,.24) .8px,transparent 1.2px)}}
+.topbar .hdr-r{order:3}
+.tagline{color:var(--body);font-size:11px;line-height:1.35;white-space:nowrap}
+.topbar .ttl{flex:0 1 auto;min-width:0;white-space:nowrap}
+.topbar .hdr-r{flex:none;margin-left:auto}
+.built{flex-wrap:wrap}
+@media (max-width:900px){.topbar{flex-wrap:wrap}.topbar .ttl{white-space:normal}.topbar .hdr-r{margin-left:0}}
+.best{font-family:var(--serif);font-style:italic;color:var(--orange);font-size:1.05em}
+.meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--body);font-size:13px}
+.meta b{color:var(--ink);font:600 13px var(--mono)}
+.ttl{flex-basis:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 40px/1.1 var(--serif);letter-spacing:-.025em;color:var(--ink);padding:0 8px}
+.ttl .logo{width:36px;height:36px;vertical-align:middle;margin:0 6px 0 0}
+.switch{width:54px;height:28px;border-radius:999px;border:1px solid var(--rule);background:var(--soft);display:inline-flex;align-items:center;justify-content:space-between;padding:0 8px;color:var(--body);font-size:12px;cursor:pointer}
+.cover{position:relative;isolation:isolate;border:1px solid var(--rule);border-radius:16px;padding:28px 26px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.dot-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background-image:radial-gradient(rgba(250,250,250,.28) .9px,transparent 1.3px);background-size:12px 12px;background-position:center top;-webkit-mask-image:radial-gradient(75% 70% at 30% 40%,transparent 20%,#000 75%);mask-image:radial-gradient(75% 70% at 30% 40%,transparent 20%,#000 75%)}
+[data-theme="light"] .dot-grid::before{background-image:radial-gradient(rgba(9,9,11,.24) .8px,transparent 1.2px);-webkit-mask-image:radial-gradient(85% 80% at 30% 35%,transparent 25%,#000 80%);mask-image:radial-gradient(85% 80% at 30% 35%,transparent 25%,#000 80%)}
+.cov-h{font:500 40px/1.1 var(--serif);letter-spacing:-.025em;color:var(--ink);margin:0}
+.cov-p{max-width:68ch;color:var(--body)}
+.cover{container-type:inline-size}
+.stp-wrap{display:flex;flex-direction:column;gap:12px;margin-top:8px;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.stp-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.stp{list-style:none;margin:0;padding:0}
+.st{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:14px;min-width:0}
+.st::before{content:"";position:absolute;top:13px;left:34px;right:6px;height:2px;background:var(--good)}
+.st.edge-todo::before,.st.todo::before{background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 10px)}
+.st:last-child::before{display:none}
+.st-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono);background:var(--good);color:#fff;flex:none}
+.st.todo .st-dot{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);font-weight:600;font-size:12px}
+.st-t{font:600 13px/1.35 var(--sans);color:var(--ink)}
+.st.todo .st-t{font-weight:500;color:var(--body)}
+.st-d{font:400 12px/1.4 var(--sans);color:var(--body)}
+.st-tip,.st-cta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:2px;padding:4px 11px;border-radius:999px;font:600 11.5px/1.3 var(--sans);text-decoration:none}
+.st-tip{background:color-mix(in srgb,var(--good) 13%,transparent);color:var(--good)}
+.st-cta{background:var(--osoft);color:var(--chip);border:1px solid color-mix(in srgb,var(--orange) 45%,transparent);cursor:pointer}
+.st-cta:hover{background:color-mix(in srgb,var(--orange) 22%,transparent)}
+.stp-act{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch}
+.act-tip,.act-cta{box-sizing:border-box;min-height:34px;align-self:stretch;justify-content:center;margin:0 14px 0 0;padding:7px 14px;font-size:12.5px;line-height:1.3;border:1px solid transparent}
+.act-tip{border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.act-cta{border-color:color-mix(in srgb,var(--orange) 45%,transparent)}
+.act-tip{grid-column:3 / span 2}
+.act-cta{grid-column:5 / span 3;margin-right:0}
+@container (max-width:720px){.stp-act{grid-template-columns:1fr;gap:8px}.act-tip,.act-cta{grid-column:auto;margin:0}.stp{grid-template-columns:1fr}.st{display:grid;grid-template-columns:28px 1fr;column-gap:12px;row-gap:2px;padding:0 0 18px}.st-dot{grid-row:1 / span 3}.st::before{top:34px;bottom:4px;left:13px;right:auto;width:2px;height:auto}.st.edge-todo::before,.st.todo::before{background:repeating-linear-gradient(180deg,var(--muted) 0 5px,transparent 5px 10px)}.st .sr{position:static;width:auto;height:auto;clip:auto;overflow:visible;grid-column:2;font:11px var(--mono);color:var(--muted)}.st.done .sr{color:var(--good)}}
+.cov-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.cov-st{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.cov-st b{color:var(--ink)}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.gl-col{display:flex;flex-direction:column;gap:10px}
+.gl-item{display:flex;flex-direction:column;gap:5px}
+.gl-r{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--body)}
+.gl-r b{font:600 12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.gl-item .trk{height:8px}
+details.glance{border:1px solid var(--rule);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.glance summary{list-style:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;cursor:pointer}
+.glance summary::-webkit-details-marker{display:none}
+.gl-sum{display:flex;flex-direction:column;gap:2px}
+.gl-sum b{font:500 24px/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.gl-meta{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.gl-chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-left:6px;margin-right:4px}
+details.glance[open] .gl-chev{transform:rotate(-135deg)}
+.gl-body{padding:4px 20px 20px;display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--rule)}
+.gl-body .gl-grid{padding-top:18px}
+.gl-body .cov-p{max-width:none}
+.gl-col{background:var(--soft);border-radius:14px;padding:14px 16px}
+.gl-item .trk i{background:var(--orange)}
+.gl-item .trk{background:var(--card)}
+.scroll{border-radius:16px;box-shadow:0 1px 3px rgba(9,9,11,.06)}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:12px 14px;background:var(--soft)}
+td{padding:12px 14px;transition:background .15s}
+tbody tr:hover td{background:color-mix(in srgb,var(--orange) 6%,transparent)}
+.trk{height:10px;border-radius:999px;background:var(--soft);box-shadow:inset 0 1px 2px rgba(9,9,11,.08)}
+.trk i{transition:width .6s ease;background:linear-gradient(90deg,var(--rival),color-mix(in srgb,var(--rival) 65%,var(--ink) 35%))}
+.bar-row.own .trk i,.tl.own .trk i,.gl-item .trk i,.ec-s+.trk i{background:linear-gradient(90deg,var(--ofill),var(--orange))}
+.bar-row .v,.tl .v{font-weight:600}
+.card,.score,.kit,.mt,.gcol,.dbox{transition:transform .2s,box-shadow .2s}
+.card:hover,.kit:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(9,9,11,.08)}
+.mt{border:1px solid var(--rule)}
+.mt b,.ec-n{letter-spacing:-.02em}
+.heat td{text-align:center;padding:14px 10px}
+.heat td b{font:600 15px var(--serif);color:var(--ink)}
+.heat td:first-child{text-align:left}
+.heat td{transition:filter .15s}
+.heat td:hover{filter:brightness(1.1)}
+.heat th{text-align:center}
+.heat th:first-child{text-align:left}
+.bl li:hover,.sl li:hover{background:var(--soft)}
+.mstrip>div{transition:transform .15s}
+.mstrip>div:hover{transform:translateY(-2px)}
+.tag{font-weight:600;letter-spacing:.02em}
+.gl-col{border:1px solid var(--rule)}
+.kvs b{font-size:26px}
+.pi{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--osoft);color:var(--chip);flex:none;margin-right:8px;vertical-align:middle}
+.card .pi{margin-bottom:8px}
+.gl-col .gl-r span{display:inline-flex;align-items:center}
+.cbar{height:8px;border-radius:999px;background:var(--soft);margin-bottom:5px;overflow:hidden;min-width:90px}
+.cbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--rival),var(--orange))}
+tbody tr:first-child .rk{color:var(--chip);font-weight:600}
+.ec-hit,.ec-miss{display:inline-flex;align-items:center;gap:4px;justify-content:center;min-width:76px;padding:6px 10px;border-radius:10px;font:500 12.5px var(--mono);color:var(--ink)}
+.ec-hit b{font-weight:600}
+.ec-miss{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+#eng-pt td.c{padding:8px 10px}
+.pg-hero{align-items:center;text-align:center;gap:16px}
+.cover.pg-hero{border:0;border-radius:0;background:transparent;padding:12px 8px 4px}
+.pg-hero+.pg-win{margin-top:-4px}
+.pg-win{width:min(90%,880px);align-self:center}
+@media (max-width:720px){.pg-win{width:100%}}
+.pg-hero .eyebrow{color:var(--orange);font-size:13px}
+.pg-steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pg-step{border:0;border-radius:999px;padding:8px 16px;background:var(--soft);color:var(--body);font:500 14px var(--sans);cursor:pointer}
+.pg-step[aria-pressed="true"]{border:1px solid var(--rule);background:#FFFFFF;box-shadow:0 1px 2px rgba(9,9,11,.06);color:#09090B;font-weight:600}
+.pg-win{border:1px solid var(--rule);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:0 8px 30px rgba(9,9,11,.08)}
+.pg-chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--frame)}
+.pg-dot{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.pg-url{margin:0 auto;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:3px 16px;font:12px var(--mono);color:var(--muted)}
+.pg-body{padding:22px;display:flex;flex-direction:column;gap:14px}
+.pg-bubble{align-self:flex-end;max-width:80%;background:var(--soft);border-radius:18px 18px 4px 18px;padding:12px 16px;color:var(--ink)}
+.pg-tool{color:var(--good);font:13px var(--mono);margin:0}
+.pg-ans{font:500 19px/1.45 var(--serif);color:var(--ink);margin:0}
+.pg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.pg-card{background:var(--soft);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.pg-card b{font:500 30px/1.1 var(--serif);color:var(--ink)}
+.pg-chart{background:var(--soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pg-bl{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pg-bl b{font:600 13px var(--mono);color:var(--ink)}
+.pg-reply{border:1px solid var(--rule);border-radius:999px;padding:12px 18px;color:var(--muted);background:var(--card)}
+.cpy{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}.cpy code{flex:1;font:12.5px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.sg-wrap{border-top:1px solid var(--rule);padding-top:16px;margin-top:4px;display:flex;flex-direction:column;gap:10px}
+.sgm{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr);gap:16px;align-items:center}
+.sg-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sg{background:var(--soft);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sg-h{display:flex;align-items:center;gap:8px}.sg-h b{color:var(--ink);font-size:13.5px}
+.sg-n{width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font:700 11px var(--mono);flex:none}
+.sg-c{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.sg-kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}.sg-kv span{color:var(--muted)}.sg-kv b{color:var(--ink);font-weight:600;text-align:right}
+.sg-hub{display:flex;align-items:center;justify-content:center;gap:8px}
+.sg-core{width:150px;height:150px;border-radius:50%;background:var(--osoft);border:2px solid var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;flex:none}
+.sg-core .logo{width:30px;height:30px;margin:0}.sg-core b{font:500 19px var(--serif);color:var(--ink)}.sg-core span{font:11px/1.35 var(--mono);color:var(--muted)}
+.sg-ar{font-size:22px;color:var(--orange);line-height:1}
+.sg-icons{display:flex;gap:6px;flex-wrap:wrap}.sg-icons .pi{margin:0;width:30px;height:30px;border-radius:9px}
+.sg-big{display:flex;align-items:baseline;gap:8px}.sg-big b{font:500 28px/1 var(--serif);color:var(--ink)}.sg-big span{font-size:12.5px;color:var(--body)}
+.sg .chips{gap:6px}.sg .chip{font-size:12px;padding:3px 10px}
+@media (max-width:900px){.sgm{grid-template-columns:1fr}.sg-hub{flex-direction:column}.sg-ar{transform:rotate(90deg)}}
+.sgm{padding:20px;border-radius:18px;border:1px solid var(--rule);background:radial-gradient(55% 70% at 50% 50%,var(--osoft),transparent 70%),var(--soft);grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr)}
+.sg{--acc:var(--orange);position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 55%);border:1px solid var(--rule);border-left:3px solid var(--acc);box-shadow:0 2px 10px rgba(9,9,11,.06)}
+.sg.out{--acc:var(--good);padding-left:24px}
+.sg:not(.out){padding-right:24px}
+.sg-num{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:700 12px var(--mono);display:grid;place-items:center;box-shadow:0 0 0 3px var(--soft)}
+.sg:not(.out) .sg-num{right:-13px}
+.sg.out .sg-num{left:-13px}
+.sg:not(.out){border-left:1px solid var(--rule);border-right:3px solid var(--acc);background:linear-gradient(225deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 55%)}
+.sg-i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.sg-tt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sg-st{font:600 10.5px var(--mono);color:var(--good)}
+.sg-big b{color:var(--acc)}
+.sg-core{width:176px;height:176px;gap:6px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--orange) 30%,var(--card)),color-mix(in srgb,var(--orange) 8%,var(--card)) 70%);box-shadow:0 0 0 10px var(--osoft),0 0 0 22px color-mix(in srgb,var(--orange) 5%,transparent),0 14px 36px color-mix(in srgb,var(--orange) 30%,transparent)}
+.sg-core .logo{width:34px;height:34px}.sg-core b{font-size:21px}
+.sg-core .sg-pill{display:inline-block;padding:2px 10px;border-radius:999px;font:600 11px/1.5 var(--mono);background:var(--card);color:var(--chip);border:1px solid color-mix(in srgb,var(--orange) 35%,transparent)}
+.sg-core .sg-pill.out{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.sg-flow{width:30px;height:3px;flex:none;border-radius:3px;background:repeating-linear-gradient(90deg,var(--orange) 0 6px,transparent 6px 12px);background-size:24px 3px}
+.sg-flow.out{background-image:repeating-linear-gradient(90deg,var(--good) 0 6px,transparent 6px 12px)}
+@media (max-width:900px){.sgm{grid-template-columns:1fr}.sg-flow{transform:rotate(90deg);margin:12px 0}}
+.pg-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ofill);color:#fff;border-radius:999px;padding:14px 26px;font:600 16px var(--sans);text-decoration:none}
+.pg-btn:hover{filter:brightness(1.08)}
+.pg-btn-sm{padding:9px 18px;font-size:14px}
+.pg-bubble{font:500 18px/1.4 var(--sans);color:var(--chip);background:var(--osoft)}
+[data-theme="light"] .pg-step{background:#E9E9EC;color:#3F3F46}
+[data-theme="light"] .pg-step[aria-pressed="true"]{border:1px solid #B4B4BC;background:#FFFFFF;box-shadow:0 2px 6px rgba(9,9,11,.14);color:#09090B}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pg-step{background:#E9E9EC;color:#3F3F46}:root:not([data-theme="dark"]) .pg-step[aria-pressed="true"]{border:1px solid #B4B4BC;background:#FFFFFF;box-shadow:0 2px 6px rgba(9,9,11,.14);color:#09090B}}
+/* 2026-12-03 fixes: narrow screens, tall tables, answer tables and links, long words, broken logos */
+.rail{min-width:0}
+.lgrid>div{min-width:0}.lgrid b{overflow-wrap:anywhere}
+.scroll{max-height:min(78vh,760px)}
+.scroll>table thead th{position:sticky;top:0;z-index:2}
+.scroll>table th:first-child{z-index:3}
+@container (max-width:640px){.scroll>table td:first-child,.scroll>table th:first-child{position:static}td.pt{min-width:200px}.scroll>table.stack{min-width:640px}}
+.amd .tw{overflow-x:auto;margin:8px 0;border:1px solid var(--rule);border-radius:10px}
+.amd table{border-collapse:collapse;width:100%;font-size:13px}
+.amd th,.amd td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;white-space:normal}
+.amd th{background:var(--soft);color:var(--ink);font-weight:600}.amd tr:last-child td{border-bottom:0}
+.amd .lsep{color:var(--muted);margin:0 2px}
+@media (max-width:900px){.tagline{white-space:normal}.hdr-r{max-width:100%;min-width:0}.built{justify-content:flex-end}}
+</style>
+</head>
+<body data-stage="dashboard">
+<div class="app">
+<header class="topbar">
+  <span class="grow"></span>
+  <div class="hdr-r">
+    <span class="meta"><span>Audited <b id="hd-date"></b></span><span>Spent <b id="hd-spent"></b></span><button class="switch" id="theme" type="button" aria-label="Switch between light and dark"><span>☾</span><span>☀</span></button></span>
+    <div class="built"><span class="kick">Built with</span><span class="wordmark" aria-label="MoltMentions">Molt<b>Mentions</b></span><span class="tagline">The <span class="best">best</span> AI search API for Brand Visibility, Ads &amp; Attribution</span></div>
+  </div>
+  <div class="ttl"><span>AI Search Visibility for</span><span id="ttl-brand"></span></div>
+</header>
+<div class="shell">
+<div class="rail"><button class="navtog" id="navtog" type="button" aria-expanded="true" aria-controls="side-nav" aria-label="Collapse menu">‹</button>
+<nav class="side" id="side-nav" role="tablist" aria-orientation="vertical" aria-label="Pages">
+  <button role="tab" id="t-overview" aria-controls="overview" aria-selected="true" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>CMO overview</button>
+  <button role="tab" id="t-topics" aria-controls="topics" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3l-2 18M16 3l-2 18"/></svg></span>Topics</button>
+  <button role="tab" id="t-engines" aria-controls="engines" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></span>AI Engines</button>
+  <button role="tab" id="t-prompts" aria-controls="prompts" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Prompts</button>
+  <button role="tab" id="t-competitors" aria-controls="competitors" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a6.5 6.5 0 0 1 3.5 6.5"/></svg></span>Competitors</button>
+  <button role="tab" id="t-sources" aria-controls="sources" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>Sources</button>
+  <button role="tab" id="t-brandkit" aria-controls="brandkit" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-.6-.3-1-.5-1.4-.2-.4-.4-.8-.4-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg></span>Brand Kit</button>
+  <button role="tab" id="t-spend" aria-controls="spend" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2M2 10h20"/></svg></span>Spend</button>
+  <button role="tab" id="t-playground" aria-controls="playground" aria-selected="false" type="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg></span>Try Playground</button>
+</nav></div>
+<main class="main">
+<noscript><p class="card">This page draws its tables with script. Turn script on to read it.</p></noscript>
+<section role="tabpanel" id="overview" aria-labelledby="t-overview"></section>
+<section role="tabpanel" id="topics" aria-labelledby="t-topics" hidden></section>
+<section role="tabpanel" id="engines" aria-labelledby="t-engines" hidden></section>
+<section role="tabpanel" id="prompts" aria-labelledby="t-prompts" hidden></section>
+<section role="tabpanel" id="competitors" aria-labelledby="t-competitors" hidden></section>
+<section role="tabpanel" id="sources" aria-labelledby="t-sources" hidden></section>
+<section role="tabpanel" id="brandkit" aria-labelledby="t-brandkit" hidden></section>
+<section role="tabpanel" id="spend" aria-labelledby="t-spend" hidden></section>
+<section role="tabpanel" id="playground" aria-labelledby="t-playground" hidden></section>
+<footer><span>Generated by MoltMentions</span><span id="ft-date"></span></footer>
+</main>
+</div>
+</div>
+<div class="drawer-bg" id="dbg" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+  <div class="dr-head"><span class="pgb"><button class="pill" id="dprev" type="button">Previous</button><button class="pill" id="dnext" type="button">Next</button><span class="tb" id="dcount"></span></span><button class="pill" id="dclose" type="button">Close</button></div>
+  <div class="dr-body" id="dbody"></div>
+</aside>
+<script>
+
+(function(){
+var thmManual=false;(function(){var r=document.documentElement,m=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;function apply(){if(thmManual)return;r.setAttribute('data-theme',m&&!m.matches?'light':'dark')}apply();if(m){if(m.addEventListener)m.addEventListener('change',apply);else if(m.addListener)m.addListener(apply)}})();
+/*==== REPORT DATA START: replace everything between START and END, and nothing else ====*/
+// How each field is filled (all values come from MoltMentions tool results, never typed from memory):
+// BRAND  {name, domain, topic (the market in a word or two, e.g. 'streaming'), rivalNoun (e.g. 'services')}
+// OWN    the key of the audited brand inside ORDER and BR. Leave it as '*'.
+// ORDER  the own key first, then one letter A to Z per rival, e.g. '*DHM'
+// BR     key -> [display name, domain, optional list of exact rival hosts] for the own brand and every rival. Add the list only when the brand's domain is shared with other things (apple.com), otherwise the domain and its subdomains count.
+// LOGOS  domain -> 'data:image/png;base64,...' from get_brand_logos (the page can load no image from the web)
+// ENG    one object per engine: {k: key used inside ANS, d: domain, n: name, v: visibility %, p: avg position, c: citations, r: responses, m: your mentions, a: all mentions}
+// OV     overall {v, p, c, r (responses), m, a, np (number of prompts)}
+// TOP    topics: [name, visibility %, relevancy %, avg rank, citations, responses]
+// PERS   personas: [name, who they are, what they compare]
+// P      one object per prompt: {i: id, t: text, k: topic index, n: intent, s: persona index, v: visibility %, p: avg position or null,
+//        m: mentions, a: all mentions, c: citations, sv: share of voice %, e: one {v: 1 or 0, p: position or null, n: letters of rivals named} per engine, in ENG order}
+// ANS    the first 1,000 or so characters of each answer, for the prompt panel: {promptId: {engineKey: 'text'}}, one entry per answer. The panel also shows a prompt the reader can copy to get the full answer. Leave as {} when there are none.
+// DOM    cited domains: [domain, type ('o' own, 'e' earned, 'x' other), retrievals, retrieved in %, citation rate, brands mentioned]
+// URLS   cited pages: [title, url, domain, retrievals, brands mentioned, type]
+// TOTALS {domains, urls}: how many exist in all, when DOM and URLS hold only the top rows
+// SRCSTATE  'counting' only when the cited domains and URLs were still empty when you built the page (the Sources page then says they are still being counted). Otherwise ''.
+// RUN    {status, started, finished, minutes, answers (e.g. '177 of 177')}
+// SPEND  {rows: [[step, amount]], balance: '$22.75'}
+// KIT    {about, industry, model, hq, market, language, buyers: []}
+// MORE   engines not run yet: [[name, 'Add for $0.21']]
+// DATE   the audit date as text
+// STATE  'building' while the run is still going (every results page is locked and says the results arrive after the run), 'failed' when the run failed, otherwise ''. Set it when you publish the page before the run ends, and set it back to '' in the same edit that fills in the results.
+// APP    the app address of this environment, exactly as the design guide gives it (for example https://app.thrivestack.ai). The playground links go to APP + '/moltmentions/assistant-playground'. Empty or not a thrivestack.ai address: the production address is used.
+var BRAND={name:'',domain:'',topic:'',rivalNoun:'brands'};
+var OWN='*';
+var ORDER='';
+var BR={};
+var LOGOS={};
+var ENG=[];
+var OV={v:0,p:0,c:0,r:0,m:0,a:0,np:0};
+var TOP=[];
+var PERS=[];
+var P=[];
+var ANS={};
+var DOM=[];
+var URLS=[];
+var TOTALS={domains:0,urls:0};
+var SRCSTATE='';
+var RUN={status:'',started:'',finished:'',minutes:0,answers:''};
+var SPEND={rows:[],balance:''};
+var KIT={about:'',industry:'',model:'',hq:'',market:'',language:'',buyers:[]};
+var MORE=[];
+var DATE='';
+var STATE='';
+var APP='';
+/*==== REPORT DATA END ====*/
+/*==== INTAKE: every value from the data block is made safe before anything is drawn ====*/
+var ANS;
+var STATE;
+var APP;
+(function(){
+  var cl=function(s){return String(s==null?'':s).replace(/&/g,'and').replace(/[<>"]/g,'')},
+      cd=function(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9.\-]/g,'')},
+      nu=function(v){if(v==null||v==='')return null;var n=Number(typeof v==='string'?v.replace(/[$,\s]/g,''):v);return isFinite(n)?n:null},
+      nz=function(v){return nu(v)||0},
+      st=function(v){return String(v==null?'':v)},
+      lt=function(v){return st(v).replace(/[^A-Za-z]/g,'')},
+      web=function(u){return /^https?:\/\//i.test(st(u))?st(u):''};
+  BRAND={name:cl(BRAND.name),domain:cd(BRAND.domain),topic:cl(BRAND.topic).replace(/[^A-Za-z0-9 \-]/g,''),rivalNoun:cl(BRAND.rivalNoun)};
+  OWN=/^[A-Z*]$/.test(st(OWN))?st(OWN):'*';
+  var order='',br={};
+  st(ORDER).split('').forEach(function(ch){
+    if(/^[A-Z*]$/.test(ch)&&BR[ch]&&order.indexOf(ch)<0){order+=ch;var b=BR[ch];br[ch]=[cl(b[0]),cd(b[1])].concat(Array.isArray(b[2])?[b[2].map(cd)]:[])}
+  });
+  ORDER=order;BR=br;
+  ENG=ENG.map(function(e){return{k:st(e.k).replace(/[^A-Za-z0-9\-]/g,''),d:cd(e.d),n:cl(e.n),v:nz(e.v),p:nz(e.p),c:nz(e.c),r:nz(e.r),m:nz(e.m),a:nz(e.a)}});
+  OV={v:nz(OV.v),p:nz(OV.p),c:nz(OV.c),r:nz(OV.r),m:nz(OV.m),a:nz(OV.a),np:nz(OV.np)};
+  TOP=TOP.map(function(r){return[st(r[0]),nz(r[1]),nz(r[2]),nz(r[3]),nz(r[4]),nz(r[5])]});
+  PERS=PERS.map(function(r){return[st(r[0]),st(r[1]),st(r[2])]});
+  var ix=function(v,len){var n=Math.floor(nz(v));return n>=0&&n<len?n:0};
+  P=P.map(function(p){return{i:st(p.i).replace(/[^A-Za-z0-9_\-]/g,''),t:st(p.t),k:ix(p.k,TOP.length),n:lt(p.n),s:ix(p.s,PERS.length),v:nz(p.v),p:nu(p.p),m:nz(p.m),a:nz(p.a),c:nz(p.c),sv:nz(p.sv),
+    e:(p.e||[]).map(function(x){return{v:x&&x.v?1:0,p:x?nu(x.p):null,n:st(x&&x.n).split('').filter(function(ch){return ch!==OWN&&ORDER.indexOf(ch)>=0}).join('')}})}});
+  DOM=DOM.map(function(r){return[st(r[0]),['o','e','x'].indexOf(r[1])<0?'x':r[1],nz(r[2]),nz(r[3]),nz(r[4]),nz(r[5])]});
+  URLS=URLS.map(function(r){return[st(r[0]),web(r[1]),st(r[2]),nz(r[3]),nz(r[4]),['o','e','x'].indexOf(r[5])<0?'x':r[5]]});
+  TOTALS={domains:nz(TOTALS.domains),urls:nz(TOTALS.urls)};
+  SRCSTATE=st(SRCSTATE)==='counting'?'counting':'';
+  STATE=st(STATE)==='building'?'building':st(STATE)==='failed'?'failed':'';
+  APP=/^https:\/\/([a-z0-9-]+\.)*thrivestack\.ai$/.test(st(APP))?st(APP):'https://app.thrivestack.ai';
+  RUN={status:st(RUN.status),started:st(RUN.started),finished:st(RUN.finished),minutes:nz(RUN.minutes),answers:st(RUN.answers)};
+  SPEND={rows:(SPEND.rows||[]).map(function(r){return[st(r[0]),nz(r[1])]}),balance:st(SPEND.balance)};
+  KIT={about:st(KIT.about),industry:st(KIT.industry),model:st(KIT.model),hq:st(KIT.hq),market:st(KIT.market),language:st(KIT.language),buyers:(KIT.buyers||[]).map(st)};
+  MORE=MORE.map(function(m){return[st(m[0]),st(m[1])]});
+  DATE=cl(DATE);
+  var A2={};for(var ia in ANS){var oa=ANS[ia];if(!oa||typeof oa!=='object'||!/^[A-Za-z0-9-]{1,64}$/.test(ia))continue;A2[ia]={};for(var ka in oa)A2[ia][cd(ka)]=st(oa[ka]).slice(0,1200)}ANS=A2;
+  var lg2={};
+  for(var k in LOGOS)if(/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(st(LOGOS[k])))lg2[cd(k)]=LOGOS[k];
+  LOGOS=lg2;
+})();
+
+
+
+
+
+
+
+
+
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var f1=function(n){return (Math.round(n*10)/10).toFixed(1)};
+var pct=function(n){return f1(n)+'%'};
+var tier=function(v){return v>=70?['Strong','good']:v>=40?['Mixed','mid']:['Weak','bad']};
+var lg=function(d){return LOGOS[d]?'<img class="logo" src="'+LOGOS[d]+'" alt="" width="18" height="18">':''};
+var cell=function(d,n){return '<span class="cell">'+lg(d)+esc(n)+'</span>'};
+var bn=function(l){return cell(BR[l][1],BR[l][0])};
+var dotv=function(v){var t=tier(v);return '<span class="vc"><i class="d-'+t[1]+'"></i>'+pct(v)+'<small>'+t[0]+'</small></span>'};
+var nm=function(p){return p.e.filter(function(x){return x.v}).length};
+var brandsOf=function(p){var s={};p.e.forEach(function(x){x.n.split('').forEach(function(l){if(l)s[l]=1})});var o=[];if(p.v>0)o.push(OWN);ORDER.split('').forEach(function(l){if(l!==OWN&&s[l])o.push(l)});return o};
+var intentIcon=function(n){return (n==='Commercial'?'$ ':'i ')+n};
+
+var TB='';
+var esc2=function(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+var RXO=BRAND.name?new RegExp(esc2(BRAND.name),'i'):null;
+var RXR=(function(){var n=ORDER.split('').filter(function(l){return l!==OWN&&BR[l]}).map(function(l){return esc2(BR[l][0])});return n.length?new RegExp('(?:^|[^A-Za-z0-9])(?:'+n.join('|')+')','i'):null})();
+var brn=function(p){return RXO&&RXO.test(p.t)?'Names '+BRAND.name:RXR&&RXR.test(p.t)?'Names a rival':'Non-branded'};
+var ownHost=function(h){var d=BRAND.domain;return !!d&&(h===d||h.slice(-(d.length+1))==='.'+d)};
+var numw=function(n){return ['zero','one','two','three','four','five','six','seven','eight'][n]||String(n)};
+var money=function(n){return '$'+n.toFixed(5)};
+
+// competitor figures counted from the answers fetched
+var CS=(function(){var o={};o[OWN]={ans:0,pr:0};ORDER.split('').forEach(function(l){o[l]={ans:0,pr:0}});P.forEach(function(p){var seen={};p.e.forEach(function(x){if(x.v){o[OWN].ans++;seen[OWN]=1}x.n.split('').forEach(function(l){if(l){o[l].ans++;seen[l]=1}})});for(var l in seen)o[l].pr++});return o})();
+var csVis=function(l){return CS[l].ans/(OV.r||1)*100};
+var ranked=ORDER.split('').sort(function(a,b){return CS[b].ans-CS[a].ans});
+
+var tint=function(v,a){return ' style="background:color-mix(in srgb,var(--'+tier(v)[1]+') '+a+'%,transparent)"'};
+function glance(){var N=P.length,E=ENG.length,A=N*E;function tally(f){var c={};P.forEach(function(p){var k=f(p);c[k]=(c[k]||0)+1});return c}function list(title,c,lab){var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}),mx=Math.max.apply(null,ks.map(function(k){return c[k]}));var h='<div class="gl-col"><div class="kick">'+title+'</div>';ks.forEach(function(k){var v=c[k];h+='<div class="gl-item"><div class="gl-r"><span>'+esc(lab(k))+'</span><b>'+v+' · '+Math.round(v/N*100)+'%</b></div><div class="trk"><i style="width:'+(v/mx*100)+'%"></i></div></div>'});return h+'</div>'}var BRN=brn;var ic=tally(function(p){return p.n}),pc=Math.round((ic.Commercial||0)/(N||1)*100),pi=Math.round((ic.Informational||0)/(N||1)*100);var nameOwn=P.filter(function(p){return RXO&&RXO.test(p.t)}).length;return '<details class="glance"><summary><span class="gl-sum"><span class="kick">The panel at a glance</span><b>'+N+' prompts</b></span><span class="gl-meta">'+E+' engines · 1 run per prompt · '+A+' answers</span><span class="gl-chev" aria-hidden="true"></span></summary><div class="gl-body"><div class="gl-grid">'+list('By intent',ic,function(k){return k})+list('By topic',tally(function(p){return p.k}),function(k){return TOP[k][0]})+list('By buyer',tally(function(p){return p.s}),function(k){return PERS[k][0]})+list('By branding',tally(BRN),function(k){return k})+'</div><p class="cov-p"><b>How the panel was built.</b> '+N+' prompts, each asked once to each of '+E+' engines, give '+A+' answers. The prompts span '+TOP.length+' topics and '+PERS.length+' buyer personas, and each one is tagged by intent. '+(nameOwn?nameOwn+' prompts name '+BRAND.name+'.':'No prompt names '+BRAND.name+', so AI has to bring the brand up on its own.')+'</p><p class="cov-p"><b>Why this mix?</b> Commercial prompts make up '+pc+'% and informational prompts '+pi+'%. Commercial prompts decide the shortlist, so they weigh most when the score is read.</p></div></details>'}
+function cover(){var comp=ORDER.split('').filter(function(l){return l!==OWN&&BR[l]}).length,done=[['Built Brand kit','Brand name, domain, '+comp+' competitors and '+PERS.length+' buyer personas set up.'],['Created Topics &amp; Prompt Panel',P.length+' buyer prompts written across '+TOP.length+' topics.'],['Ran Prompt Panel and got answers','Each prompt asked on '+ENG.length+' engines, '+OV.r+' answers read.'],['AI Visibility scorecard',esc(BRAND.name)+' visibility, position and share of voice scored.']],todo=['Get recommendations to fix citation gaps: Owned, Earned, Paid','Audit pages for AI citations','Attribute traffic and revenue to citations'];return '<section class="cover dot-grid"><p class="eyebrow">AI visibility audit · '+esc(BRAND.domain)+' · '+DATE+'</p><h1 class="cov-h">AI Visibility Metrics</h1><p class="cov-p">We tested how '+esc(BRAND.name)+' appears when people ask AI engines about '+esc(BRAND.topic)+'. Each prompt was run on '+numw(ENG.length)+' engines, and every answer was read for whether it names '+esc(BRAND.name)+', where it ranks '+esc(BRAND.name)+', which rival '+esc(BRAND.rivalNoun)+' it names and which pages it cites.'+(RUN.minutes?' The run succeeded in '+RUN.minutes+' minutes.':'')+'</p><div class="stp-wrap"><div class="stp-h"><span class="kick">Workflow</span><span class="hint">4 of 7 steps done</span></div><ol class="stp">'+done.map(function(s,i){return '<li class="st done'+(i===3?' edge-todo':'')+'"><span class="st-dot" aria-hidden="true">✓</span><span class="st-t">'+s[0]+'</span><span class="st-d">'+s[1]+'</span><span class="sr">Done</span></li>'}).join('')+todo.map(function(s,i){return '<li class="st todo"><span class="st-dot" aria-hidden="true">'+(i+5)+'</span><span class="st-t">'+s+'</span><span class="sr">Not done</span></li>'}).join('')+'</ol><div class="stp-act"><span class="st-tip act-tip">↻ Schedule these daily or weekly</span><a class="st-cta act-cta" href="#playground" data-goto="playground">Try these in the playground →</a></div></div></section>'}
+function topicMap(){var cols=ORDER.split(''),wins=0,rows='';TOP.forEach(function(t,i){var rs=P.filter(function(p){return p.k===i}),resp=rs.length*ENG.length,sh={};cols.forEach(function(l){var c=0;rs.forEach(function(p){p.e.forEach(function(x){if(l===OWN?x.v:x.n.indexOf(l)>=0)c++})});sh[l]=c/resp*100});var lead=cols.slice().sort(function(a,b){return sh[b]-sh[a]})[0];if(lead===OWN)wins++;rows+='<tr><td style="color:var(--ink)">'+esc(t[0])+'</td>';cols.forEach(function(l){var tr=tier(sh[l]),k=tr[1]==='good'?'good':tr[1]==='mid'?'mid':'bad';rows+='<td class="c" style="background:color-mix(in srgb,var(--'+k+') '+(l===lead?46:20)+'%,transparent)"><b>'+pct(sh[l])+'</b>'+(l===lead?' ★':'')+'</td>'});rows+='<td>'+bn(lead)+'</td><td>'+(lead===OWN?'<span class="tag good">Win</span>':'<span class="tag bad">Lose</span>')+'</td></tr>'});var h='<section class="card"><div class="ch"><h3>Who wins each topic</h3><span class="hint">Share of answers naming each brand, by topic. ★ marks the leader.</span></div><p class="note">'+esc(BRAND.name)+' leads '+wins+' of '+TOP.length+' topics. Shares are counted from the prompts in each topic, '+(ENG.length===1?'one answer':numw(ENG.length)+' answers')+' per prompt.</p><div class="scroll"><table class="heat"><thead><tr><th>Topic</th>';cols.forEach(function(l){h+='<th class="c">'+bn(l)+'</th>'});return h+'<th>Leader</th><th>'+esc(BRAND.name)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'}
+function bar(own,name,v,txt,sub,w){return '<div class="bar-row'+(own?' own':'')+'"><span class="nm">'+name+'</span><span class="trk"><i style="width:'+w+'%"></i></span><span class="v">'+txt+'</span>'+(sub?'<span class="rs">'+sub+'</span>':'')+'</div>'}
+
+function overview(){
+ var t=tier(OV.v),a=Math.PI*(1-OV.v/100),cx=100+80*Math.cos(a),cy=100-80*Math.sin(a);
+ var named=P.reduce(function(s,p){return s+nm(p)},0);
+ var es=ENG.slice().sort(function(x,y){return y.v-x.v});
+ var h=cover()+TB+'<section class="score"><div><h2>'+lg(BRAND.domain)+esc(BRAND.name)+'’s AI visibility</h2><p class="sub">'+esc(BRAND.name)+' appears in <b>'+pct(OV.v)+'</b> of '+OV.r+' AI answers, from the '+OV.np+' prompts you track.</p></div>';
+ h+='<div class="sc-body"><div class="gcol"><div class="gwrap"><svg class="gauge" viewBox="0 0 200 112" role="img" aria-label="Visibility '+f1(OV.v)+' percent. Weak below 40, mixed 40 to 70, strong 70 and above."><path d="M20.0 100.0A80 80 0 0 1 73.4 24.6" fill="none" style="stroke:var(--bad)" stroke-width="12"/><path d="M77.2 23.3A80 80 0 0 1 145.4 34.1" fill="none" style="stroke:var(--mid)" stroke-width="12"/><path d="M148.6 36.5A80 80 0 0 1 180.0 100.0" fill="none" style="stroke:var(--good)" stroke-width="12"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="8" style="fill:var(--bg);stroke:var(--ink)" stroke-width="3"/></svg><div class="gv"><b>'+pct(OV.v)+'</b></div></div><span class="tag '+t[1]+'">'+t[0]+'</span></div>';
+ h+='<div class="mgrid"><div class="mt"><span class="kick">Average position</span><b>'+f1(OV.p)+'</b><span class="mtd">Lower is better. 1 means named first.</span></div>';
+ h+='<div class="mt"><span class="kick">Share of voice</span><b>'+pct(OV.m/(OV.a||1)*100)+'</b><span class="mtd">'+OV.m+' of '+OV.a.toLocaleString('en-US')+' brand mentions are yours.</span></div>';
+ h+='<div class="mt"><span class="kick">Citations</span><b>'+OV.c+'</b><span class="mtd">Answers that cited your own site.</span></div>';
+ h+='<div class="mt"><span class="kick">Responses</span><b>'+OV.r+'</b><span class="mtd">'+OV.np+' prompts on '+ENG.length+(ENG.length===1?' engine. ':' engines. ')+named+' name you.</span></div></div></div>';
+ h+='<p class="note">Mentioned means an engine named '+esc(BRAND.name)+' in its answer. Cited means an answer listed a '+esc(BRAND.domain)+' page as a source. The two are counted apart: '+esc(BRAND.name)+' is mentioned in '+named+' answers and cited in '+OV.c+'.</p></section>';
+ h+='<div class="grid2"><section class="card"><div class="ch"><h3>Share of AI engines</h3><span class="hint">Visibility by engine</span></div><div class="bars">';
+ es.forEach(function(e,i){h+=bar(i===0,cell(e.d,e.n),e.v,pct(e.v),'Position '+f1(e.p)+' · '+e.c+' citations · '+e.r+' responses · '+e.m+' mentions of you',e.v)});
+ h+='</div><div class="trendbox"><div class="ch"><b style="color:var(--ink)">Trend over time</b><span class="hint">One run so far</span></div><p class="hint">History builds with each run. A line appears here after the next one.</p></div>';
+ h+=(MORE.length?'<div class="more">'+MORE.map(function(m){return '<div><span class="cell">'+esc(m[0])+' <span class="hint">&nbsp;not run yet</span></span><span class="hint">'+esc(m[1])+'</span></div>'}).join('')+'</div>':'');
+ h+='<p class="insight">'+(es.length>1?es[0].n+' names you most often ('+pct(es[0].v)+'). '+es[es.length-1].n+' names you least ('+pct(es[es.length-1].v)+').':'Run the audit to see which engine names you most often.')+'</p></section>';
+ h+='<section class="card"><div class="ch"><h3>Competitor visibility</h3><div class="seg" role="group" aria-label="Measure"><button type="button" data-cm="ans" aria-pressed="true">Answers naming</button><button type="button" data-cm="pr" aria-pressed="false">Prompts naming</button></div></div><div class="bars" id="cbars"></div><p class="hint">Counted from the '+OV.r+' answers read for this run. Rivals have no position or share of voice figure in this run.</p></section></div>';
+ var iT=h.length;h+='<section class="card"><div class="ch"><h3>Topics you win and lose</h3><span class="hint">Pooled from the raw answers, not averaged</span></div><div class="scroll"><table><thead><tr><th>Topic</th><th class="r">Visibility</th><th class="r">Relevancy</th><th class="r">Avg rank</th><th class="r">Citations</th><th class="r">Responses</th></tr></thead><tbody>';
+ TOP.slice().sort(function(a,b){return a[1]-b[1]}).forEach(function(t){h+='<tr><td style="color:var(--ink)">'+esc(t[0])+'</td><td class="r"'+tint(t[1],18)+'>'+dotv(t[1])+'</td><td class="r">'+t[2]+'%</td><td class="r">'+f1(t[3])+'</td><td class="r">'+t[4]+'</td><td class="r">'+t[5]+'</td></tr>'});
+ h+='</tbody></table></div></section>';
+ var topicsHTML=h.slice(iT);h=h.slice(0,iT);$('#overview').innerHTML=h;$('#topics').innerHTML=TB+'<div><h1>Topics</h1><p class="hint">Which topics the brand and its competitors win, and the topic table from the audit.</p></div>'+topicMap()+topicsHTML;
+ var mode='ans';
+ function cb(){var h2='';ranked.forEach(function(l){var v=mode==='ans'?CS[l].ans/(OV.r||1)*100:CS[l].pr/(OV.np||1)*100;var sub=mode==='ans'?CS[l].ans+' of '+OV.r+' answers name '+BR[l][0]:CS[l].pr+' of '+OV.np+' prompts have at least one engine naming '+BR[l][0];h2+=bar(l===OWN,bn(l),v,pct(v),sub,v)});$('#cbars').innerHTML=h2}
+ cb();
+ document.querySelectorAll('[data-cm]').forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-cm');document.querySelectorAll('[data-cm]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cb()}});
+}
+
+var ST={pg:0,topic:-1,q:'',asc:true,ep:0};
+var DR={list:[],idx:0,eng:0,from:null};
+function pager(total,page,id){var pages=Math.max(1,Math.ceil(total/10)),a=total?page*10+1:0,b=Math.min(total,page*10+10);return '<div class="pager"><span class="tb">Showing '+a+' to '+b+' of '+total+'</span><span class="pgb"><button class="pill" type="button" data-pg="'+id+'" data-d="-1"'+(page<=0?' disabled':'')+'>Previous</button><button class="pill" type="button" data-pg="'+id+'" data-d="1"'+(page>=pages-1?' disabled':'')+'>Next</button></span></div>'}
+function sortedPrompts(){return P.slice().sort(function(a,b){return a.v-b.v||(b.p||0)-(a.p||0)||a.t.localeCompare(b.t)})}
+
+function engines(){
+ var h=TB+'<div><h1>AI Engines</h1><p class="hint">Visibility is the share of each engine’s answers that name the brand.</p></div><div class="ecards">';
+ ENG.forEach(function(e){var t=tier(e.v);h+='<section class="card"><div class="ch">'+cell(e.d,e.n).replace('class="cell"','class="cell"')+'<span class="tag '+t[1]+'">'+t[0]+'</span></div><div class="ec-n">'+f1(e.v)+'<small>%</small></div><div class="trk"><i style="width:'+e.v+'%;background:var(--orange)"></i></div><div class="ec-s"><div><span>Avg rank</span><b>'+f1(e.p)+'</b></div><div><span>Citations</span><b>'+e.c+'</b></div><div><span>Responses</span><b>'+e.r+'</b></div></div><div class="ec-s"><div><span>My mentions</span><b>'+e.m+'</b></div><div><span>All mentions</span><b>'+e.a+'</b></div><div><span>Share of voice</span><b>'+pct(e.m/(e.a||1)*100)+'</b></div></div></section>'});
+ h+='</div><div><h2>Which prompts name you on each engine</h2><p class="hint">Weakest prompts first. A tick means the engine named the brand in its answer, with the rank it gave. Click a prompt to open it.</p></div><div class="card" id="eng-pt"></div>';
+ $('#engines').innerHTML=h;renderEP();
+}
+function engCell(x){return x.v?'<span class="ec-hit" style="background:color-mix(in srgb,var(--good) '+(x.p<=1?42:x.p<=3?28:16)+'%,transparent)">✓ <b>#'+x.p+'</b></span>':'<span class="ec-miss">Not named</span>'}
+function renderEP(){
+ var list=P.slice().sort(function(a,b){return nm(a)-nm(b)||a.t.localeCompare(b.t)});
+ var s=ST.ep*10,rows=list.slice(s,s+10);
+ var h='<div class="scroll"><table class="stack"><thead><tr><th>Prompt</th>'+ENG.map(function(e){return '<th class="c">'+cell(e.d,e.n)+'</th>'}).join('')+'</tr></thead><tbody>';
+ rows.forEach(function(p,i){h+='<tr class="clk" tabindex="0" data-open="'+(s+i)+'" data-src="ep"><td class="pt">'+esc(p.t)+'</td>'+p.e.map(function(x){return '<td class="c">'+engCell(x)+'</td>'}).join('')+'</tr>'});
+ h+='</tbody></table></div>'+pager(list.length,ST.ep,'ep');
+ $('#eng-pt').innerHTML=h;DR.epList=list;wire('#eng-pt');
+}
+
+function prompts(){
+ var named=P.filter(function(p){return nm(p)>0}).length;
+ var h=TB+'<div><h1>Prompts</h1><p class="hint">Click a prompt to see which engines named the brand and which brands they named instead.</p></div>';
+ h+=glance();h+='<div class="kvs"><span><i>Prompts</i><b>'+P.length+'</b></span><span><i>Visibility</i><b>'+pct(OV.v)+'</b><small>'+dotv(OV.v).replace(/<[^>]+>/g,'').replace(pct(OV.v),'')+'</small></span><span><i>Position</i><b>'+f1(OV.p)+'</b></span></div>';
+ h+='<div class="tools"><div class="seg" id="pr-topics" role="group" aria-label="Topic"></div><input class="field" id="pq" type="search" placeholder="Search prompts" aria-label="Search prompts"></div><div class="card" id="pr-tbl"></div>';
+ $('#prompts').innerHTML=h;
+ var tp='<button type="button" data-t="-1" aria-pressed="true">All topics ('+P.length+')</button>';
+ TOP.forEach(function(t,i){tp+='<button type="button" data-t="'+i+'" aria-pressed="false">'+esc(t[0])+' ('+P.filter(function(p){return p.k===i}).length+')</button>'});
+ $('#pr-topics').innerHTML=tp;
+ document.querySelectorAll('#pr-topics button').forEach(function(b){b.onclick=function(){ST.topic=+b.getAttribute('data-t');ST.pg=0;document.querySelectorAll('#pr-topics button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});renderPT()}});
+ $('#pq').oninput=function(){ST.q=this.value.toLowerCase();ST.pg=0;renderPT()};
+ renderPT();
+}
+var mlg=function(l){var d=BR[l][1],n=esc(BR[l][0]);return LOGOS[d]?'<img class="logo" src="'+LOGOS[d]+'" alt="'+n+'" title="'+n+'" width="18" height="18">':'<span class="cell">'+n+'</span>'};
+function mentionsCell(p){var b=brandsOf(p);if(!b.length)return '<span class="nm0">None named</span>';var s='<span class="stk">'+b.slice(0,2).map(function(l){return mlg(l)}).join('');if(b.length>2)s+='<small>+'+(b.length-2)+'</small>';return s+'</span>'}
+function renderPT(){
+ var list=sortedPrompts().filter(function(p){return (ST.topic<0||p.k===ST.topic)&&(!ST.q||p.t.toLowerCase().indexOf(ST.q)>=0)});
+ if(!ST.asc)list.reverse();
+ var mx=Math.max(0,Math.ceil(list.length/10)-1);if(ST.pg>mx)ST.pg=mx;
+ var s=ST.pg*10,rows=list.slice(s,s+10);
+ var h='<div class="scroll"><table class="stack"><thead><tr><th>Prompt</th><th class="r"><button class="thb" type="button" id="vsort" aria-label="Sort by visibility">Visibility '+(ST.asc?'↑':'↓')+'</button></th><th class="r">Position</th><th>Mentions</th><th>Branding</th><th>Intent</th></tr></thead><tbody>';
+ rows.forEach(function(p,i){h+='<tr class="clk" tabindex="0" data-open="'+(s+i)+'" data-src="pt"><td class="pt">'+esc(p.t)+'</td><td class="r"'+tint(p.v,18)+'><span class="vis"><b>'+Math.round(p.v)+'%</b></span></td><td class="r">'+(p.p==null?'<span class="nm0">Not named</span>':f1(p.p))+'</td><td>'+mentionsCell(p)+'</td><td>'+brn(p)+'</td><td><span class="intent">'+intentIcon(p.n)+'</span></td></tr>'});
+ if(!rows.length)h+='<tr><td colspan="6" class="nm0">No prompts match.</td></tr>';
+ h+='</tbody></table></div>'+pager(list.length,ST.pg,'pt');
+ $('#pr-tbl').innerHTML=h;DR.ptList=list;wire('#pr-tbl');
+ $('#vsort').onclick=function(){ST.asc=!ST.asc;renderPT()};
+}
+function wire(sel){
+ var root=$(sel);
+ root.querySelectorAll('[data-open]').forEach(function(r){var go=function(){openDr(r.getAttribute('data-src')==='ep'?DR.epList:DR.ptList,+r.getAttribute('data-open'),r)};r.onclick=go;r.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go()}}});
+ root.querySelectorAll('[data-pg]').forEach(function(b){b.onclick=function(){var d=+b.getAttribute('data-d');if(b.getAttribute('data-pg')==='ep'){ST.ep+=d;renderEP()}else{ST.pg+=d;renderPT()}}});
+}
+
+function reading(p){var on=[],off=[];p.e.forEach(function(x,i){(x.v?on:off).push(ENG[i].n)});var o={};p.e.forEach(function(x){x.n.split('').forEach(function(l){if(l)o[l]=1})});var oth=ORDER.split('').filter(function(l){return l!==OWN&&o[l]}).map(function(l){return BR[l][0]});
+ var s;if(!on.length)s='No engine named '+BRAND.name+'.';else if(!off.length)s='All '+numw(ENG.length)+' engines named '+BRAND.name+'.';else s=on.join(' and ')+' named '+BRAND.name+'. '+off.join(' and ')+' did not.';
+ if(oth.length)s+=' '+(on.length?'Other brands named':'Named instead')+': '+oth.join(', ')+'.';else if(!on.length)s+=' The engines named no '+BRAND.topic+' brand.';return s}
+function openDr(list,idx,from){DR.list=list;DR.idx=idx;DR.eng=0;if(from)DR.from=from;drawDr();$('#dbg').hidden=false;$('#drawer').hidden=false;$('#dclose').focus()}
+function closeDr(){$('#dbg').hidden=true;$('#drawer').hidden=true;if(DR.from&&document.contains(DR.from))DR.from.focus()}
+function drawDr(){
+ var p=DR.list[DR.idx],e=p.e[DR.eng],en=ENG[DR.eng];
+ $('#dcount').textContent=(DR.idx+1)+' of '+DR.list.length;
+ $('#dprev').disabled=DR.idx<=0;$('#dnext').disabled=DR.idx>=DR.list.length-1;
+ var h='<div class="dr-cols"><div class="dr-main"><div class="bubble" id="dtitle">'+esc(p.t)+'</div><div class="seg etabs" role="group" aria-label="Engine">';
+ ENG.forEach(function(x,i){h+='<button type="button" data-e="'+i+'" aria-pressed="'+(i===DR.eng?'true':'false')+'">'+lg(x.d)+esc(x.n)+'</button>'});
+ h+='</div><div class="ahead">'+cell(en.d,en.n)+'<span class="tag '+(e.v?'good':'bad')+'">'+(e.v?'Named '+BRAND.name+', position '+e.p:(e.n?'Did not name '+BRAND.name:'Named no '+BRAND.topic+' brand'))+'</span></div>';
+ var ex=(ANS[p.i]||{})[en.k];
+ if(ex)h+='<div class="sh">What it answered (excerpt)</div><div class="amd">'+md(ex)+'</div>';
+ else h+='<p class="note">No excerpt was saved for this answer.</p>';
+ if(p.i){var cp='Use MoltMentions to show me the full '+en.n+' answer, with the pages it cited, for the prompt with id '+p.i+' on '+BRAND.domain+'.';h+='<div class="sh">Read the full answer</div><p class="hint">Copy this and paste it into your AI assistant.</p><div class="cpy"><code>'+esc(cp)+'</code><button type="button" class="pill" data-copy="'+esc(cp)+'">Copy</button></div>'}
+ var shown=p.v>0;
+ h+='<div class="mstrip"><div><span>Visibility</span><b>'+Math.round(p.v)+'%</b></div><div><span>Position</span><b>'+(p.p==null?'Not named':f1(p.p))+'</b></div><div><span>Mentions</span><b>'+p.m+' of '+p.a+'</b></div><div><span>Citations</span><b>'+p.c+'</b></div><div><span>Share of voice</span><b>'+f1(p.sv)+'%</b></div></div>';
+ h+='<div class="lgrid"><div><span>Topic</span><b>'+esc(TOP[p.k][0])+'</b></div><div><span>Intent</span><b>'+p.n+'</b></div><div><span>Branding</span><b>'+brn(p)+'</b></div><div><span>Persona</span><b>'+esc(PERS[p.s][0])+'</b></div></div>';
+ h+='<p class="reading">'+esc(reading(p))+'</p></div>';
+ h+='<div class="dr-side"><div class="sh">Brands named by '+esc(en.n)+'</div><ul class="bl">';
+ var bl=(e.v?[OWN]:[]).concat(e.n.split('').filter(Boolean));
+ if(!bl.length)h+='<li><span class="bn nm0">None named</span></li>';
+ bl.forEach(function(l){h+='<li'+(l===OWN?' class="own"':'')+'>'+(LOGOS[BR[l][1]]?lg(BR[l][1]):'')+'<span class="bn">'+esc(BR[l][0])+'</span>'+(l===OWN?'<span class="tag own">You</span>':'')+'</li>'});
+ h+='</ul>';
+ h+='</div></div>';
+ $('#dbody').innerHTML=h;
+ document.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){DR.eng=+b.getAttribute('data-e');drawDr()}});
+}
+
+function competitors(){
+ var h=TB+'<div><h1>Competitors</h1><p class="hint">Every brand tracked, ranked by how many of the '+OV.r+' answers name it. Position and share of voice come from the run for '+esc(BRAND.name)+' only.</p></div><div class="scroll"><table class="stack"><thead><tr><th>Brand</th><th class="r">Visibility</th><th class="r">Answers naming</th><th class="r">Prompts naming</th><th class="r">Avg position</th><th class="r">Share of voice</th></tr></thead><tbody>';
+ ranked.forEach(function(l,i){var you=l===OWN;h+='<tr'+(you?' class="you"':'')+'><td class="pt"><span class="cell"><span class="rk">'+(i+1)+'</span>'+lg(BR[l][1])+esc(BR[l][0])+(you?' <span class="tag own" style="margin-left:6px">You</span>':'')+'</span></td><td class="r"'+tint(csVis(l),24)+'><b>'+pct(csVis(l))+'</b></td><td class="r"><div class="cbar"><i style="width:'+(CS[l].ans/(CS[ranked[0]].ans||1)*100)+'%"></i></div>'+CS[l].ans+'</td><td class="r">'+CS[l].pr+' of '+OV.np+'</td><td class="r">'+(you?f1(OV.p):'<span class="nm0">Not measured</span>')+'</td><td class="r">'+(you?pct(OV.m/(OV.a||1)*100):'<span class="nm0">Not measured</span>')+'</td></tr>'});
+ h+='</tbody></table></div><p class="note">Answers naming counts each engine’s answer to each prompt once, so a brand can be named up to '+OV.r+' times. Rival counts are made from the answers read for this run. A rival’s position and share of voice would need its own measured run.</p>';
+ var miss=P.filter(function(p){return nm(p)===0});
+ h+='<section class="card"><h3>Where the brand is absent</h3><p class="sub">No engine named '+esc(BRAND.name)+' on '+miss.length+' prompts. Each one that names rival services in the question is listed here.</p><div>';
+ miss.forEach(function(p){h+='<div class="pl"><span class="plt">'+esc(p.t)+'</span><span class="tag">'+esc(TOP[p.k][0])+'</span></div>'});
+ $('#competitors').innerHTML=h+'</div></section>';
+}
+
+
+
+var rivHost=function(h){return ORDER.split('').some(function(l){if(l===OWN||!BR[l])return false;var hs=BR[l][2];if(hs)return hs.indexOf(h)>=0;var d=BR[l][1];return !!d&&(h===d||h.slice(-(d.length+1))==='.'+d)})};
+var stype=function(d,c){return c==='o'?'<span class="tag own">Your site</span>':rivHost(d)?'<span class="tag">Competitor</span>':'<span class="tag">'+(c==='x'?'Other cited':'Earned')+'</span>'};
+var SP={d:0,u:0};
+function top10(rows,nameFn){if(!rows.length)return '<p class="hint">No sources yet.</p>';var mx=rows[0][rows===DOM?2:3];return rows.slice(0,10).map(function(r){var d=rows===DOM?r[0]:r[2],ret=rows===DOM?r[2]:r[3],c=rows===DOM?r[1]:r[5];return '<div class="tl'+(c==='o'?' own':'')+'"><span class="cell">'+esc(nameFn(r))+'</span><span class="trk"><i style="width:'+(ret/mx*100)+'%"></i></span><span class="v">'+ret+'</span></div>'}).join('')}
+function sources(){
+ if(SRCSTATE==='counting'&&!DOM.length&&!URLS.length){$('#sources').innerHTML=TB+'<div><h1>Sources</h1><p class="hint">The websites and pages the engines drew on in all the answers.</p></div><div class="card"><h3>Still being counted</h3><p class="note">The engines\' sources are counted a few minutes after a run ends, and they were not ready when this page was built. Ask Claude to refresh this page and they will appear here.</p></div>';return}
+ var h=TB+'<div><h1>Sources</h1><p class="hint">The websites and pages the engines drew on in all the answers, whether or not they name the brand. A retrieval is an engine fetching a source for an answer. A citation is an answer that used it. Counted across every answer in this run.</p></div><div class="seg" role="group" aria-label="Sources view"><button type="button" data-show="src-d" aria-pressed="true">Domains</button><button type="button" data-show="src-u" aria-pressed="false">URLs</button></div>';
+ h+='<div id="src-d" class="stackcol"><div class="card"><h3>Top 10 domains</h3><div class="bars">'+top10(DOM,function(r){return r[0]})+'</div></div><div class="card" id="tbl-d"></div></div>';
+ h+='<div id="src-u" class="stackcol" hidden><div class="card"><h3>Top 10 pages</h3><div class="bars">'+top10(URLS,function(r){return r[0]})+'</div></div><div class="card" id="tbl-u"></div></div>';
+ var od=DOM.filter(function(r){return r[1]==='o'});h+='<p class="note">'+(od.length?'Your own site is cited. '+esc(od[0][0])+' is the most retrieved domain ('+od[0][2]+' retrievals)'+(od[1]?' and '+esc(od[1][0])+' adds '+od[1][2]:'')+'. ':'')+'The citations figure on Overview counts the domain as saved, so it can differ from the rows here.</p>';
+ $('#sources').innerHTML=h;
+ function td(){var s=SP.d*10,rows=DOM.slice(s,s+10);var t='<div class="scroll"><table class="stack"><thead><tr><th>Domain</th><th>Type</th><th class="r">Retrievals</th><th class="r">Retrieved in</th><th class="r">Citation rate</th><th class="r">Brands mentioned</th></tr></thead><tbody>';rows.forEach(function(r){t+='<tr'+(r[1]==='o'?' class="you"':'')+'><td class="pt">'+esc(r[0])+'</td><td>'+stype(r[0],r[1])+'</td><td class="r"><div class="cbar"><i style="width:'+(r[2]/(DOM[0][2]||1)*100)+'%"></i></div>'+r[2]+'</td><td class="r">'+f1(r[3])+'%</td><td class="r">'+r[4]+'</td><td class="r">'+r[5]+'</td></tr>'});t+='</tbody></table></div><div class="pager"><span class="tb">Showing '+(rows.length?s+1:0)+' to '+(s+rows.length)+' of the top '+DOM.length+' of '+(TOTALS.domains||DOM.length)+' domains</span><span class="pgb"><button class="pill" type="button" id="dpv"'+(SP.d<=0?' disabled':'')+'>Previous</button><button class="pill" type="button" id="dnx"'+(s+10>=DOM.length?' disabled':'')+'>Next</button></span></div>';$('#tbl-d').innerHTML=t;$('#dpv').onclick=function(){SP.d--;td()};$('#dnx').onclick=function(){SP.d++;td()}}
+ function tu(){var s=SP.u*10,rows=URLS.slice(s,s+10);var t='<div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>Type</th><th>Domain</th><th class="r">Retrievals</th><th class="r">Brands mentioned</th></tr></thead><tbody>';rows.forEach(function(r){t+='<tr'+(r[5]==='o'?' class="you"':'')+'><td class="pt">'+(r[1]?'<a href="'+esc(r[1])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+'</a>':esc(r[0]))+'<div class="uri">'+esc(r[1])+'</div></td><td>'+stype(r[2],r[5])+'</td><td>'+esc(r[2])+'</td><td class="r"><div class="cbar"><i style="width:'+(r[3]/(URLS[0][3]||1)*100)+'%"></i></div>'+r[3]+'</td><td class="r">'+r[4]+'</td></tr>'});t+='</tbody></table></div><div class="pager"><span class="tb">Showing '+(rows.length?s+1:0)+' to '+(s+rows.length)+' of the top '+URLS.length+' of '+(TOTALS.urls||URLS.length).toLocaleString('en-US')+' pages</span><span class="pgb"><button class="pill" type="button" id="upv"'+(SP.u<=0?' disabled':'')+'>Previous</button><button class="pill" type="button" id="unx"'+(s+10>=URLS.length?' disabled':'')+'>Next</button></span></div>';$('#tbl-u').innerHTML=t;$('#upv').onclick=function(){SP.u--;tu()};$('#unx').onclick=function(){SP.u++;tu()}}
+ td();tu();
+ document.querySelectorAll('[data-show]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-show]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');$('#'+x.getAttribute('data-show')).hidden=x!==b})}});
+}
+
+function playground(){var N=esc(BRAND.name),D=esc(BRAND.domain),es=ENG.slice().sort(function(a,b){return b.v-a.v}),URL=APP+'/moltmentions/assistant-playground';
+ var S=[{n:'Answers',q:'Is '+BRAND.name+' named when people ask about '+BRAND.topic+'?',a:BRAND.name+' is named in '+pct(OV.v)+' of '+OV.r+' answers.'+(es.length>1?' '+es[0].n+' names it most. '+es[es.length-1].n+' names it least.':''),m:1},{n:'Audits',q:'Which AI-readiness fixes would help '+BRAND.domain+' get cited more?',a:'Run the page audit to get AI-readiness scores and FACT and POEM fix recommendations for each page on the '+BRAND.name+' domain.'},{n:'Actions',q:'What should the team fix first this month?',a:'MoltMentions turns the latest audit into a ranked action list, so the team starts with the gaps that cost the most visibility.'},{n:'Articles',q:'Draft a short brief on why AI answers pick one '+BRAND.topic+' brand over another.',a:'Claude drafts the brief from the audit answers and the pages each engine cited. Review it before anything is published.'},{n:'Attribution',q:'How much traffic and revenue came from AI answers this month?',a:'Attribution links visits and revenue back to AI answers, so the CMO sees what AI visibility is worth in money.'},{n:'Automation',q:'Run this audit every week and tell me what changed.',a:'The same prompt set runs on a schedule, and each run is compared with the last one, so changes show up without a manual check.'}];
+ function cards(){return '<div class="pg-cards">'+[['Visibility',pct(OV.v),'Share of answers naming '+N],['Average position',f1(OV.p),'1 means named first'],['Citations',String(OV.c),'Answers that cited '+D]].map(function(c){return '<div class="pg-card"><span class="kick">'+c[0]+'</span><b>'+c[1]+'</b><span class="hint">'+c[2]+'</span></div>'}).join('')+'</div><div class="pg-chart"><span class="kick">Visibility by engine</span>'+es.map(function(e){return '<div><div class="pg-bl">'+cell(e.d,e.n)+'<b>'+pct(e.v)+'</b></div><div class="trk"><i style="width:'+e.v+'%"></i></div></div>'}).join('')+'</div>'}
+ function render(i){var s=S[i];document.querySelectorAll('.pg-step').forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});$('#pg-body').innerHTML='<div class="pg-bubble">'+esc(s.q)+'</div><p class="pg-tool">✓ Used MoltMentions</p><p class="pg-ans">'+esc(s.a)+'</p>'+(s.m?cards():'')+'<div class="pg-reply">Ask about AI visibility…</div>'}
+ $('#playground').innerHTML='<section class="cover dot-grid pg-hero"><p class="eyebrow">How to use MoltMentions to improve brand visibility?</p><h1 class="cov-h">Connect it to your AI assistant:<br>See it. Fix it. Prove it. Automate it.</h1><a class="pg-btn pg-btn-sm" href="'+URL+'" target="_blank" rel="noopener noreferrer">Try the playground →</a><div class="pg-steps">'+S.map(function(s,j){return '<button type="button" class="pg-step" aria-pressed="false">'+(j+1)+' '+s.n+'</button>'}).join('')+'</div></section><div class="pg-win"><div class="pg-chrome"><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-url">claude.ai/new</span></div><div class="pg-body" id="pg-body"></div></div>';
+ document.querySelectorAll('.pg-step').forEach(function(b,j){b.onclick=function(){render(j)}});render(0)}
+var PI=['<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/>','<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3 19c1-3 3-4.5 5-4.5s4 1.5 5 4.5M11 19c1-3 3-4.5 5-4.5s4 1.5 5 4.5"/>','<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 16v4"/>','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>','<path d="M7 9h10a4 4 0 0 1 4 4 3 3 0 0 1-5 2l-1-1h-4l-1 1a3 3 0 0 1-5-2 4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3"/>','<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'];function pIcon(i){return '<span class="pi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PI[i%PI.length]+'</svg></span>'}
+function sigMap(){
+ var comp=ORDER.split('').filter(function(l){return l!==OWN&&BR[l]}),com=P.filter(function(p){return /^commercial$/i.test(p.n)}).length;
+ var IC={brand:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',rivals:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a6.5 6.5 0 0 1 3.5 6.5"/>',people:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',hash:'<path d="M4 9h16M4 15h16M10 3l-2 18M16 3l-2 18"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'},GK=['','brand','globe','rivals','people','hash','chat'];
+ function cost(re){var r=SPEND.rows.filter(function(x){return re.test(x[0])});return r.length?'<span class="sg-c">'+money(r.reduce(function(a,x){return a+x[1]},0))+'</span>':''}
+ function grp(n,t,re,body){return '<div class="sg'+(n>4?' out':'')+'"><span class="sg-num" aria-hidden="true">'+n+'</span><div class="sg-h"><span class="sg-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[GK[n]]+'</svg></span><b>'+t+'</b>'+cost(re)+'</div>'+body+'</div>'}
+ function kv(k,v){return '<div class="sg-kv"><span>'+k+'</span><b>'+v+'</b></div>'}
+ function big(n,w){return '<div class="sg-big"><b>'+n+'</b><span>'+w+'</span></div>'}
+ var L=grp(1,'Brand details',/brand kit|brand details/i,kv('Brand',BR[OWN]?bn(OWN):esc(BRAND.name))+kv('Domain',esc(BRAND.domain))+kv('Industry',esc(KIT.industry))+kv('Business model',esc(KIT.model))+kv('Headquarters',esc(KIT.hq)))
+  +grp(2,'Target market',/target market|market/i,kv('Market',esc(KIT.market))+kv('Language',esc(KIT.language))+kv('Buyer segments',String(KIT.buyers.length)))
+  +grp(3,'Competitors',/competitor/i,'<div class="chips">'+comp.map(function(l){return '<span class="chip sans">'+bn(l)+'</span>'}).join('')+'</div>')
+  +grp(4,'Personas',/persona/i,big(PERS.length,'buyer personas')+'<div class="sg-icons">'+PERS.map(function(p,i){return pIcon(i)}).join('')+'</div>');
+ var R=grp(5,'Topics',/topic/i,big(TOP.length,'topics')+'<div class="chips">'+TOP.map(function(t){return '<span class="chip sans">'+esc(t[0])+'</span>'}).join('')+'</div>')
+  +grp(6,'Prompt panel',/prompt/i,big(P.length,'buyer prompts')+kv('Commercial',String(com))+kv('Informational',String(P.length-com)));
+ return '<div class="sg-wrap"><h3>What the brand kit was built from</h3><p class="hint">Four groups of signals went in: brand details, target market, competitors and buyer personas. The kit turned them into '+TOP.length+' topics, then '+P.length+' prompts.'+(SPEND.rows.length?' Each step shows what it cost.':'')+'</p><div class="sgm"><div class="sg-col"><span class="kick">Signals in</span>'+L+'</div><div class="sg-hub"><span class="sg-flow" aria-hidden="true"></span><div class="sg-core">'+lg(BRAND.domain)+'<b>Brand kit</b><span class="sg-pill">'+(8+comp.length+PERS.length)+' signals in</span><span class="sg-pill out">'+P.length+' prompts out</span></div><span class="sg-flow out" aria-hidden="true"></span></div><div class="sg-col"><span class="kick">Built from them</span>'+R+'</div></div></div>';
+}
+function kit(){
+ var h='<div><h1>Brand kit</h1><p class="hint">Everything the prompts were written from. Ask Claude to change any of it; later steps are priced again before they rerun.</p></div>';
+ h+='<section class="kit"><h3>Details</h3><p style="color:var(--ink)">'+esc(KIT.about)+'</p><div class="lgrid"><div><span>Industry</span><b>'+esc(KIT.industry)+'</b></div><div><span>Business model</span><b>'+esc(KIT.model)+'</b></div><div><span>Headquarters</span><b>'+esc(KIT.hq)+'</b></div></div>'+sigMap()+'</section>';
+ h+='<section class="kit"><h3>Market and language</h3><div class="chips"><span class="chip on">'+esc(KIT.market)+'</span><span class="tag own">'+esc(KIT.language)+'</span></div><span class="kick">Who buys</span><div class="chips">'+KIT.buyers.map(function(s){return '<span class="chip sans">'+esc(s)+'</span>'}).join('')+'</div></section>';
+ h+='<section class="kit"><h3>Competitors</h3><div class="chips">'+ORDER.split('').filter(function(l){return l!==OWN}).map(function(l){return '<span class="chip sans">'+bn(l)+' <span class="hint">&nbsp;'+BR[l][1]+'</span></span>'}).join('')+'</div></section>';
+ h+='<section class="kit"><h3>Personas</h3><div class="grid2">'+PERS.map(function(p){return '<div class="card"><h3>'+esc(p[0])+'</h3><span class="hint">'+esc(p[1])+'</span><p>'+esc(p[2])+'</p></div>'}).join('')+'</div></section>';
+ h+='<section class="kit"><h3>Topics</h3><div class="chips">'+TOP.map(function(t){return '<span class="chip">'+esc(t[0])+'</span>'}).join('')+'</div></section>';
+ h+='<section class="kit"><h3>Prompt library</h3><p class="hint">'+P.length+' prompts across '+TOP.length+' topics.</p>';
+ TOP.forEach(function(t,i){var l=P.filter(function(p){return p.k===i});h+='<details><summary><b style="color:var(--ink)">'+esc(t[0])+'</b> <span class="hint">('+l.length+')</span></summary>'+l.map(function(p){return '<div class="pl"><span class="plt">'+esc(p.t)+'</span><span class="tag">'+p.n+'</span><span class="hint">'+esc(PERS[p.s][0])+'</span></div>'}).join('')+'</details>'});
+ $('#brandkit').innerHTML=h+'</section>';
+}
+
+function spend(){
+ var rows=SPEND.rows;
+ var tot=rows.reduce(function(s,r){return s+r[1]},0);
+ var h='<div><h1>Spend</h1><p class="hint">What each paid step billed, then the facts of the run.</p></div><div class="scroll"><table><thead><tr><th>Step</th><th class="r">Billed</th></tr></thead><tbody>';
+ rows.forEach(function(r){h+='<tr><td>'+esc(r[0]).replace(/^([^:]+:)(.*)$/,'<span style="color:var(--muted)">$1</span><span style="color:var(--ink)">$2</span>')+'</td><td class="r"><div class="cbar"><i style="width:'+(r[1]/(Math.max.apply(null,rows.map(function(x){return x[1]}))||1)*100)+'%"></i></div>'+money(r[1])+'</td></tr>'});
+ h+='<tr class="you"><td>Total</td><td class="r">'+money(tot)+'</td></tr></tbody></table></div>'+(SPEND.balance?'<p class="note">Balance left: '+esc(SPEND.balance)+'.</p>':'');
+ h+='<section class="card"><h3>The run</h3><div class="lgrid"><div><span>Status</span><b>'+esc(RUN.status||'Not run yet')+'</b></div><div><span>Engines</span><b>'+ENG.length+'</b></div><div><span>Prompts</span><b>'+P.length+'</b></div><div><span>Answers</span><b>'+esc(RUN.answers)+'</b></div><div><span>Started</span><b>'+esc(RUN.started)+'</b></div><div><span>Finished</span><b>'+esc(RUN.finished)+'</b></div><div><span>Time taken</span><b>'+(RUN.minutes?RUN.minutes+' min':'')+'</b></div></div></section>';
+ $('#spend').innerHTML=h;
+}
+
+$('#ttl-brand').innerHTML=lg(BRAND.domain)+esc(BRAND.name);document.title=BRAND.name?BRAND.name+' AI Visibility Report':'AI Visibility Report';$('#hd-date').textContent=DATE;$('#ft-date').textContent=DATE;$('#hd-spent').textContent=money(SPEND.rows.reduce(function(s,r){return s+r[1]},0));
+[overview,engines,prompts,competitors,sources,kit,spend,playground].forEach(function(f){f()});
+if(STATE){var bad=STATE==='failed',lk=bad?['The run did not finish','No results were delivered, and answers that were not delivered are refunded. Ask your assistant to run it again.']:['Building your report','The results arrive after the run finishes. This page fills in when your assistant adds them.'];
+['overview','topics','engines','prompts','competitors','sources'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML='<section class="card lockp" role="status"><span class="tag">'+(bad?'Failed':'Locked')+'</span><h3>'+lk[0]+'</h3><p class="note">'+lk[1]+'</p></section>'});
+if(!P.length)document.querySelectorAll('#brandkit .sg-wrap').forEach(function(k){k.remove()});if(!P.length)document.querySelectorAll('#brandkit section.kit').forEach(function(k){var h=k.querySelector('h3');if(h&&h.textContent==='Prompt library')k.remove()})}
+document.querySelectorAll('img.logo').forEach(function(i){i.onerror=function(){i.remove()}});
+document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.classList&&i.classList.contains('logo'))i.remove()},true);
+
+/*==== PROMPT ANSWERS: markdown for the saved excerpts, and the copy button ====*/
+function md(t){
+  var L=esc(String(t||'').replace(/<visual_element[^>]*>/g,'')).split('\n'),out=[],list=null,tb=[];
+  function il(s){
+    return s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,function(m,a,u){return '<a href="'+u+'" target="_blank" rel="noreferrer noopener">'+a+'</a>'}).replace(/<\/a><a /g,'</a> <span class="lsep">&middot;</span> <a ');
+  }
+  function cl(){if(list){out.push('</'+list+'>');list=null}}
+  function cells(x){return x.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(function(c){return c.trim()})}
+  function ft(){
+    if(!tb.length)return;
+    if(tb.length>1&&/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(tb[1])){
+      var h='<div class="tw"><table><thead><tr>'+cells(tb[0]).map(function(c){return '<th>'+il(c)+'</th>'}).join('')+'</tr></thead><tbody>';
+      tb.slice(2).forEach(function(r){h+='<tr>'+cells(r).map(function(c){return '<td>'+il(c)+'</td>'}).join('')+'</tr>'});
+      out.push(h+'</tbody></table></div>');
+    }else out.push('<pre>'+tb.join('\n')+'</pre>');
+    tb=[];
+  }
+  L.forEach(function(x){
+    var m;
+    if(/^\s*\|/.test(x)){cl();tb.push(x);return}
+    ft();
+    if((m=x.match(/^#{1,4}\s+(.*)/))){cl();out.push('<h4>'+il(m[1])+'</h4>')}
+    else if((m=x.match(/^\s*[-*]\s+(.*)/))){if(list!=='ul'){cl();out.push('<ul>');list='ul'}out.push('<li>'+il(m[1])+'</li>')}
+    else if((m=x.match(/^\s*\d+\.\s+(.*)/))){if(list!=='ol'){cl();out.push('<ol>');list='ol'}out.push('<li>'+il(m[1])+'</li>')}
+    else{cl();if(x.trim())out.push('<p>'+il(x)+'</p>')}
+  });
+  cl();ft();
+  return out.join('');
+}
+
+var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+function show(id){tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach(function(t,i){t.onclick=function(){show(t.getAttribute('aria-controls'))};t.onkeydown=function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n.getAttribute('aria-controls'))}}});
+show('overview');
+document.addEventListener('click',function(e){var g=e.target.closest('[data-goto]');if(!g)return;e.preventDefault();var id=g.getAttribute('data-goto');show(id);var t=document.getElementById('t-'+id);if(t)t.focus();window.scrollTo(0,0)});
+$('#navtog').onclick=function(){var b=this,c=document.body.getAttribute('data-nav')==='collapsed';document.body.setAttribute('data-nav',c?'open':'collapsed');b.setAttribute('aria-expanded',String(c));b.setAttribute('aria-label',c?'Collapse menu':'Expand menu');b.textContent=c?'‹':'›'};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.getAttribute('data-copy'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}).then(done)});
+$('#dclose').onclick=closeDr;$('#dbg').onclick=closeDr;
+$('#dprev').onclick=function(){if(DR.idx>0){DR.idx--;DR.eng=0;drawDr()}};
+$('#dnext').onclick=function(){if(DR.idx<DR.list.length-1){DR.idx++;DR.eng=0;drawDr()}};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#drawer').hidden)closeDr()});
+$('#theme').onclick=function(){thmManual=true;var r=document.documentElement,c=r.getAttribute('data-theme');var dark=c?c==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;r.setAttribute('data-theme',dark?'light':'dark')};
+})();
+
+</script>
+</body>
+</html>
