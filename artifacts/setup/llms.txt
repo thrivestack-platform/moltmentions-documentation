@@ -10,6 +10,8 @@ MCP server: `https://mcp.moltmentions.dev/v1/mcp` (streamable HTTP, OAuth sign-i
 
 The person asked you to set up MoltMentions. Do every step you can yourself, in order, without asking again. Stop only where the person must act: signing in, or adding a connector in an app you cannot control.
 
+First, ask in one question card: "Do you have a MoltMentions promo code?" with the choices "Yes" and "No". On Yes, tell them that when the sign-in page opens they should click **Have a promo code?** and enter it there. Never ask them to type the code in the chat.
+
 ### 1. Work out where you run, then connect
 
 **Claude Code**
@@ -82,7 +84,7 @@ If your question tool shows only a few options, offer the most likely ones and l
 
 ### 4. After onboarding: always these steps, in order
 
-1. Tell the person in one line that their workspace is set up, that it comes with **$1 credits to start**, and that nothing is charged without their yes.
+1. Tell the person in one line that their workspace is set up, that it comes with the free credit `complete_onboarding` returns in `free_credit` (**$1 credits to start** when there is no promo; when a promo code was added, say the amount in `free_credit` and that it includes the promo credit in `promo_credit_added`, without naming the code), and that nothing is charged without their yes. If they said they have a promo code and `promo_credit_added` is missing, say the code was not added and give them `promo_redeem_url` to try it there.
 2. Ask in one question card, even if you think you know the answer: "Add <company website> as your first brand?" with the choices "Add <company website>" and "Use a different brand". On a different brand, ask for its website and name. Then call `create_brand` (free). Never skip this question, and never create a brand without the answer.
 3. Call `get_assessment_playbook` and read it before anything else.
 4. End with one question card with exactly these three choices, using the brand's domain:
@@ -97,6 +99,7 @@ If your question tool shows only a few options, offer the most likely ones and l
 ## Rules
 
 - Never ask the person for an API key, password or sign-in code in the chat. Sign-in is OAuth in the browser.
+- Never ask for a promo code in the chat or pass one to a tool. If the person types one anyway, don't repeat it: give them the `promo_redeem_url` from `check_connection` to enter it there.
 - Tools that generate, add, start, enrich or update something spend from the prepaid balance or change data. Confirm with the person before calling them. `get_wallet_balance` shows the balance and `get_cost_estimate` shows a price first.
 - When a call needs details from the person, ask with your question tool, not a wall of text.
 - A domain the workspace has no brand for fails with `brand_not_found`. Nothing was charged: ask whether to add it, call `create_brand` on a yes, then retry once.
