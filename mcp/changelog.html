@@ -64,25 +64,23 @@
                     </p>
                 </header>
 
-                <section id="overview" class="content-section">
-                    <h2>Overview</h2>
-
-                    <div class="cl-stats">
-                        <div class="cl-stat"><b>28</b><span>Tools at launch</span></div>
-                        <div class="cl-stat"><b>20</b><span>Added since</span></div>
-                        <div class="cl-stat"><b>46</b><span>Tools now</span></div>
-                        <div class="cl-stat"><b>2</b><span>Removed</span></div>
-                    </div>
-                    <p>What was added to or changed in the MoltMentions MCP server, newest first. New tools are on the endpoint as soon as they are released. A directory listing can show fewer tools until its review catches up.</p>
-                    <p>Tool names link to the <a href="tools">Tools Reference</a>. Dates are the day a change was released, which can differ from the day it reached your account.</p>
-                </section>
-
                 <div class="cl-timeline">
+                <!-- One article per date. Several releases on the same date go inside that article, each under its own
+                     <h4 class="cl-rel">; the date row stays a single slot. Newest month and day first. -->
+                <section class="cl-month" id="dec-2026">
+                    <h2 class="cl-month-title">December 2026</h2>
                 <article class="cl-entry" id="dec-8">
-                    <div class="cl-meta"><time>Dec 8, 2026</time><span class="cl-count">8 new tools</span></div>
-                    <div class="cl-main">
-                        <h2>ChatGPT Ads</h2>
-                        <p class="cl-lead">Check which ads ChatGPT shows on your prompts. Available when ChatGPT Ads tools are enabled for your connection.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#dec-8" aria-label="Copy link to Dec 8, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-12-08">Dec 8, 2026</time></div>
+                        <span class="cl-count">8 new tools</span>
+                    </div>
+                    <details class="cl-main" open>
+                        <summary>
+                            <h3>ChatGPT Ads</h3>
+                            <span class="cl-lead">Check which ads ChatGPT shows on your prompts. Available when ChatGPT Ads tools are enabled for your connection.</span>
+                            <span class="cl-labels"><span class="cl-label cl-added">Added</span><span class="cl-label cl-changed">Changed</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 8</div>
 <ul class="cl-tools">
@@ -102,13 +100,21 @@
 <li><code>get_cost_estimate</code> quotes a ChatGPT Ads run: pass the number of prompts and, if you set countries, the countries.</li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
                 <article class="cl-entry" id="dec-3">
-                    <div class="cl-meta"><time>Dec 3, 2026</time><span class="cl-count">2 new tools</span></div>
-                    <div class="cl-main">
-                        <h2>Tool order and the report template</h2>
-                        <p class="cl-lead">Assistants now learn which tool to use first, and every assessment draws its report from one template.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#dec-3" aria-label="Copy link to Dec 3, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-12-03">Dec 3, 2026</time></div>
+                        <span class="cl-count">2 new tools</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>Tool order and the report template</h3>
+                            <span class="cl-lead">Assistants now learn which tool to use first, and every assessment draws its report from one template.</span>
+                            <span class="cl-labels"><span class="cl-label cl-added">Added</span><span class="cl-label cl-changed">Changed</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 2</div>
 <ul class="cl-tools">
@@ -123,13 +129,21 @@
 <li>Server instructions now start with <code>check_connection</code> and the playbook, so a new conversation begins in the right place.</li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
                 <article class="cl-entry" id="dec-2">
-                    <div class="cl-meta"><time>Dec 2, 2026</time><span class="cl-count">3 new tools</span></div>
-                    <div class="cl-main">
-                        <h2>Audits, cited pages and brand logos</h2>
-                        <p class="cl-lead">Check one page for AI readiness, see the exact pages engines cite, and put real logos in a report.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#dec-2" aria-label="Copy link to Dec 2, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-12-02">Dec 2, 2026</time></div>
+                        <span class="cl-count">3 new tools</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>Audits, cited pages and brand logos</h3>
+                            <span class="cl-lead">Check one page for AI readiness, see the exact pages engines cite, and put real logos in a report.</span>
+                            <span class="cl-labels"><span class="cl-label cl-added">Added</span><span class="cl-label cl-changed">Changed</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 3</div>
 <ul class="cl-tools">
@@ -145,13 +159,21 @@
 <li>The report template is fixed and branded for MoltMentions.</li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
                 <article class="cl-entry" id="dec-1">
-                    <div class="cl-meta"><time>Dec 1, 2026</time><span class="cl-count">2 new tools</span></div>
-                    <div class="cl-main">
-                        <h2>Feedback and missing-capability tools</h2>
-                        <p class="cl-lead">Tell us what is missing without leaving the conversation.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#dec-1" aria-label="Copy link to Dec 1, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-12-01">Dec 1, 2026</time></div>
+                        <span class="cl-count">2 new tools</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>Feedback and missing-capability tools</h3>
+                            <span class="cl-lead">Tell us what is missing without leaving the conversation.</span>
+                            <span class="cl-labels"><span class="cl-label cl-added">Added</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 2</div>
 <ul class="cl-tools">
@@ -159,13 +181,24 @@
 <li><a class="cl-name" href="tools#tool-get-more-tools"><code>get_more_tools</code></a><span class="cl-desc">Call it when no tool can do what you asked. It records the gap so we can see what to build.</span></li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
+                </section>
+                <section class="cl-month" id="nov-2026">
+                    <h2 class="cl-month-title">November 2026</h2>
                 <article class="cl-entry" id="nov-30">
-                    <div class="cl-meta"><time>Nov 30, 2026</time><span class="cl-count">1 new tool</span></div>
-                    <div class="cl-main">
-                        <h2>Cited domains</h2>
-                        <p class="cl-lead">See which sites the engines lean on for your category.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#nov-30" aria-label="Copy link to Nov 30, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-11-30">Nov 30, 2026</time></div>
+                        <span class="cl-count">1 new tool</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>Cited domains</h3>
+                            <span class="cl-lead">See which sites the engines lean on for your category.</span>
+                            <span class="cl-labels"><span class="cl-label cl-added">Added</span><span class="cl-label cl-changed">Changed</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 1</div>
 <ul class="cl-tools">
@@ -178,13 +211,21 @@
 <li>The MoltMentions app is told when an assistant has finished connecting, so setup moves on by itself.</li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
                 <article class="cl-entry" id="nov-27">
-                    <div class="cl-meta"><time>Nov 27, 2026</time><span class="cl-count">4 new tools &middot; 5 prompts</span></div>
-                    <div class="cl-main">
-                        <h2>Goal-first assessment</h2>
-                        <p class="cl-lead">Start from a goal, not a tool list. Five built-in prompts hand the assistant a goal, and the playbook holds the plan.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#nov-27" aria-label="Copy link to Nov 27, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-11-27">Nov 27, 2026</time></div>
+                        <span class="cl-count">4 new tools &middot; 5 prompts</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>Goal-first assessment</h3>
+                            <span class="cl-lead">Start from a goal, not a tool list. Five built-in prompts hand the assistant a goal, and the playbook holds the plan.</span>
+                            <span class="cl-labels"><span class="cl-label cl-added">Added</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 4</div>
 <ul class="cl-tools">
@@ -200,13 +241,21 @@
 <li>Built-in prompts: <code>run_brand_assessment</code>, <code>find_my_gaps</code>, <code>compare_with_competitors</code>, <code>recheck_visibility</code>, <code>check_my_spend</code>. See <a href="prompts">Prompts</a>.</li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
                 <article class="cl-entry" id="nov-25">
-                    <div class="cl-meta"><time>Nov 25, 2026</time><span class="cl-count">Sign-in change</span></div>
-                    <div class="cl-main">
-                        <h2>Account-level sign-in</h2>
-                        <p class="cl-lead">Signing in no longer needs a product or environment chosen first.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#nov-25" aria-label="Copy link to Nov 25, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-11-25">Nov 25, 2026</time></div>
+                        <span class="cl-count">Sign-in change</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>Account-level sign-in</h3>
+                            <span class="cl-lead">Signing in no longer needs a product or environment chosen first.</span>
+                            <span class="cl-labels"><span class="cl-label cl-changed">Changed</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-changed">Changed</div>
 <ul class="cl-list">
@@ -214,35 +263,53 @@
 <li>The account type comes from the token, so a MoltMentions account is recognised on connect.</li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
                 <article class="cl-entry" id="nov-24">
-                    <div class="cl-meta"><time>Nov 24, 2026</time><span class="cl-count">2 tools removed</span></div>
-                    <div class="cl-main">
-                        <h2>Brand kit tools replaced</h2>
-                        <p class="cl-lead">The brand profile is now built and read with the tools below. Older prompts that call the removed names should use these.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#nov-24" aria-label="Copy link to Nov 24, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-11-24">Nov 24, 2026</time></div>
+                        <span class="cl-count">2 tools removed</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>Brand kit tools replaced</h3>
+                            <span class="cl-lead">The brand profile is now built and read with the tools below. Older prompts that call the removed names should use these.</span>
+                            <span class="cl-labels"><span class="cl-label cl-removed">Removed</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
-<div class="cl-badge cl-changed">Removed &middot; 2</div>
+<div class="cl-badge cl-removed">Removed &middot; 2</div>
 <ul class="cl-tools">
 <li><code>get_brand_kit</code><span class="cl-desc">Use <a class="cl-name" href="tools#tool-get-brand-preferences"><code>get_brand_preferences</code></a> to read the profile.</span></li>
 <li><code>update_brand_kit</code><span class="cl-desc">Use <a class="cl-name" href="tools#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a> to build the profile and <a class="cl-name" href="tools#tool-update-brand-preferences"><code>update_brand_preferences</code></a> to change it.</span></li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
                 <article class="cl-entry" id="nov-23">
-                    <div class="cl-meta"><time>Nov 23, 2026</time><span class="cl-count">28 tools</span></div>
-                    <div class="cl-main">
-                        <h2>MoltMentions MCP server</h2>
-                        <p class="cl-lead">The first release of the MoltMentions MCP server, built on the same public API as the REST routes.</p>
+                    <div class="cl-meta">
+                        <div class="cl-date"><button type="button" class="cl-link" data-copy="https://docs.moltmentions.dev/mcp/changelog#nov-23" aria-label="Copy link to Nov 23, 2026"><i class="fa-solid fa-link"></i></button><time datetime="2026-11-23">Nov 23, 2026</time></div>
+                        <span class="cl-count">28 tools</span>
+                    </div>
+                    <details class="cl-main">
+                        <summary>
+                            <h3>MoltMentions MCP server</h3>
+                            <span class="cl-lead">The first release of the MoltMentions MCP server, built on the same public API as the REST routes.</span>
+                            <span class="cl-labels"><span class="cl-label cl-added">Added</span></span>
+                        </summary>
+                        <div class="cl-body">
 <div class="cl-group">
 <div class="cl-badge cl-added">Added &middot; 28</div>
 <ul class="cl-tools">
 <li><a class="cl-name" href="tools#tool-check-connection"><code>check_connection</code></a><span class="cl-desc">Confirms the connection and the account.</span></li><li><span class="cl-name"><code>get_brand_kit</code></span><span class="cl-desc">Read the brand kit. Removed on Nov 24.</span></li><li><span class="cl-name"><code>update_brand_kit</code></span><span class="cl-desc">Changed the brand kit. Removed on Nov 24.</span></li><li><a class="cl-name" href="tools#tool-enrich-brand-kit"><code>enrich_brand_kit</code></a><span class="cl-desc">Builds the brand profile from the brand&rsquo;s website.</span></li><li><a class="cl-name" href="tools#tool-get-brand-preferences"><code>get_brand_preferences</code></a><span class="cl-desc">Reads the brand profile: competitors, markets and topics.</span></li><li><a class="cl-name" href="tools#tool-update-brand-preferences"><code>update_brand_preferences</code></a><span class="cl-desc">Changes the brand profile.</span></li><li><a class="cl-name" href="tools#tool-list-prompts"><code>list_prompts</code></a><span class="cl-desc">Lists the saved prompts.</span></li><li><a class="cl-name" href="tools#tool-get-prompt"><code>get_prompt</code></a><span class="cl-desc">One prompt in full.</span></li><li><a class="cl-name" href="tools#tool-generate-prompts"><code>generate_prompts</code></a><span class="cl-desc">Builds prompt ideas for a market and a topic.</span></li><li><a class="cl-name" href="tools#tool-generate-prompts-for-topics"><code>generate_prompts_for_topics</code></a><span class="cl-desc">Builds prompts for topics you already track.</span></li><li><a class="cl-name" href="tools#tool-save-prompts"><code>save_prompts</code></a><span class="cl-desc">Saves the prompts you approve.</span></li><li><a class="cl-name" href="tools#tool-add-topics"><code>add_topics</code></a><span class="cl-desc">Adds topics to track.</span></li><li><a class="cl-name" href="tools#tool-start-run"><code>start_run</code></a><span class="cl-desc">Measures the prompts across the live engines. Uses your balance.</span></li><li><a class="cl-name" href="tools#tool-get-latest-run"><code>get_latest_run</code></a><span class="cl-desc">The most recent run for a brand.</span></li><li><a class="cl-name" href="tools#tool-get-run"><code>get_run</code></a><span class="cl-desc">Status and cost of one run.</span></li><li><a class="cl-name" href="tools#tool-get-run-results"><code>get_run_results</code></a><span class="cl-desc">The full results of a run.</span></li><li><a class="cl-name" href="tools#tool-get-prompt-answers"><code>get_prompt_answers</code></a><span class="cl-desc">The answers behind a prompt, with brands named and sources cited.</span></li><li><a class="cl-name" href="tools#tool-get-prompt-metrics"><code>get_prompt_metrics</code></a><span class="cl-desc">Mention and citation rates per prompt and engine.</span></li><li><a class="cl-name" href="tools#tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code></a><span class="cl-desc">Share of voice and headline rates for a brand and its competitors.</span></li><li><a class="cl-name" href="tools#tool-generate-content-recommendations"><code>generate_content_recommendations</code></a><span class="cl-desc">Starts a recommendations job.</span></li><li><a class="cl-name" href="tools#tool-get-content-recommendation-job"><code>get_content_recommendation_job</code></a><span class="cl-desc">Status of a recommendations job.</span></li><li><a class="cl-name" href="tools#tool-list-content-recommendations"><code>list_content_recommendations</code></a><span class="cl-desc">The finished recommendations.</span></li><li><a class="cl-name" href="tools#tool-list-audits"><code>list_audits</code></a><span class="cl-desc">Earlier page audits.</span></li><li><a class="cl-name" href="tools#tool-get-audit"><code>get_audit</code></a><span class="cl-desc">One audit and its score.</span></li><li><a class="cl-name" href="tools#tool-get-audit-recommendations"><code>get_audit_recommendations</code></a><span class="cl-desc">The fixes from an audit.</span></li><li><a class="cl-name" href="tools#tool-get-wallet-balance"><code>get_wallet_balance</code></a><span class="cl-desc">Your prepaid balance.</span></li><li><a class="cl-name" href="tools#tool-get-wallet-ledger"><code>get_wallet_ledger</code></a><span class="cl-desc">Top-ups and charges in order.</span></li><li><a class="cl-name" href="tools#tool-get-usage"><code>get_usage</code></a><span class="cl-desc">Each paid call with its cost.</span></li>
 </ul>
 </div>
-                    </div>
+                        </div>
+                    </details>
                 </article>
+                </section>
                 </div>
 
                 <footer class="content-footer">
@@ -262,7 +329,8 @@
             <div class="toc-container sticky-top">
                 <h4>On this page</h4>
                 <nav id="toc" class="toc-nav">
-                    <a href="#overview" class="toc-link active">Overview</a>
+                    <a href="#dec-2026" class="toc-link active">December 2026</a>
+                    <a href="#nov-2026" class="toc-link">November 2026</a>
                 </nav>
             </div>
         </aside>

@@ -171,4 +171,18 @@
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeLightbox();
     });
+
+    /* ---------- Changelog: open the day a link points at ---------- */
+
+    function openChangelogDay() {
+        var id = '';
+        try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { return; }
+        var entry = id ? document.getElementById(id) : null;
+        var day = entry && entry.classList.contains('cl-entry') ? entry.querySelector('details.cl-main') : null;
+        if (!day) return;
+        day.open = true;
+        entry.scrollIntoView();
+    }
+    openChangelogDay();
+    window.addEventListener('hashchange', openChangelogDay);
 })();
