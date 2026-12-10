@@ -41,64 +41,64 @@
                 <h1>API endpoints</h1>
                 <p>This reference needs JavaScript. The routes are listed here. Every route is under <code>https://api.moltmentions.dev</code>; see the <a href="./">API overview</a> for the response shape and errors.</p>
                 <ul>
-            <li><code>POST /v1/runs</code> Start run. Asks every tracked prompt on the engines you choose, in one run. A brand has one run at a time: starting another while one is open is refused with 409 `RUN_IN_PROGRESS`. Save prompts first, or the call answers 409 `PROMPTS_NOT_READY`. Send `filters` (an object whose fields are `topic`, `country`, `language`, `buyers_intent`, `persona`, `branding` and `prompt_ids`, each a list) to run only some prompts; a filter that matches no prompt is refused. Charged when accepted, by the engine&#x27;s price per answer; the price of an answer that was not delivered is refunded when the run ends. A run takes from about a minute to several minutes.</li>
-            <li><code>GET /v1/runs/latest</code> Latest run. The brand&#x27;s most recent run.</li>
-            <li><code>GET /v1/runs/{id}</code> Open run. Status and progress of one run. The id must be a UUID.</li>
-            <li><code>PUT /v1/runs/{id}/keep</code> Keep run. Keeps a run and its answers for longer than the default time they are stored. You pay for each row that is extended, by the number of days; rows already kept at least that long cost nothing, and a keep is never refunded. The response shows the cost.</li>
-            <li><code>POST /v1/prompts/generate</code> Suggest prompts. Suggests prompts for one topic without saving them. Billed per prompt returned, never more than count.</li>
-            <li><code>POST /v1/prompts/generate-for-topics</code> Suggest by topics. Writes prompts for each topic you send, without saving them. Billed per topic, quoted before the call. Keep the ones you want with Save library.</li>
+            <li><code>POST /v1/runs</code> Start run. Starts a run that asks every tracked prompt on the engines you choose.</li>
+            <li><code>GET /v1/runs/latest</code> Latest run. Returns the brand&#x27;s most recent run.</li>
+            <li><code>GET /v1/runs/{id}</code> Open run. Returns the status and progress of one run.</li>
+            <li><code>PUT /v1/runs/{id}/keep</code> Keep run. Keeps a run and its answers beyond the default storage time, billed per row.</li>
+            <li><code>POST /v1/prompts/generate</code> Suggest prompts. Suggests prompts for one topic without saving them.</li>
+            <li><code>POST /v1/prompts/generate-for-topics</code> Suggest by topics. Suggests prompts for each topic you send, without saving them.</li>
             <li><code>POST /v1/prompts</code> Add prompts. Generates prompts for one topic and saves them.</li>
-            <li><code>GET /v1/prompts</code> List prompts. The brand&#x27;s tracked prompts (the ones a run asks), with optional filters. Suggested prompts that were not saved are not listed.</li>
-            <li><code>GET /v1/prompts/{id}</code> Open prompt. One prompt: its text, topic, country, language, source, intent, persona and branding. It has no visibility figures; read those with `GET /v1/prompts/metrics`.</li>
-            <li><code>PUT /v1/prompts</code> Track suggested prompts. Starts tracking prompts that `POST /v1/prompts/generate` or `/generate-for-topics` suggested. Send their `id`s. Tracked prompts are the ones a run asks. To save prompts you wrote yourself, use `POST /v1/prompts/save`.</li>
+            <li><code>GET /v1/prompts</code> List prompts. Lists the brand&#x27;s tracked prompts, with optional filters.</li>
+            <li><code>GET /v1/prompts/{id}</code> Open prompt. Returns one prompt with its text, topic, country, language and persona.</li>
+            <li><code>PUT /v1/prompts</code> Track suggested prompts. Starts tracking prompts that were suggested, by id.</li>
             <li><code>POST /v1/prompts/tags</code> Tag prompt. Sets tags on prompts.</li>
-            <li><code>POST /v1/prompts/save</code> Save prompts. Adds prompts you wrote or picked to the tracked ones, each under a topic. A topic the brand already tracks gets them added; a new topic is created. A prompt the topic already has is skipped. Nothing already tracked is removed. To track prompts that were suggested, send their ids to `PUT /v1/prompts`.</li>
-            <li><code>DELETE /v1/prompts/{id}</code> Archive prompt. Stops tracking a prompt. Its past answers are kept. Only a tracked prompt can be archived.</li>
-            <li><code>PUT /v1/prompts/keep</code> Keep prompts. Keeps tracked prompts, by id, for longer than the default time they are stored. You pay for each row that is extended, by the number of days. The response shows the cost.</li>
-            <li><code>GET /v1/prompts/metrics</code> Visibility by prompt. Visibility, position and sentiment per prompt.</li>
-            <li><code>POST /v1/prompts/metrics/summary</code> Overall visibility. Totals across a set of prompts.</li>
-            <li><code>GET /v1/sources/domains</code> Cited websites. The websites AI answers cited for your prompts, one row per domain, most-cited first: owned (your site), earned (coverage of you elsewhere) or other, with citation counts across every answer.</li>
-            <li><code>GET /v1/sources/urls</code> Cited pages. The pages AI answers cited for your prompts, one row per URL, most-cited first, with the page&#x27;s domain and source class. Set source_domain to list the pages of the websites you choose.</li>
-            <li><code>POST /v1/topics</code> Add topics. Adds topics to the brand. No prompts are generated.</li>
-            <li><code>POST /v1/recommendations/content/generate</code> Suggest content. Content recommendations for the prompts you&#x27;re losing. Read them with List ideas.</li>
-            <li><code>GET /v1/recommendations/content</code> List ideas. Content recommendations for the brand.</li>
-            <li><code>GET /v1/recommendations/content/jobs</code> Ideas status. Status of a recommendations job.</li>
-            <li><code>POST /v1/recommendations/content/outline</code> Outline briefs. Returns one brief for each on-site recommendation you name: the instructions (brand, structure, AEO rules, schema types) your own assistant writes the outline from. Nothing is written for you. Billed per brief returned; a refused call returns no briefs and costs nothing.</li>
-            <li><code>PUT /v1/recommendations/content/keep</code> Keep content ideas. Keeps the brand&#x27;s content recommendations for longer than the default time they are stored. You pay for each row that is extended, by the number of days. The response shows the cost.</li>
-            <li><code>POST /v1/audits</code> Audit pages. Audits the brand&#x27;s website for AI visibility: how well AI crawlers can read it, with a prioritised list of fixes. It audits https://&lt;brand_domain&gt; only; you cannot send another address.</li>
-            <li><code>GET /v1/audits</code> List audits. Audits for the key&#x27;s brand.</li>
-            <li><code>GET /v1/audits/{id}</code> Open audit. Status and results of an audit.</li>
-            <li><code>GET /v1/audits/{id}/recommendations</code> Audit fixes. Fixes found by an audit.</li>
-            <li><code>PUT /v1/audit-results/keep</code> Keep audit results. Keeps crawl insights and page audits, by id, for longer than the default time they are stored. You pay for each row that is extended, by the number of days. The response shows the cost.</li>
-            <li><code>POST /v1/crawl-insights</code> Check AI crawl readiness. Checks how ready the brand&#x27;s website is for AI crawlers. It reads https://&lt;brand_domain&gt;. Billed per check, charged when it is accepted. An address that cannot be read is an error and nothing is charged.</li>
-            <li><code>GET /v1/crawl-insights/{id}</code> Open crawl insights. One crawl check with its score, a summary by priority and the fixes found.</li>
-            <li><code>GET /v1/crawl-insights</code> List crawl insights. The brand&#x27;s crawl checks, newest first.</li>
-            <li><code>POST /v1/page-audits</code> Audit one page. Audits one page of the brand&#x27;s website for AI visibility. Billed per audit, charged when it is accepted. A page that cannot be read is an error and nothing is charged.</li>
-            <li><code>GET /v1/page-audits/{id}</code> Open page audit. One page audit with its score, a summary by priority and the fixes found.</li>
-            <li><code>GET /v1/page-audits</code> List page audits. The brand&#x27;s single-page audits, newest first.</li>
-            <li><code>POST /v1/chatgpt-ads/runs</code> Start ads run. Checks each chosen prompt in ChatGPT, in each country you choose, and records the ads shown. A sample is one prompt checked in one country, and you pay per prompt for each country. Charged when accepted; prompts that could not be checked are refunded when the run ends. A prompt that shows no ad is still charged. A brand has one open run at a time: a second start is refused with 409 `RUN_IN_PROGRESS`. No automatic retry: start a new run to check again.</li>
-            <li><code>GET /v1/chatgpt-ads/runs</code> List ads runs. The brand&#x27;s ChatGPT Ads runs, newest first, at most 20. Each shows its state, how many prompts were checked and what was charged and refunded.</li>
-            <li><code>GET /v1/chatgpt-ads/runs/{id}</code> Open ads run. One ChatGPT Ads run with its counts and its result for each prompt and country (`samples`). Poll it after starting a run. The id must be a UUID.</li>
-            <li><code>GET /v1/chatgpt-ads/report</code> Ads report. The ads ChatGPT showed for the brand&#x27;s prompts in a window: headline, key figures, presence over time, ad share, advertisers, topics and the newest 100 ads. Ads are returned as stored, tracking links included.</li>
-            <li><code>GET /v1/chatgpt-ads/prompts</code> Ads scorecard. One row per prompt: how often ads showed, how often yours and your rivals&#x27; did, and a status of winning, contested, losing, open, insufficient_data or no_data.</li>
-            <li><code>GET /v1/chatgpt-ads/prompts/{id}</code> Ads prompt detail. One prompt&#x27;s score, its rivals, its creatives and the ads shown for it, links exactly as stored. Use a small limit such as 25. A prompt with no result in the window answers 404 `PROMPT_NOT_FOUND`.</li>
-            <li><code>GET /v1/chatgpt-ads/rivals</code> Ads rivals. The advertisers that showed ads on the brand&#x27;s prompts in the window, with how many prompts and ads each had.</li>
-            <li><code>GET /v1/chatgpt-ads/diagnosis</code> Ads diagnosis. Why the brand shows few or no ads: a state and headline, what was checked, the last run and a ranked list of findings.</li>
-            <li><code>POST /v1/brand-kit/enrich</code> Build brand kit. Reads the brand&#x27;s website and builds its profile: details, buyers, competitors, personas and topics. Run the full pass, or one step with `step_id`. It returns what it found and saves nothing: save it with `PUT /v1/brand/preferences`. A new brand must be set up this way (enrich, then save) before `POST /v1/topics`, `POST /v1/prompts/generate` and `PUT /v1/prompts` work; until then they answer 409 `BRAND_KIT_NOT_READY`. Billed per step: the full pass is $0.315, or one step on its own: `details` $0.06675, `buyers` $0.06105, `competitors` $0.08745, `personas` $0.02985, `topics` $0.1104. A domain that is already known is answered from the cache with `cached: true` and costs nothing. A full pass can take up to a minute and a half.</li>
-            <li><code>GET /v1/brand/preferences</code> View brand kit. The brand kit saved for the brand: description, products, competitors, topics, personas, markets, languages and the engines runs use.</li>
-            <li><code>PUT /v1/brand/preferences</code> Save brand kit. Saves the brand&#x27;s preferences. Send any subset of the fields; they are merged field by field.</li>
-            <li><code>GET /v1/prompts/{id}/answers</code> Answers by prompt. Each engine&#x27;s answer to one prompt.</li>
-            <li><code>GET /v1/runs/{id}/results</code> Run results. Results of a run per prompt and engine. The id must be a UUID.</li>
-            <li><code>GET /v1/brands</code> List brands. The brands on the account, newest first by default. A key works for every brand of its account.</li>
-            <li><code>POST /v1/brands</code> Create brand. Creates a brand from its website. Send it again with the same domain and you get the existing brand back with 200. A name another brand of the account uses is refused with 409 `BRAND_NAME_TAKEN`. A new brand must be set up (brand kit, then topics and prompts) before a run.</li>
-            <li><code>GET /v1/brands/{id}</code> Open brand. One brand of the account, by its id.</li>
-            <li><code>PATCH /v1/brands/{id}</code> Rename brand. Renames a brand. A name another brand of the account uses is refused with 409 `BRAND_NAME_TAKEN`.</li>
-            <li><code>DELETE /v1/brands/{id}</code> Delete brand. Deletes a brand. Afterwards its domain answers `BRAND_NOT_FOUND`, and the domain cannot be used for a new brand in this account.</li>
-            <li><code>GET /v1/usage</code> Usage summary. Your spend over a period. Defaults to this month, grouped by day.</li>
-            <li><code>GET /v1/wallet/balance</code> Check balance. Credit balance, held, available, and this month&#x27;s spend.</li>
-            <li><code>GET /v1/wallet/ledger</code> Wallet transactions. Charges, refunds and top-ups, oldest first.</li>
-            <li><code>POST /v1/wallet/topup</code> Add credit. Returns a Stripe Checkout link. Credited once the payment is confirmed.</li>
-            <li><code>POST /v1/wallet/quote</code> Estimate a cost. What a plan of up to 10 steps would cost before anything is done or charged: the price of each step, the total, and whether your available credit and this month&#x27;s limit cover it.</li>
+            <li><code>POST /v1/prompts/save</code> Save prompts. Saves prompts you wrote or picked as tracked prompts, each under a topic.</li>
+            <li><code>DELETE /v1/prompts/{id}</code> Archive prompt. Stops tracking a prompt and keeps its past answers.</li>
+            <li><code>PUT /v1/prompts/keep</code> Keep prompts. Keeps tracked prompts beyond the default storage time, billed per row.</li>
+            <li><code>GET /v1/prompts/metrics</code> Visibility by prompt. Returns visibility, position and sentiment for each prompt.</li>
+            <li><code>POST /v1/prompts/metrics/summary</code> Overall visibility. Returns totals across a set of prompts.</li>
+            <li><code>GET /v1/sources/domains</code> Cited websites. Lists the websites AI answers cited for your prompts, most-cited first.</li>
+            <li><code>GET /v1/sources/urls</code> Cited pages. Lists the pages AI answers cited for your prompts, most-cited first.</li>
+            <li><code>POST /v1/topics</code> Add topics. Adds topics to the brand without generating prompts.</li>
+            <li><code>POST /v1/recommendations/content/generate</code> Suggest content. Generates content recommendations for the prompts you are losing.</li>
+            <li><code>GET /v1/recommendations/content</code> List ideas. Lists the brand&#x27;s content recommendations.</li>
+            <li><code>GET /v1/recommendations/content/jobs</code> Ideas status. Returns the status of a recommendations job.</li>
+            <li><code>POST /v1/recommendations/content/outline</code> Outline briefs. Returns one outline brief for each on-site recommendation you name.</li>
+            <li><code>PUT /v1/recommendations/content/keep</code> Keep content ideas. Keeps content recommendations beyond the default storage time, billed per row.</li>
+            <li><code>POST /v1/audits</code> Audit pages. Audits the brand&#x27;s website for AI visibility and lists prioritised fixes.</li>
+            <li><code>GET /v1/audits</code> List audits. Lists the brand&#x27;s audits.</li>
+            <li><code>GET /v1/audits/{id}</code> Open audit. Returns the status and results of an audit.</li>
+            <li><code>GET /v1/audits/{id}/recommendations</code> Audit fixes. Returns the fixes found by an audit.</li>
+            <li><code>PUT /v1/audit-results/keep</code> Keep audit results. Keeps crawl insights and page audits beyond the default storage time, billed per row.</li>
+            <li><code>POST /v1/crawl-insights</code> Check AI crawl readiness. Checks how ready the brand&#x27;s website is for AI crawlers.</li>
+            <li><code>GET /v1/crawl-insights/{id}</code> Open crawl insights. Returns one crawl check with its score, priority summary and fixes.</li>
+            <li><code>GET /v1/crawl-insights</code> List crawl insights. Lists the brand&#x27;s crawl checks, newest first.</li>
+            <li><code>POST /v1/page-audits</code> Audit one page. Audits one page of the brand&#x27;s website for AI visibility.</li>
+            <li><code>GET /v1/page-audits/{id}</code> Open page audit. Returns one page audit with its score, priority summary and fixes.</li>
+            <li><code>GET /v1/page-audits</code> List page audits. Lists the brand&#x27;s single-page audits, newest first.</li>
+            <li><code>POST /v1/chatgpt-ads/runs</code> Start ads run. Checks each chosen prompt in ChatGPT, in each country, and records the ads shown.</li>
+            <li><code>GET /v1/chatgpt-ads/runs</code> List ads runs. Lists the brand&#x27;s ChatGPT Ads runs, newest first.</li>
+            <li><code>GET /v1/chatgpt-ads/runs/{id}</code> Open ads run. Returns one ChatGPT Ads run with its counts and per-prompt results.</li>
+            <li><code>GET /v1/chatgpt-ads/report</code> Ads report. Returns the ads ChatGPT showed for the brand&#x27;s prompts in a date window.</li>
+            <li><code>GET /v1/chatgpt-ads/prompts</code> Ads scorecard. Returns a win or lose status for each prompt, with ad rates for you and your rivals.</li>
+            <li><code>GET /v1/chatgpt-ads/prompts/{id}</code> Ads prompt detail. Returns one prompt&#x27;s ads score, rivals, creatives and the ads shown for it.</li>
+            <li><code>GET /v1/chatgpt-ads/rivals</code> Ads rivals. Lists the advertisers that showed ads on the brand&#x27;s prompts.</li>
+            <li><code>GET /v1/chatgpt-ads/diagnosis</code> Ads diagnosis. Explains why the brand shows few or no ads, with ranked findings.</li>
+            <li><code>POST /v1/brand-kit/enrich</code> Build brand kit. Reads the brand&#x27;s website and builds its profile, without saving it.</li>
+            <li><code>GET /v1/brand/preferences</code> View brand kit. Returns the saved brand kit: description, products, competitors, topics and personas.</li>
+            <li><code>PUT /v1/brand/preferences</code> Save brand kit. Saves any subset of the brand&#x27;s preferences, merged field by field.</li>
+            <li><code>GET /v1/prompts/{id}/answers</code> Answers by prompt. Returns each engine&#x27;s answer to one prompt.</li>
+            <li><code>GET /v1/runs/{id}/results</code> Run results. Returns the results of a run for each prompt and engine.</li>
+            <li><code>GET /v1/brands</code> List brands. Lists the brands on the account, newest first.</li>
+            <li><code>POST /v1/brands</code> Create brand. Creates a brand from its website, or returns the existing one for that domain.</li>
+            <li><code>GET /v1/brands/{id}</code> Open brand. Returns one brand by its id.</li>
+            <li><code>PATCH /v1/brands/{id}</code> Rename brand. Renames a brand.</li>
+            <li><code>DELETE /v1/brands/{id}</code> Delete brand. Deletes a brand.</li>
+            <li><code>GET /v1/usage</code> Usage summary. Returns your spend over a period, grouped by day.</li>
+            <li><code>GET /v1/wallet/balance</code> Check balance. Returns your balance, held credit, available credit and this month&#x27;s spend.</li>
+            <li><code>GET /v1/wallet/ledger</code> Wallet transactions. Lists charges, refunds and top-ups, oldest first.</li>
+            <li><code>POST /v1/wallet/topup</code> Add credit. Returns a Stripe Checkout link that credits the balance once paid.</li>
+            <li><code>POST /v1/wallet/quote</code> Estimate a cost. Estimates what up to 10 steps would cost before anything is charged.</li>
                 </ul>
             </noscript>
         </main>

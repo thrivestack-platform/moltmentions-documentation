@@ -127,6 +127,7 @@
 <tr><td><a href="reference#op-chatgpt-ads-runs-start"><code>POST /v1/chatgpt-ads/runs</code></a></td><td><a href="reference#op-chatgpt-ads-runs-get"><code>GET /v1/chatgpt-ads/runs/{id}</code></a></td></tr>
 <tr><td><a href="reference#op-recommendations-content-generate"><code>POST /v1/recommendations/content/generate</code></a></td><td><a href="reference#op-recommendations-content-job"><code>GET /v1/recommendations/content/jobs</code></a></td></tr>
 </tbody></table>
+                    <p>A brand has one open run at a time. Starting another is refused with <code>409 RUN_IN_PROGRESS</code>. To run only some prompts, send <code>filters</code> with <code>POST /v1/runs</code>: an object whose fields are <code>topic</code>, <code>country</code>, <code>language</code>, <code>buyers_intent</code>, <code>persona</code>, <code>branding</code> and <code>prompt_ids</code>, each a list. A filter that matches no prompt is refused.</p>
                 </section>
                 <section id="idempotency" class="content-section">
                     <h2>Idempotency</h2>
@@ -172,7 +173,7 @@
 <tr><td><code>403</code></td><td>The key is valid but this call is not allowed for it: <code>FORBIDDEN</code>, <code>API_KEY_NOT_ALLOWED</code> (the route needs a login token, not a key), <code>PLAN_NOT_SUPPORTED</code> or <code>KEY_OWNER_ACCESS_REVOKED</code>.</td></tr>
 <tr><td><code>409</code></td><td>The brand is not in a state where the call can go ahead, such as <code>RUN_IN_PROGRESS</code> (also for a brand with an open ChatGPT Ads run), <code>BRAND_KIT_NOT_READY</code> or <code>PROMPTS_NOT_READY</code>. Nothing was charged.</td></tr>
 <tr><td><code>429</code></td><td>Too many requests. Wait <code>Retry-After</code> seconds.</td></tr>
-<tr><td><code>503</code></td><td>A dependency is down. Nothing was done or charged. Retry after <code>Retry-After</code> seconds. <code>CHATGPT_ADS_UNAVAILABLE</code> means ChatGPT Ads checks are not open for the account yet.</td></tr>
+<tr><td><code>503</code></td><td>A dependency is down. Nothing was done or charged. Retry after <code>Retry-After</code> seconds. <code>CHATGPT_ADS_UNAVAILABLE</code> means ChatGPT Ads checks are temporarily unavailable.</td></tr>
 </tbody></table>
                 </section>
                 <section id="routes" class="content-section">

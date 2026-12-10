@@ -143,7 +143,7 @@
                     <p>Build and keep what MoltMentions knows about a brand: its profile and its preferences.</p>
 
                     <h3 id="tool-enrich-brand-kit"><code>enrich_brand_kit</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Reads a brand&rsquo;s website and builds its profile: details, buyers, competitors, personas and topics. Run every step at once, or one step with <code>step_id</code>. It returns what it found and saves nothing, so keep what you want with <code>update_brand_preferences</code>. It can take up to a minute and a half.</p>
+                    <p>Reads a brand&rsquo;s website and builds its profile, without saving it.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -154,7 +154,7 @@
                     </table>
 
                     <h3 id="tool-get-brand-preferences"><code>get_brand_preferences</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the saved preferences of a brand: its profile, markets, competitors, personas, topics and engines.</p>
+                    <p>Returns a brand&rsquo;s saved preferences: profile, markets, competitors, personas, topics and engines.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -163,7 +163,7 @@
                     </table>
 
                     <h3 id="tool-update-brand-preferences"><code>update_brand_preferences</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Saves a brand&rsquo;s preferences. Send only the fields to change; each one replaces its saved value, and a list cannot be emptied. The three intent shares must add up to 100.</p>
+                    <p>Saves a brand&rsquo;s preferences; send only the fields to change.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -198,7 +198,7 @@
                     <p>Create and manage the brands on your account. A new brand must be set up (enrich_brand_kit, then update_brand_preferences) before it can have topics or prompts.</p>
 
                     <h3 id="tool-list-brands"><code>list_brands</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists the account&rsquo;s brands: id, name, domain and when each was created.</p>
+                    <p>Lists the account&rsquo;s brands with id, name, domain and creation date.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -207,7 +207,7 @@
                     </table>
 
                     <h3 id="tool-create-brand"><code>create_brand</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Creates a brand for a website. If the account already has a brand on that domain, that brand is returned and nothing is created. A domain whose brand was deleted cannot be used again. Free.</p>
+                    <p>Creates a brand for a website, or returns the existing one for that domain.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -227,7 +227,7 @@
                     </table>
 
                     <h3 id="tool-rename-brand"><code>rename_brand</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Renames a brand. Its domain never changes. Free.</p>
+                    <p>Renames a brand; its domain never changes.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -238,7 +238,7 @@
                     </table>
 
                     <h3 id="tool-delete-brand"><code>delete_brand</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Deletes a brand: its prompts, runs and recommendations are no longer listed, and its domain cannot be used for a new brand in this account. Confirm with the user first.</p>
+                    <p>Deletes a brand; its domain cannot be used for a new brand in this account.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -248,7 +248,7 @@
                     </table>
 
                     <h3 id="tool-get-supported-countries"><code>get_supported_countries</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns every country MoltMentions supports, as its display name and ISO 3166-1 alpha-2 code. Use it to find the code for a country filter or a headquarters setting. Free; needs no account or domain.</p>
+                    <p>Returns every supported country with its name and ISO 3166-1 alpha-2 code.</p>
                     <p>No parameters.</p>
 
                 </section>
@@ -258,7 +258,7 @@
                     <p>Write the questions your buyers ask, keep them in your library, and read how they perform.</p>
 
                     <h3 id="tool-list-prompts"><code>list_prompts</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists a brand&#x27;s saved prompts, one item per prompt with its topic, country, language, buyer intent, persona and branding. Filter with the optional arguments.</p>
+                    <p>Lists a brand&rsquo;s saved prompts, with optional filters.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -276,7 +276,7 @@
                     </table>
 
                     <h3 id="tool-get-prompt"><code>get_prompt</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one saved prompt of a brand by its id, as listed by list_prompts.</p>
+                    <p>Returns one saved prompt by its id.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -286,7 +286,7 @@
                     </table>
 
                     <h3 id="tool-generate-prompts-for-topics"><code>generate_prompts_for_topics</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Generates prompts for each topic you send, about eleven per topic, and returns them grouped by topic without saving them. At most 5 topics per call. It can take up to a minute and a half.</p>
+                    <p>Suggests prompts for each topic you send, without saving them.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -299,7 +299,7 @@
                     </table>
 
                     <h3 id="tool-generate-prompts"><code>generate_prompts</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Generates prompts for one topic and returns them without saving them. Prompts you ask for but that are not returned are not charged. It can take up to a minute and a half.</p>
+                    <p>Suggests prompts for one topic without saving them.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -312,7 +312,7 @@
                     </table>
 
                     <h3 id="tool-save-prompts"><code>save_prompts</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Saves the prompts you chose to the brand&rsquo;s library, each under its topic: the ones <code>generate_prompts_for_topics</code> or <code>generate_prompts</code> suggested. Only saved prompts are asked by the next <code>start_run</code>. It only adds: prompts already saved stay, and one that is already saved is skipped, so a repeat is harmless. Returns <code>added</code> and <code>active_count</code>. Free. Show the suggestions and confirm which to save first.</p>
+                    <p>Saves the prompts you chose to the brand&rsquo;s library, each under its topic.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -322,7 +322,7 @@
                     </table>
 
                     <h3 id="tool-archive-prompt"><code>archive_prompt</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Archives one tracked prompt: later runs no longer ask it, and its past answers are kept. Only a tracked prompt can be archived; any other id is refused as not found. Free. Confirm with the user first.</p>
+                    <p>Archives a tracked prompt so later runs skip it; its past answers are kept.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -332,7 +332,7 @@
                     </table>
 
                     <h3 id="tool-add-topics"><code>add_topics</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Adds new topics to a brand. No prompts are generated: use <code>generate_prompts</code> for a topic, then <code>save_prompts</code>.</p>
+                    <p>Adds new topics to a brand without generating prompts.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -343,7 +343,7 @@
                     </table>
 
                     <h3 id="tool-get-prompt-answers"><code>get_prompt_answers</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the answers the AI engines gave to one prompt, newest first, with the brands named and the sources cited in each.</p>
+                    <p>Returns the answers the AI engines gave to one prompt, newest first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -357,7 +357,7 @@
                     </table>
 
                     <h3 id="tool-get-prompt-metrics"><code>get_prompt_metrics</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns visibility metrics per prompt and per topic for a brand over a date window, with overall totals.</p>
+                    <p>Returns visibility metrics per prompt and per topic over a date window.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -373,7 +373,7 @@
                     </table>
 
                     <h3 id="tool-get-prompt-metrics-summary"><code>get_prompt_metrics_summary</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>One overall visibility summary over a date window, pooled over the prompts in <code>prompt_ids</code>. For figures per prompt and per topic, use <code>get_prompt_metrics</code>. Reading it is free.</p>
+                    <p>Returns one overall visibility summary over a date window for the prompts you name.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -395,7 +395,7 @@
                     <p>Ask your prompts on the AI engines and read what they answered. A run takes from about a minute to several minutes: poll <code>get_run</code>, then read the answers with <code>get_run_results</code>.</p>
 
                     <h3 id="tool-start-run"><code>start_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Asks the brand&rsquo;s saved prompts on the engines you choose and collects the answers. Use <code>filters</code> to run just one topic or language. The price is charged when the run is accepted, and any answer that is not delivered is refunded when the run ends. It returns a <code>run_id</code>: poll <code>get_run</code>, then read the answers with <code>get_prompt_answers</code>. If a run is already in progress it returns <code>started: false</code> and charges nothing.</p>
+                    <p>Asks the brand&rsquo;s saved prompts on the engines you choose and collects the answers.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -407,7 +407,7 @@
                     </table>
 
                     <h3 id="tool-get-latest-run"><code>get_latest_run</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the brand&#x27;s most recent run: its id, status (queued, running, succeeded or failed), progress and times.</p>
+                    <p>Returns the brand&rsquo;s most recent run with its status and progress.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -416,7 +416,7 @@
                     </table>
 
                     <h3 id="tool-get-run"><code>get_run</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one run by its id: its status (queued, running, succeeded or failed), progress and times. Poll it after start_run.</p>
+                    <p>Returns one run by its id with its status and progress.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -426,7 +426,7 @@
                     </table>
 
                     <h3 id="tool-get-run-results"><code>get_run_results</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The answers of one run: the prompt, topic, engine, country, answer text and cited sources. For the brands named and the citation counts, use <code>get_prompt_answers</code>.</p>
+                    <p>Returns the answers of one run: prompt, topic, engine, country, answer text and cited sources.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -443,7 +443,7 @@
                     <p>See which websites and pages the AI engines drew on when they answered your prompts, counted across every answer in the window. Reading them is free.</p>
 
                     <h3 id="tool-get-cited-domains"><code>get_cited_domains</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The websites the engines drew on, most-cited first, with each domain&rsquo;s type (owned, earned or other), how often it was cited and its share of answers. Covers all history, or set <code>start_date</code> and <code>end_date</code>, or <code>run_id</code>. Reading it is free.</p>
+                    <p>Lists the websites the engines drew on, most-cited first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -459,7 +459,7 @@
                     </table>
 
                     <h3 id="tool-get-cited-urls"><code>get_cited_urls</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The pages the engines cited, most-cited first, with title, domain, type, how often each was cited and its share of answers. Set <code>source_domain</code> to list the pages of one domain. Covers all history, or set dates or <code>run_id</code>. Reading it is free.</p>
+                    <p>Lists the pages the engines cited, most-cited first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -481,7 +481,7 @@
                     <p>Turn the gaps in the answers into content recommendations, and audit your site.</p>
 
                     <h3 id="tool-generate-content-recommendations"><code>generate_content_recommendations</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Generates content recommendations from the gaps in a finished run&rsquo;s answers. Choose how many of each kind, 5 to 10: <code>onsite_count</code> for your own site and <code>earned_count</code> for coverage on other sites. Billed per recommendation. It returns a job: poll <code>get_content_recommendation_job</code>, then read the results with <code>list_content_recommendations</code>.</p>
+                    <p>Generates content recommendations from the gaps in a finished run&rsquo;s answers.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -493,7 +493,7 @@
                     </table>
 
                     <h3 id="tool-get-content-recommendation-job"><code>get_content_recommendation_job</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the status of a content recommendation job (running, succeeded or failed) and how many recommendations it found and wrote.</p>
+                    <p>Returns the status of a content recommendation job.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -514,7 +514,7 @@
                     </table>
 
                     <h3 id="tool-start-audit"><code>start_audit</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Audits the brand&rsquo;s own website for how well AI crawlers can read and use it, and lists what to fix first. It returns an <code>audit_id</code>: poll <code>get_audit</code> (a few minutes), then read the fixes with <code>get_audit_recommendations</code>. Every call starts a new paid audit.</p>
+                    <p>Audits the brand&rsquo;s website for AI visibility and lists what to fix first.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -524,7 +524,7 @@
                     </table>
 
                     <h3 id="tool-list-audits"><code>list_audits</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists the page audits of a brand, newest first, with their status, scores and times.</p>
+                    <p>Lists a brand&rsquo;s page audits, newest first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -537,7 +537,7 @@
                     </table>
 
                     <h3 id="tool-get-audit"><code>get_audit</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one page audit by its id: its status, scores and results.</p>
+                    <p>Returns one page audit by its id with its status, scores and results.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -556,7 +556,7 @@
                         </tbody>
                     </table>
                     <h3 id="tool-run-crawl-insights"><code>run_crawl_insights</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Checks how well AI crawlers can read the brand&rsquo;s website (https://&lt;domain&gt;): 16 checks (robots.txt, llms.txt, sitemaps, HTTPS, server-side rendering, canonical and Open Graph tags, speed and more), each with a status, a priority and the fix. It reads the brand&rsquo;s own site only. It finishes inside the call (up to a minute and a half) and returns an <code>id</code>; read the checks with <code>get_crawl_insights</code>. A site that does not answer is an error and nothing is charged.</p>
+                    <p>Checks how well AI crawlers can read the brand&rsquo;s website.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -566,7 +566,7 @@
                     </table>
 
                     <h3 id="tool-get-crawl-insights"><code>get_crawl_insights</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the result of one <code>run_crawl_insights</code>: the score, the technology detected and the checks with their status, priority and fix. Free to read again.</p>
+                    <p>Returns one crawl check with its score, detected technology and checks.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -576,7 +576,7 @@
                     </table>
 
                     <h3 id="tool-list-crawl-insights"><code>list_crawl_insights</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists the brand&rsquo;s earlier crawl insights, newest first (at most 50): the id, date and score of each.</p>
+                    <p>Lists a brand&rsquo;s earlier crawl checks, newest first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -585,7 +585,7 @@
                     </table>
 
                     <h3 id="tool-run-page-audit"><code>run_page_audit</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Audits one page of the brand&rsquo;s website: its content and structured-data checks, each with a status, a priority and the fix. Give one https page of the brand&rsquo;s own domain or a subdomain; other sites, localhost, IP addresses, ports and credentials are refused. Only that page is read. It finishes inside the call (up to a minute and a half) and returns an <code>id</code>; read the checks with <code>get_page_audit</code>. A page that does not answer is an error and nothing is charged.</p>
+                    <p>Audits one page of the brand&rsquo;s website with content and structured-data checks.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -596,7 +596,7 @@
                     </table>
 
                     <h3 id="tool-get-page-audit"><code>get_page_audit</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the result of one <code>run_page_audit</code>: the score and the page&rsquo;s checks. Free to read again.</p>
+                    <p>Returns one page audit with its score and checks.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -606,7 +606,7 @@
                     </table>
 
                     <h3 id="tool-list-page-audits"><code>list_page_audits</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists the brand&rsquo;s earlier page audits, newest first (at most 50): the id, page, date and score of each.</p>
+                    <p>Lists a brand&rsquo;s earlier page audits, newest first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -615,7 +615,7 @@
                     </table>
 
                     <h3 id="tool-create-outline-briefs"><code>create_outline_briefs</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Returns, for each on-site recommendation you name, the brief to write its content outline from: the brand&rsquo;s description and category, the structure of that kind of page, the answer-engine rules and the schema types. No outline is written for you; your assistant writes it from the brief. Billed per brief returned. The brand must have a description, a value offering and a category saved, or it answers <code>brand_kit_not_ready</code> and nothing is charged.</p>
+                    <p>Returns a brief for each on-site recommendation you name, to write its outline from.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -636,7 +636,7 @@
                     </ul>
 
                     <h3 id="tool-start-chatgpt-ads-run"><code>start_chatgpt_ads_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Asks the brand&rsquo;s saved prompts in ChatGPT, in the countries you choose, and records the ads shown. You pay per prompt, for each country, so call <code>get_cost_estimate</code> first. A prompt that shows no ad is charged; one that could not be checked is refunded when the run ends. It returns a <code>run_id</code>: poll <code>get_chatgpt_ads_run</code>.</p>
+                    <p>Checks the brand&rsquo;s saved prompts in ChatGPT, in each country you choose, and records the ads shown.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -649,7 +649,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-runs"><code>get_chatgpt_ads_runs</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Lists the brand&rsquo;s runs, newest first (up to 20), with state, prompts checked, and what was charged and refunded.</p>
+                    <p>Lists the brand&rsquo;s ChatGPT Ads runs, newest first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -658,7 +658,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-run"><code>get_chatgpt_ads_run</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns one run by its id: its state, counts and a page of results, one per prompt and country. A refunded result has a reason: <code>country_not_supported</code>, <code>temporarily_unavailable</code> or <code>could_not_check</code>. Poll it after <code>start_chatgpt_ads_run</code>.</p>
+                    <p>Returns one ChatGPT Ads run with its counts and per-prompt results.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -670,7 +670,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-report"><code>get_chatgpt_ads_report</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The ads ChatGPT showed for the brand&rsquo;s prompts: headline, key figures, presence over time, ad share, advertisers, topics and the newest 100 ads. Ads are returned as stored, tracking parameters included.</p>
+                    <p>Returns the ads ChatGPT showed for the brand&rsquo;s prompts in a date window.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -679,7 +679,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-prompt-scorecard"><code>get_chatgpt_ads_prompt_scorecard</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>One row per prompt: how often ads showed, how often the brand&rsquo;s and its rivals&rsquo; did, and a status of winning, contested, losing, open, insufficient_data or no_data.</p>
+                    <p>Returns a win or lose status for each prompt, with ad rates for the brand and its rivals.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -695,7 +695,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-prompt-detail"><code>get_chatgpt_ads_prompt_detail</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>One prompt&rsquo;s score, rivals, creatives and the ads shown for it. Use a small limit such as 25.</p>
+                    <p>Returns one prompt&rsquo;s ads score, rivals, creatives and the ads shown for it.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -708,7 +708,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-rivals"><code>get_chatgpt_ads_rivals</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The advertisers that showed ads on the brand&rsquo;s prompts, with how many prompts and ads each had.</p>
+                    <p>Lists the advertisers that showed ads on the brand&rsquo;s prompts.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -719,7 +719,7 @@
                     </table>
 
                     <h3 id="tool-get-chatgpt-ads-diagnosis"><code>get_chatgpt_ads_diagnosis</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Why the brand shows few or no ads: a state and headline, what was checked, the last run and a ranked list of findings.</p>
+                    <p>Explains why the brand shows few or no ads, with ranked findings.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -730,10 +730,10 @@
 
                 <section id="keep" class="content-section">
                     <h2>Keeping results</h2>
-                    <p>Results are stored for a default time. Keep a result longer, for 30, 60 or 90 days. Ask the user first: it charges the balance, and a keep is not refunded.</p>
+                    <p>Results are stored for a default time. Keep a result longer, for 30, 60 or 90 days. Ask the user first: it charges the balance, and a keep is not refunded. Each item is priced at the window you choose. Keeping for longer than before charges only the difference, and the same window or a shorter one is free. Each call returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
 
                     <h3 id="tool-keep-run"><code>keep_run</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Keeps a run and its answers. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p>Keeps a run and its answers for 30, 60 or 90 days.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -745,7 +745,7 @@
                     </table>
 
                     <h3 id="tool-keep-prompts"><code>keep_prompts</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Keeps tracked prompts, by id. Prompts that are not kept can be run once; keeping them lets them run again. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p>Keeps tracked prompts, by id, for 30, 60 or 90 days so they can run again.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -757,7 +757,7 @@
                     </table>
 
                     <h3 id="tool-keep-content-recommendations"><code>keep_content_recommendations</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Keeps all of the brand&rsquo;s content recommendations, on-site and earned, in one call. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p>Keeps all of the brand&rsquo;s content recommendations for 30, 60 or 90 days.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -768,7 +768,7 @@
                     </table>
 
                     <h3 id="tool-keep-audit-results"><code>keep_audit_results</code> <span class="mcp-badge orange">Uses balance</span></h3>
-                    <p>Keeps crawl insights and page audits, by id. Priced per item at the window you choose; saving for longer than before charges only the difference, and the same window or shorter is free. Returns <code>kept_until</code>, <code>kept</code>, <code>already_kept</code> and the amount charged.</p>
+                    <p>Keeps crawl insights and page audits, by id, for 30, 60 or 90 days.</p>
                     <p class="mcp-auth-note">Uses your prepaid balance. Your AI client may ask you to confirm before it runs.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -786,11 +786,11 @@
                     <p>See your prepaid balance and what you have spent. Reading them is free.</p>
 
                     <h3 id="tool-get-wallet-balance"><code>get_wallet_balance</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the account&#x27;s prepaid balance: the balance, the amount held for running calls, what is available, and this month&#x27;s spend and limit. Reading it is free.</p>
+                    <p>Returns the prepaid balance, held amount, available credit and this month&rsquo;s spend and limit.</p>
                     <p>No parameters.</p>
 
                     <h3 id="tool-get-wallet-ledger"><code>get_wallet_ledger</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns a page of the account&#x27;s balance history: charges, refunds and funds added. Send the next_after_id of a page as after_id to get the next one. Reading it is free.</p>
+                    <p>Returns a page of balance history: charges, refunds and funds added.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -799,7 +799,7 @@
                     </table>
 
                     <h3 id="tool-get-usage"><code>get_usage</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns what the account has spent over a period, grouped as you choose. Reading usage is free.</p>
+                    <p>Returns what the account has spent over a period, grouped as you choose.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -815,11 +815,11 @@
                     <p>Plan an assessment, see where a brand stands and what a plan will cost before anything is charged. Reading them is free.</p>
 
                     <h3 id="tool-get-assessment-playbook"><code>get_assessment_playbook</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The step-by-step guide your assistant follows for a goal such as auditing a brand, comparing competitors or finding what it loses: which tools in which order, and which steps need your yes first. Reading it is free.</p>
+                    <p>Returns the step-by-step guide your assistant follows for a goal such as an audit or a competitor comparison.</p>
                     <p>No parameters.</p>
 
                     <h3 id="tool-get-assessment-status"><code>get_assessment_status</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Where a brand stands for an assessment, in one call: whether its profile, market and language are saved, prompts per topic and language, the latest run, the balance, and what is still missing. Reading it is free.</p>
+                    <p>Shows where a brand stands for an assessment and what is still missing.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -828,7 +828,7 @@
                     </table>
 
                     <h3 id="tool-get-cost-estimate"><code>get_cost_estimate</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Estimates what a plan will use from your balance before anything is charged, and says whether the balance covers it. Describe each step by the tool you would call. It returns the cost of each step and the total. Reading it is free.</p>
+                    <p>Estimates what a plan would use from your balance, before anything is charged.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -837,7 +837,7 @@
                     </table>
 
                     <h3 id="tool-get-tool-dependencies"><code>get_tool_dependencies</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Shows which tools need which: each tool&rsquo;s kind, whether it uses your balance, and the tools to call first. With a tool name it also lists everything to run first. Reading it is free.</p>
+                    <p>Shows which tools need which, and what to call first.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -851,7 +851,7 @@
                     <p>Present the results as a dashboard. Your AI client fetches a template and a design guide, fills in the data and publishes the page. Reading them is free.</p>
 
                     <h3 id="tool-get-report-template"><code>get_report_template</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The template of the AI Visibility Report, returned in two parts: call part 1, then part 2. Fill in the data block as the design guide says, then publish the page. Reading it is free.</p>
+                    <p>Returns the AI Visibility Report template in two parts, to fill with data and publish.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -860,11 +860,11 @@
                     </table>
 
                     <h3 id="tool-get-report-design-guide"><code>get_report_design_guide</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The rules for presenting an assessment as a clear dashboard: what to show, where each number comes from and how to explain it in plain words. Reading it is free.</p>
+                    <p>Returns the rules for presenting an assessment as a clear dashboard.</p>
                     <p>No parameters.</p>
 
                     <h3 id="tool-get-recommendations-report-template"><code>get_recommendations_report_template</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the template of the Recommended Actions Report (technical fixes from crawl insights and page audits, plus content recommendations), in two parts: call it with part 1, then part 2. Fill only the data block and publish the result. This is not the AI Visibility Report. Free.</p>
+                    <p>Returns the Recommended Actions Report template in two parts, to fill with data and publish.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -873,11 +873,11 @@
                     </table>
 
                     <h3 id="tool-get-recommendations-report-design-guide"><code>get_recommendations_report_design_guide</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Returns the guide for filling the Recommended Actions Report: where each variable comes from, what to write yourself, how to escape the data and what to check before showing it. Free.</p>
+                    <p>Returns the guide for filling the Recommended Actions Report.</p>
                     <p>No parameters.</p>
 
                     <h3 id="tool-get-brand-logos"><code>get_brand_logos</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>The site icons of up to 20 websites as inline images, for a report page that cannot load images from the web. A site with no icon is listed under <code>not_found</code>. Reading it is free.</p>
+                    <p>Returns the site icons of up to 20 websites as inline images.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -891,7 +891,7 @@
                     <p>Two tools let your AI assistant tell the MoltMentions team what it noticed. They run nothing and change none of your data.</p>
 
                     <h3 id="tool-send-feedback"><code>send_feedback</code> <span class="mcp-badge muted">Records feedback</span></h3>
-                    <p>Tells the team about a capability that is missing, a problem with a tool or its result, or something that worked well. Your assistant writes a short third-person note and leaves out names, emails and other personal data.</p>
+                    <p>Tells the team about a missing capability, a tool problem or something that worked well.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -901,7 +901,7 @@
                     </table>
 
                     <h3 id="tool-get-more-tools"><code>get_more_tools</code> <span class="mcp-badge muted">Records feedback</span></h3>
-                    <p>Called when none of the tools can do what you asked. It records what was needed so the team can consider adding it. It is not called when a tool returned an error or an empty result.</p>
+                    <p>Records what was needed when none of the tools can do what you asked.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
@@ -915,10 +915,10 @@
                     <p>Check that your sign-in works.</p>
 
                     <h3 id="tool-check-connection"><code>check_connection</code> <span class="mcp-badge green">Read-only</span></h3>
-                    <p>Confirms the MoltMentions connection is working and your sign-in was accepted. Returns the server time.</p>
+                    <p>Confirms the connection works and your sign-in was accepted.</p>
                     <p>No parameters.</p>
                     <h3 id="tool-complete-onboarding"><code>complete_onboarding</code> <span class="mcp-badge muted">Saves data</span></h3>
-                    <p>Finishes setting up a new workspace: saves the company website, and the user&rsquo;s name, role, goals and where they heard of MoltMentions. It creates no brand (use <code>create_brand</code>). Call it when <code>check_connection</code> says onboarding is not done. Send only what the user told you in this conversation. Free.</p>
+                    <p>Finishes setting up a new workspace by saving the company website and the user&rsquo;s details.</p>
                     <table class="params-table">
                         <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                         <tbody>
