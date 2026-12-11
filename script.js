@@ -202,7 +202,8 @@
                 <a href="${PRICING_URL}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-tag lead" aria-hidden="true"></i><span>Pricing</span><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a>
             </div>
             <div class="docs-nav__tree">${tree}</div>
-            <div class="docs-nav__cta"><a class="docs-status" data-state="unknown" href="${STATUS_URL}" target="_blank" rel="noopener noreferrer"><span class="docs-status__dot" aria-hidden="true"></span><span class="docs-status__label" aria-live="polite">Status</span><i class="fa-solid fa-arrow-up-right-from-square docs-status__ext" aria-hidden="true"></i></a><p>$1 credits to start. No monthly fee.</p><a class="btn-primary" href="${SIGNUP_URL}" target="_blank" rel="noopener noreferrer">Get API key</a></div>
+            <a class="docs-status" data-state="unknown" href="${STATUS_URL}" target="_blank" rel="noopener noreferrer"><span class="docs-status__dot" aria-hidden="true"></span><span class="docs-status__label" aria-live="polite">Status</span><i class="fa-solid fa-arrow-up-right-from-square docs-status__ext" aria-hidden="true"></i></a>
+            <div class="docs-nav__cta"><p>$1 credits to start. No monthly fee.</p><a class="btn-primary" href="${SIGNUP_URL}" target="_blank" rel="noopener noreferrer">Get API key</a></div>
         </nav>`;
         sidebar.dataset.docsNav = '1';
         mountStatus(sidebar.querySelector('.docs-status'));

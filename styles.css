@@ -469,12 +469,13 @@ kbd {
 .docs-nav__sub a:hover { color: var(--text-primary); }
 .docs-nav__sub a.active { color: var(--brand-primary); border-left-color: var(--brand-primary); }
 
-.docs-nav__cta { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--border-color); }
+.docs-nav__cta { padding-top: 1.1rem; border-top: 1px solid var(--border-color); }
 .docs-nav__cta p { font: 400 0.84rem/1.5 var(--font-sans); margin: 0 0 0.65rem; color: var(--text-muted); }
 .docs-nav__cta .btn-primary { height: 2.1rem; font-size: 0.82rem; }
 
-/* Live service status: a dot in the state's colour and its plain-words label; grey while unknown. */
-.docs-status { --status-color: var(--text-faint); --status-halo: transparent; display: flex; align-items: center; gap: 0.55rem; height: 2.6rem; margin: 0 0 0.9rem; padding: 0 0.7rem; border: 1px solid var(--border-color); border-radius: var(--r); background: var(--bg-soft); font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: background 0.12s, color 0.12s; }
+/* Live service status: a dot in the state's colour and its plain-words label; grey while unknown.
+   Sits above the divider, and its auto top margin pins it and the credits block to the foot of the sidebar. */
+.docs-status { --status-color: var(--text-faint); --status-halo: transparent; display: flex; align-items: center; gap: 0.55rem; height: 2.6rem; margin: auto 0 0.9rem; padding: 0 0.7rem; border: 1px solid var(--border-color); border-radius: var(--r); background: var(--bg-soft); font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: background 0.12s, color 0.12s; }
 .docs-status:hover { background: var(--hover-bg); color: var(--text-primary); }
 .docs-status__dot { flex: none; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--status-color); box-shadow: 0 0 0 4px var(--status-halo); }
 .docs-status__label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
