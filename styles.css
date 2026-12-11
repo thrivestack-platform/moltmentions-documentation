@@ -472,6 +472,19 @@ kbd {
 .docs-nav__cta { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--border-color); }
 .docs-nav__cta p { font: 400 0.84rem/1.5 var(--font-sans); margin: 0 0 0.65rem; color: var(--text-muted); }
 .docs-nav__cta .btn-primary { height: 2.1rem; font-size: 0.82rem; }
+
+/* Live service status: a dot in the state's colour and its plain-words label; grey while unknown. */
+.docs-status { --status-color: var(--text-faint); --status-halo: transparent; display: flex; align-items: center; gap: 0.55rem; height: 2.6rem; margin: 0 0 0.9rem; padding: 0 0.7rem; border: 1px solid var(--border-color); border-radius: var(--r); background: var(--bg-soft); font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: background 0.12s, color 0.12s; }
+.docs-status:hover { background: var(--hover-bg); color: var(--text-primary); }
+.docs-status__dot { flex: none; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--status-color); box-shadow: 0 0 0 4px var(--status-halo); }
+.docs-status__label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docs-status__ext { flex: none; font-size: 0.72rem; color: var(--text-faint); transition: color 0.12s, transform 0.12s; }
+.docs-status:hover .docs-status__ext { color: var(--brand-primary); transform: translate(1px, -1px); }
+.docs-status[data-state="operational"] { --status-color: var(--color-green); --status-halo: var(--bg-green-light); }
+.docs-status[data-state="degraded"] { --status-color: var(--color-amber); --status-halo: var(--bg-amber-light); }
+.docs-status[data-state="downtime"] { --status-color: var(--color-red); --status-halo: var(--bg-red-light); }
+.docs-status[data-state="maintenance"] { --status-color: #2563eb; --status-halo: rgba(37, 99, 235, 0.12); }
+[data-theme="dark"] .docs-status[data-state="maintenance"] { --status-color: #60a5fa; --status-halo: rgba(96, 165, 250, 0.14); }
 .docs-nav__tree { padding-bottom: 1.5rem; }
 
 /* ---------- Contents ---------- */

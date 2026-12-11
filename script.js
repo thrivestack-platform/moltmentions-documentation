@@ -16,6 +16,7 @@
     const PRICING_URL = 'https://moltmentions.dev/pricing';
     const KEYS_URL = 'https://app.thrivestack.ai/analyze/moltmentions/keys';
     const SUPPORT_URL = 'mailto:support@moltmentions.dev';
+    const STATUS_URL = 'https://status.moltmentions.dev/';
 
     const SECTIONS = [
         {
@@ -111,10 +112,52 @@
             <div class="nav-actions">
                 <a class="nav-link" href="${PRICING_URL}" target="_blank" rel="noopener noreferrer">Pricing</a>
                 <a class="nav-link" href="${SUPPORT_URL}">Support</a>
+                <a class="nav-link" href="${STATUS_URL}" target="_blank" rel="noopener noreferrer">Status</a>
                 <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle theme"></button>
                 <a class="btn-primary" href="${SIGNUP_URL}" target="_blank" rel="noopener noreferrer">Get API key</a>
             </div>
         </div>`;
+    }
+
+    /* ---------- Live status (Better Stack public page) ---------- */
+
+    const STATUS_VIEWS = {
+        operational: 'All services are online',
+        degraded: 'Some services are degraded',
+        downtime: 'Service disruption',
+        maintenance: 'Scheduled maintenance',
+        unknown: 'Status'
+    };
+    const STATUS_POLL_MS = 60000;
+    const STATUS_TIMEOUT_MS = 5000;
+
+    /** One lookup of the status page's /index.json. Never throws: any failure is "unknown", so the row is a plain grey link, never a false green or red. */
+    async function fetchStatusState() {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
+        try {
+            const res = await fetch(`${STATUS_URL}index.json`, { signal: controller.signal, credentials: 'omit', cache: 'no-store' });
+            if (!res.ok) return 'unknown';
+            const state = ((await res.json()) || {}).data?.attributes?.aggregate_state;
+            return typeof state === 'string' && Object.prototype.hasOwnProperty.call(STATUS_VIEWS, state) ? state : 'unknown';
+        } catch (e) {
+            return 'unknown';
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function mountStatus(row) {
+        if (!row) return;
+        const label = row.querySelector('.docs-status__label');
+        const refresh = async () => {
+            const state = await fetchStatusState();
+            row.dataset.state = state;
+            label.textContent = STATUS_VIEWS[state];
+        };
+        refresh();
+        setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, STATUS_POLL_MS);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
     }
 
     /** Links for the in-page headings shown under the current sidebar entry. */
@@ -159,9 +202,10 @@
                 <a href="${PRICING_URL}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-tag lead" aria-hidden="true"></i><span>Pricing</span><i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a>
             </div>
             <div class="docs-nav__tree">${tree}</div>
-            <div class="docs-nav__cta"><p>$1 credits to start. No monthly fee.</p><a class="btn-primary" href="${SIGNUP_URL}" target="_blank" rel="noopener noreferrer">Get API key</a></div>
+            <div class="docs-nav__cta"><a class="docs-status" data-state="unknown" href="${STATUS_URL}" target="_blank" rel="noopener noreferrer"><span class="docs-status__dot" aria-hidden="true"></span><span class="docs-status__label" aria-live="polite">Status</span><i class="fa-solid fa-arrow-up-right-from-square docs-status__ext" aria-hidden="true"></i></a><p>$1 credits to start. No monthly fee.</p><a class="btn-primary" href="${SIGNUP_URL}" target="_blank" rel="noopener noreferrer">Get API key</a></div>
         </nav>`;
         sidebar.dataset.docsNav = '1';
+        mountStatus(sidebar.querySelector('.docs-status'));
 
         const active = sidebar.querySelector('.docs-nav__link.is-active');
         if (active) sidebar.scrollTop = Math.max(0, active.offsetTop - sidebar.clientHeight / 3);
