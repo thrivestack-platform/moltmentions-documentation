@@ -316,7 +316,7 @@ th.sortable{user-select:none}th.sortable::after{content:" \2195";color:var(--mut
 // WF      the progress list of the overview, only steps that really happened or are still to do: [[text, true when done]]
 // WFCTA   up to two links under the progress list: [[label, page key, playground step number or 0]]
 // PLAY    the playground steps: [{tab: 'Answers', why, ask, ans, cards: [[label, value, hint]]}]. ans and cards use only tool results.
-// PLAYURL the playground link. The server fills it (dev or prod): leave it as it is. Set '' to hide it.
+// PLAYURL the playground link, the app address from the guide followed by /moltmentions/assistant-playground. The template tool fills it itself; in a cloned file replace {{PLAYGROUND_URL}}. Set '' to hide it.
 // SPEND   {rows: [[kind, label, amount]], total, note, illustrative, facts: [[label, value]]} from the amounts the tools
 //         returned (get_cost_estimate, get_usage, get_wallet_ledger). illustrative is true when they are list prices.
 var BRAND={name:'',domain:''};
