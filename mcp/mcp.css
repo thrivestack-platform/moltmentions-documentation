@@ -83,12 +83,34 @@
 .mcp-kv-row { display: grid; grid-template-columns: 11rem 1fr; gap: 1.2rem; padding: 0.9rem 0; border-bottom: 1px solid var(--mcp-line); }
 .mcp-kv-row + .mcp-kv-row { border-top: 0; }
 .mcp-kv-key { font: 500 0.7rem var(--mcp-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding-top: 0.2rem; }
-/* Directory rows: a logo sits left of the name */
-.mcp-kv--logos .mcp-kv-row { grid-template-columns: 14rem 1fr; }
-.mcp-kv--logos .mcp-kv-key { display: flex; align-items: center; gap: 0.7rem; padding-top: 0; }
-.mcp-kv--logos .mcp-logo { width: 28px; height: 28px; }
-.mcp-kv--logos .mcp-logo img { border-radius: 7px; }
+/* Directory tiles: compact, the whole tile is the link */
+.mcp-dirs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
+.mcp-dir { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; padding: 0.9rem 2.6rem 0.9rem 0.9rem; border: 1px solid var(--mcp-line); border-radius: 12px; background: var(--card-bg); color: inherit; text-decoration: none; transition: border-color 0.18s, background 0.18s, transform 0.18s, box-shadow 0.18s; }
+.mcp-dir-logo { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-soft); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+.mcp-dir-logo img { display: block; width: 28px; height: 28px; border-radius: 6px; }
+.mcp-dir-body { display: grid; gap: 0.3rem; min-width: 0; }
+.mcp-dir-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.55rem; }
+.mcp-dir-name { font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: var(--text-primary); transition: color 0.18s; }
+.mcp-dir-kind { display: inline-flex; align-items: center; height: 1.2rem; padding: 0 0.45rem; border: 1px solid var(--mcp-line); border-radius: 999px; font: 500 0.6rem var(--mcp-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.mcp-dir-desc { font-size: 0.86rem; line-height: 1.55; color: var(--text-secondary); overflow-wrap: anywhere; }
+.mcp-dir-desc code { font-size: 0.88em; }
+.mcp-dir-arrow { position: absolute; top: 50%; right: 1rem; margin-top: -0.55rem; font-size: 1.05rem; line-height: 1; color: var(--text-muted); transition: color 0.18s, transform 0.18s; }
+.mcp-dir:hover { border-color: var(--mcp-accent); background: var(--mcp-accent-soft); transform: translateY(-1px); box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.55); }
+.mcp-dir:hover .mcp-dir-name, .mcp-dir:hover .mcp-dir-arrow { color: var(--mcp-accent); }
+.mcp-dir:hover .mcp-dir-arrow { transform: translate(2px, -2px); }
+.mcp-dir:hover .mcp-dir-kind { border-color: var(--mcp-accent); color: var(--mcp-accent); }
+.mcp-dir:focus-visible { outline: 2px solid var(--mcp-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .mcp-dir, .mcp-dir-name, .mcp-dir-arrow { transition: none; } .mcp-dir:hover { transform: none; } .mcp-dir:hover .mcp-dir-arrow { transform: none; } }
 .mcp-kv-val { min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-primary); overflow-wrap: anywhere; }
+/* Connection details panel: matches the directory tiles */
+.mcp-kv--panel { margin-bottom: 1.25rem; border: 1px solid var(--mcp-line); border-radius: 12px; background: var(--card-bg); overflow: hidden; }
+.mcp-kv--panel .mcp-kv-row { grid-template-columns: 10rem minmax(0, 1fr); align-items: center; padding: 0.8rem 1.1rem; }
+.mcp-kv--panel .mcp-kv-row:last-child { border-bottom: 0; }
+.mcp-kv--panel .mcp-kv-key { padding-top: 0; }
+.mcp-kv-val--copy { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.mcp-kv-val--copy code { min-width: 0; overflow-x: auto; white-space: nowrap; }
+.mcp-kv-val--copy code::-webkit-scrollbar { display: none; }
+.mcp-kv-val--copy .mcp-btn { flex: none; padding: 0.3rem 0.75rem; font-size: 0.78rem; }
 
 /* ---------- Callouts: a rule on the left, like the rest of the site ---------- */
 
@@ -263,7 +285,10 @@ a.cl-name code { color: var(--brand-primary); }
     .mcp-client-grid, .mcp-next-grid, .mcp-auth-grid { grid-template-columns: 1fr; }
     .mcp-client:nth-child(n), .mcp-next:nth-child(n), .mcp-auth + .mcp-auth { padding-left: 0; border-left: 0; }
     .mcp-kv-row { grid-template-columns: 1fr; gap: 0.15rem; }
-    .mcp-kv--logos .mcp-kv-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .mcp-dirs { grid-template-columns: 1fr; }
+    .mcp-kv--panel .mcp-kv-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    .mcp-kv-val--copy { flex-wrap: wrap; }
+    .mcp-kv-val--copy code { flex-basis: 100%; white-space: normal; overflow-wrap: anywhere; }
     .mcp-step { padding-left: 2.6rem; }
     .mcp-url-row { flex-wrap: wrap; }
     .mcp-url-row code { flex-basis: 100%; font-size: 0.92rem; white-space: normal; overflow-wrap: anywhere; }

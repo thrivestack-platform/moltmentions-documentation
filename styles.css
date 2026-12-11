@@ -496,7 +496,7 @@ kbd {
     overflow-y: auto;
     padding: 3.1rem 1.5rem 2rem 0.5rem;
 }
-.toc-container h4 { font: 500 0.7rem var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.75rem; }
+.toc-container h3, .toc-container h4 { font: 500 0.7rem var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.75rem; }
 .toc-nav { display: flex; flex-direction: column; }
 .toc-link {
     padding: 0.28rem 0 0.28rem 0.9rem;
@@ -747,7 +747,7 @@ blockquote.note-callout i { color: var(--brand-primary); margin-right: 0.5rem !i
 .site-footer { margin-top: 2rem; border-top: 1px solid var(--border-color); }
 .site-footer__in { max-width: 1720px; margin: 0 auto; padding: 2.75rem 1.5rem 2rem; display: grid; grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr)); gap: 2rem; }
 .site-footer__brand p { font-size: 0.88rem; margin: 0.7rem 0 0; color: var(--text-muted); max-width: 19rem; }
-.site-footer h5 { font: 500 0.7rem var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.85rem; }
+.site-footer h4 { font: 500 0.7rem var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.85rem; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; max-width: none; }
 .site-footer li { margin: 0 0 0.45rem; padding: 0; }
 .site-footer li a { font-size: 0.9rem; color: var(--text-secondary); text-decoration: none; }
