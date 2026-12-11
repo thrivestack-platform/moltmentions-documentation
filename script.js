@@ -215,7 +215,7 @@
 
     function mountFooter() {
         if (document.querySelector('.site-footer')) return;
-        const col = (title, rows) => `<div><h4>${esc(title)}</h4><ul>${rows.map(([t, h]) => `<li><a href="${esc(abs(h))}">${esc(t)}</a></li>`).join('')}</ul></div>`;
+        const col = (title, rows) => `<div><h3>${esc(title)}</h3><ul>${rows.map(([t, h]) => `<li><a href="${esc(abs(h))}">${esc(t)}</a></li>`).join('')}</ul></div>`;
         const footer = document.createElement('footer');
         footer.className = 'site-footer';
         footer.innerHTML = `<div class="site-footer__in">
