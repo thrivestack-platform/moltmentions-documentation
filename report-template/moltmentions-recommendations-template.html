@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAND Recommended Actions Report</title>
+<meta name="theme-color" content="#09090B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: top bar over a side menu and one working pane. Look from the MoltMentions dashboard pattern. */
+:root { --bg:#09090B; --soft:#0F0F12; --card:#131316; --frame:#18181B; --ink:#FAFAFA; --body:#A1A1AA; --muted:#878790; --rule:#26262B;
+  --orange:#F97316; --ofill:#C2410C; --chip:#FB923C; --osoft:rgba(249,115,22,.14); --good:#34D399; --mid:#FBBF24; --bad:#F87171;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; color-scheme:dark }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#FFFFFF; --soft:#F7F7F8; --card:#FFFFFF; --frame:#F4F4F5; --ink:#09090B; --body:#3F3F46; --muted:#5F5F67; --rule:#E4E4E7; --orange:#C2410C; --ofill:#C2410C; --chip:#C2410C; --osoft:rgba(194,65,12,.1); --good:#047857; --mid:#A16207; --bad:#B91C1C; color-scheme:light } }
+:root[data-theme="light"] { --bg:#FFFFFF; --soft:#F7F7F8; --card:#FFFFFF; --frame:#F4F4F5; --ink:#09090B; --body:#3F3F46; --muted:#5F5F67; --rule:#E4E4E7; --orange:#C2410C; --ofill:#C2410C; --chip:#C2410C; --osoft:rgba(194,65,12,.1); --good:#047857; --mid:#A16207; --bad:#B91C1C; color-scheme:light }
+* { box-sizing:border-box } body { background:var(--bg); color:var(--body); font:15px/1.6 var(--sans) }
+h1,h2,h3,h4 { color:var(--ink); font-family:var(--serif); font-weight:500; margin:0; text-wrap:balance } h2 { font-size:28px; line-height:1.2 } h3 { font-size:19px; margin:30px 0 10px }
+a { color:var(--chip) } code,.m { font-family:var(--mono); font-size:12.5px } code { color:var(--ink); overflow-wrap:anywhere }
+.page { max-width:1240px; margin:0 auto; padding-block:0 48px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)) }
+.top { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid var(--rule) }
+.ttl0 { display:flex; flex-direction:column; min-width:0 } .ttl0 span { font:500 11px var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--muted) } .ttl0 b { font:500 24px var(--serif); color:var(--ink) }
+.hdr-r { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; font-size:13px } .hdr-r b { color:var(--ink); font-weight:600 }
+.wm { font:600 15px var(--sans); color:var(--ink) } .wm b { color:var(--orange) }
+.switch { font:inherit; font-size:13px; color:var(--body); background:var(--frame); border:1px solid var(--rule); border-radius:999px; padding:5px 13px; cursor:pointer } .switch:hover { border-color:var(--muted) }
+button:focus-visible,summary:focus-visible,a:focus-visible { outline:2px solid var(--chip); outline-offset:2px }
+.shell { display:grid; grid-template-columns:230px minmax(0,1fr); gap:32px; padding-top:24px }
+.side { display:flex; flex-direction:column; gap:2px; position:sticky; top:16px; align-self:start }
+.side button { display:flex; align-items:center; gap:11px; width:100%; font:500 14px var(--sans); color:var(--body); background:none; border:0; border-left:2px solid transparent; border-radius:0 6px 6px 0; padding:9px 12px; text-align:left; cursor:pointer }
+.side button:hover { background:var(--frame); color:var(--ink) } .side button[aria-selected="true"] { color:var(--ink); background:var(--osoft); border-left-color:var(--orange) }
+.ni svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; display:block } .nl { flex:1; min-width:0 } .side b { font:500 12px var(--mono); color:var(--muted) }
+.pane { min-width:0 } .pane > h2 { margin-bottom:6px } .blurb { margin:0 0 14px; max-width:68ch; color:var(--body) } .muted { color:var(--muted); font-size:13.5px; margin:6px 0 }
+.srcline { margin:0 0 18px; font-size:12.5px; color:var(--muted) } .srcline span { text-transform:uppercase; letter-spacing:.08em; font-size:11px; margin-right:4px }
+.ovs3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px }
+.ov { display:flex; flex-direction:column; gap:4px; text-align:left; font:inherit; color:var(--body); background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:16px 18px; cursor:pointer }
+.ov:hover { border-color:var(--orange) } .ovn { font:500 40px/1 var(--serif); color:var(--ink) } .ovh { font:600 14px var(--sans); color:var(--ink); margin-top:6px } .ovl,.ovs { font-size:13px; color:var(--muted) }
+.bar { display:flex; height:6px; border-radius:3px; overflow:hidden; background:var(--rule); margin:8px 0 2px } .bar i { display:block } .bar .p { background:var(--good) } .bar .w { background:var(--mid) } .bar .f { background:var(--bad) }
+.first { list-style:none; margin:0; padding:0; border:1px solid var(--rule); border-radius:10px } .first li { display:flex; align-items:baseline; gap:12px; padding:11px 16px; border-top:1px solid var(--rule) } .first li:first-child { border-top:0 } .first .ttl { flex:1; min-width:0; color:var(--ink) } .area { color:var(--muted); font-size:12.5px }
+.kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px } .kv div { background:var(--soft); border:1px solid var(--rule); border-radius:8px; padding:12px 14px } .kv span { display:block; font-size:12px; color:var(--muted) } .kv b { font:500 26px var(--serif); color:var(--ink) }
+.items { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:8px } .item summary { display:flex; align-items:flex-start; gap:12px; padding:13px 14px; cursor:pointer; list-style:none } .item summary::-webkit-details-marker { display:none }
+.item summary::after { content:"+"; margin-left:auto; padding-left:10px; color:var(--muted); font:400 18px/1 var(--mono) } .item details[open] > summary::after { content:"\2212" } .item .st { margin-left:8px }
+.item summary:hover { background:var(--frame) } .ttl { color:var(--ink); font-weight:500; flex:1; min-width:0 }
+.tag { flex:none; font:600 11px/1 var(--sans); letter-spacing:.07em; padding:5px 8px; border-radius:3px; margin-top:2px } .tag.high { background:var(--ofill); color:#fff } .tag.med { border:1px solid var(--muted); color:var(--muted) } .tag.low { border:1px solid var(--rule); color:var(--muted) }
+.st { flex:none; font:600 11px/1 var(--sans); letter-spacing:.06em; padding:5px 8px; border-radius:3px; margin-top:2px; border:1px solid var(--muted); color:var(--muted) } .st.fail { border-color:var(--bad); color:var(--bad) } .st.warn { border-color:var(--mid); color:var(--mid) } .st.pass { border-color:var(--rule); color:var(--muted) }
+.body { padding:4px 16px 18px; border-top:1px solid var(--rule) } .blk { margin-top:16px } .blk h4 { font:600 11px var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px } .blk p { margin:6px 0 }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px 18px; margin:6px 0 0 } .f { min-width:0 } .f dt { font-size:12px; color:var(--muted) } .f dd { margin:0; color:var(--ink); overflow-wrap:anywhere }
+.chip { display:inline-block; font:12px var(--mono); border:1px solid var(--rule); border-radius:999px; padding:2px 9px; margin:2px 4px 2px 0; color:var(--ink) } .who span { color:var(--muted); font-size:12.5px; margin-right:6px }
+blockquote { margin:6px 0; padding:2px 0 2px 14px; border-left:2px solid var(--orange); color:var(--ink) }
+.code { margin:6px 0 0; padding:10px 12px; background:var(--soft); border:1px solid var(--rule); border-radius:5px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:12.5px/1.55 var(--mono); color:var(--ink) }
+.next { border:1px dashed var(--rule); border-radius:10px; padding:14px 16px; margin:8px 0 } .next-h { margin:0 0 4px; font:600 12px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--orange) } .next p { margin:4px 0 } .next .blk { margin-top:8px }
+.agent { position:relative } .agent .copy { position:absolute; top:12px; right:8px; font:inherit; font-size:12px; color:var(--body); background:var(--frame); border:1px solid var(--rule); border-radius:999px; padding:3px 12px; cursor:pointer } .agent pre { padding-right:70px }
+.outl { margin:6px 0 0; padding-left:20px } .outl li { margin:4px 0 }
+.okl { margin-top:14px; border-top:1px dashed var(--rule); padding-top:10px } .okl summary { cursor:pointer; color:var(--muted); font-size:13px } .okl ul { list-style:none; margin:8px 0 0; padding:0; display:grid; gap:4px; font-size:13px } .okl .st { margin:0 8px 0 0; padding:3px 6px; font-size:11px }
+.seg { display:inline-flex; gap:4px; background:var(--frame); border:1px solid var(--rule); border-radius:999px; padding:3px; margin:6px 0 10px } .seg button { font:500 13px var(--sans); color:var(--body); background:none; border:0; border-radius:999px; padding:6px 16px; cursor:pointer } .seg button b { font:500 12px var(--mono); margin-left:4px; color:var(--muted) }
+.seg button[aria-selected="true"] { background:var(--ofill); color:#fff } .seg button[aria-selected="true"] b { color:#fff }
+.pa-top { display:grid; gap:16px; margin-bottom:18px } .scores { display:flex; gap:14px; flex-wrap:wrap } .score { background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:14px 18px; min-width:170px } .sv { font:500 40px/1 var(--serif); color:var(--ink) } .sv small { font:400 14px var(--sans); color:var(--muted); margin-left:2px } .sl { font-weight:600; color:var(--ink); margin-top:6px } .sn { font-size:12.5px; color:var(--muted) }
+table { border-collapse:collapse; width:100% } th { text-align:left; font:600 11px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted) } th,td { padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; font-size:13.5px } .pl { display:block; font-size:12px; color:var(--muted) }
+.pages,.tw { overflow-x:auto } .ep td:nth-child(2) { white-space:nowrap } .ep code { font-size:12px } .m { color:var(--chip); font-weight:600 }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font-size:12.5px; color:var(--muted) }
+@media (max-width:820px) { .shell { grid-template-columns:minmax(0,1fr); gap:16px } .side { position:static; flex-direction:row; overflow-x:auto; border-bottom:1px solid var(--rule); gap:4px } .side button { width:auto; flex:none; border-left:0; border-bottom:2px solid transparent; border-radius:6px 6px 0 0; white-space:nowrap } .side button[aria-selected="true"] { border-bottom-color:var(--orange) } .nl { flex:none } h2 { font-size:24px } .ep td:nth-child(2) { white-space:normal } }
+@media (prefers-reduced-motion:no-preference) { .ov,.item summary,.side button { transition:background .15s, border-color .15s } }
+
+:root { --s1:#475569; --s2:#6D28D9; --s3:#0369A1; --s4:#047857; --s5:#B45309 }
+body { background:var(--frame) }
+.page { max-width:1320px }
+.cover { position:relative; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px 32px; padding:34px 4px 26px }
+.dot { background-image:radial-gradient(circle, var(--rule) 1px, transparent 1.4px); background-size:14px 14px }
+.cov-h { font:500 clamp(30px,4.6vw,54px)/1.08 var(--serif); color:var(--ink); display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; margin:0 }
+.logo { display:inline-grid; place-items:center; width:.9em; height:.9em; border-radius:.2em; background:var(--ofill); color:#fff; font:600 .62em var(--sans) }
+.hdr-r { display:flex; flex-direction:column; align-items:flex-end; gap:8px; font-size:13px; text-align:right }
+.hdr-m { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; justify-content:flex-end } .hdr-m b { color:var(--ink); font-family:var(--mono); font-weight:500 }
+.switch { display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:var(--card); border:1px solid var(--rule); cursor:pointer; font-size:13px } .switch span { width:26px; height:22px; display:grid; place-items:center; border-radius:999px; color:var(--muted) } .switch span.on { background:var(--frame); color:var(--ink) }
+.built { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:baseline; gap:4px 8px } .kick { font:12px var(--mono); color:var(--muted); letter-spacing:.04em } .wm { font:600 17px var(--sans); color:var(--ink) } .wm b { color:var(--orange); font-weight:600 }
+.tagline { flex-basis:100%; font-size:12.5px; color:var(--body) } .tagline i { color:var(--orange); font-family:var(--serif) }
+.shell { grid-template-columns:auto minmax(0,1fr); gap:20px; padding-top:6px; align-items:start }
+.rail { position:sticky; top:12px; display:flex; flex-direction:column; gap:10px; width:240px; transition:width .2s } .shell[data-collapsed="true"] .rail { width:68px }
+.navtog { align-self:flex-end; width:36px; height:36px; border-radius:50%; background:var(--card); border:1px solid var(--rule); color:var(--ink); font-size:18px; line-height:1; cursor:pointer } .navtog:hover { border-color:var(--orange) }
+.shell[data-collapsed="true"] .navtog { align-self:center; transform:rotate(180deg) }
+.side { position:static; background:var(--card); border:1px solid var(--rule); border-radius:18px; padding:10px; gap:4px }
+.side button { border-radius:12px; border-left:0; padding:11px 12px }
+.side button[aria-selected="true"] { background:var(--osoft); color:var(--orange); border-left:0 } .side button[aria-selected="true"] b { color:var(--orange) }
+.shell[data-collapsed="true"] .nl, .shell[data-collapsed="true"] .side b { display:none } .shell[data-collapsed="true"] .side button { justify-content:center; padding:11px 0 }
+main { background:var(--bg); border:1px solid var(--rule); border-radius:22px; padding:28px 32px 24px; min-width:0 }
+.pane > h2 { font-size:34px; margin-bottom:4px }
+.flow-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; margin:26px 0 10px } .flow-head h3 { margin:0 }
+.stepper { display:flex; border-radius:12px } .stp { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; font:inherit; color:#fff; background:var(--c); border:0; padding:15px 22px 15px 30px; cursor:pointer;
+  clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); margin-left:-13px }
+.stp:first-child { margin-left:0; padding-left:20px; clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); border-radius:12px 0 0 12px }
+.stp:last-child { clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%) }
+.stp:hover { filter:brightness(1.12) } .stp:focus-visible { outline:2px solid var(--ink); outline-offset:-4px }
+.sn1 { font:600 17px var(--serif) } .sn1 i { font:500 15px var(--sans); font-style:normal; opacity:.75; margin-right:4px } .sn2 { font-size:14px; opacity:.9 }
+.stcap { display:grid; grid-template-columns:3fr 2fr; gap:0; margin-top:8px; font:600 11px var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--muted) } .stcap span { border-top:2px solid var(--rule); padding-top:6px } .stcap .c2 { margin-left:10px }
+.bar-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin:6px 0 12px } .bar-row .bar { width:220px; margin:0 }
+.cost th.r,.cost td.r { text-align:right } .cost .pre { color:var(--muted) } .cost .rest { color:var(--ink) } .cost td { padding:14px 12px }
+.cbar { width:176px; height:6px; border-radius:3px; background:var(--rule); margin:0 0 6px auto } .cbar i { display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#9A3412,var(--orange)) }
+.cost .total td { color:var(--orange); font-weight:600; border-bottom:0 }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:6px 20px 18px; margin-top:24px } .card h3 { margin-top:14px }
+.lgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px 22px } .lgrid span { display:block; font-size:12px; color:var(--muted) } .lgrid b { color:var(--ink); font-weight:500 }
+.pg-hero { border:1px solid var(--rule); border-radius:16px; padding:34px 28px; background-color:var(--card); display:flex; flex-direction:column; align-items:flex-start; gap:14px }
+.eyebrow { margin:0; font:12px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--orange) } .pg-hero .cov-h { font-size:clamp(26px,3.6vw,42px); display:block }
+.pg-btn { display:inline-block; text-decoration:none; background:var(--ofill); color:#fff; font-weight:600; border-radius:999px; padding:11px 22px } .pg-btn:hover { filter:brightness(1.12) } .pg-btn-sm { padding:8px 18px; font-size:14px }
+.pg-steps { display:flex; flex-wrap:wrap; gap:8px } .pg-step { font:500 14px var(--sans); color:var(--body); background:var(--frame); border:1px solid var(--rule); border-radius:999px; padding:7px 15px; cursor:pointer } .pg-step[aria-pressed="true"] { background:var(--osoft); border-color:var(--orange); color:var(--orange) }
+.pg-win { margin-top:20px; border:1px solid var(--rule); border-radius:14px; overflow:hidden; background:var(--card) }
+.pg-chrome { display:flex; align-items:center; gap:7px; padding:10px 14px; border-bottom:1px solid var(--rule); background:var(--frame) } .pg-dot { width:10px; height:10px; border-radius:50%; background:var(--rule) } .pg-url { margin-left:10px; font:12px var(--mono); color:var(--muted) }
+.pg-body { padding:22px 24px } .pg-bubble { margin-left:auto; max-width:min(560px,92%); background:var(--frame); border:1px solid var(--rule); border-radius:16px; padding:11px 16px; color:var(--ink) }
+.pg-tool { margin:16px 0 4px; font:13px var(--mono); color:var(--good) } .pg-ans { margin:0; max-width:70ch; color:var(--ink) }
+.pg-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:16px } .pg-card { background:var(--soft); border:1px solid var(--rule); border-radius:10px; padding:12px 14px } .pg-card b { display:block; font:500 28px var(--serif); color:var(--ink) } .pg-card .hint { font-size:12px; color:var(--muted) }
+.pg-reply { margin-top:22px; border:1px solid var(--rule); border-radius:12px; padding:12px 16px; color:var(--muted) }
+.pg-cta { margin-top:26px; padding:24px; border:1px solid var(--rule); border-radius:14px; display:flex; flex-direction:column; align-items:flex-start; gap:6px } .pg-cta h3 { margin:0 }
+@media (max-width:820px) { .shell { grid-template-columns:minmax(0,1fr) } .rail,.shell[data-collapsed="true"] .rail { position:static; width:auto } .navtog { display:none } .side { flex-direction:row; border-radius:14px } .shell[data-collapsed="true"] .nl { display:inline }
+  main { padding:20px 16px } .stepper { flex-direction:column } .stp,.stp:first-child,.stp:last-child { clip-path:none; margin:0 0 4px; padding:12px 16px; border-radius:10px } .stcap { grid-template-columns:1fr; gap:4px } .stcap .c2 { margin-left:0 } .hdr-r { align-items:flex-start; text-align:left } .hdr-m,.built { justify-content:flex-start } }
+
+/* brand tokens from the MoltMentions guidelines: dark default, light pure white */
+:root { --faint:#52525B; --eyebrow:#FDBA74; --tag:#EA580C; --shadow:none; --good:#34D399 }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --faint:#A1A1AA; --eyebrow:#C2410C; --shadow:0 1px 3px rgba(9,9,11,.05); --soft:#F7F7F8; --frame:#F7F7F8; --good:#047857 } }
+:root[data-theme="light"] { --faint:#A1A1AA; --eyebrow:#C2410C; --shadow:0 1px 3px rgba(9,9,11,.05); --soft:#F7F7F8; --frame:#F7F7F8; --good:#047857 }
+:root:not([data-theme="light"]) { --frame:#18181B }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]):not([data-theme="light"]) { --frame:#F7F7F8 } }
+body { background:var(--soft) }
+h1,h2,h3,h4 { letter-spacing:-.025em; line-height:1.1 } .cov-h { line-height:1.1 }
+th,.blk h4,.srcline span,.stcap,.eyebrow,.kick { text-transform:none }
+th { font:600 12px var(--mono); letter-spacing:.02em } .blk h4 { font:600 12px var(--mono); letter-spacing:.02em } .srcline span { font:600 12px var(--mono); letter-spacing:.02em }
+.stcap { font:600 12px var(--mono); letter-spacing:.02em } .eyebrow { color:var(--eyebrow); letter-spacing:.02em; font-weight:500 }
+.tag,.st { text-transform:lowercase } .tag::first-letter,.st::first-letter { text-transform:uppercase }
+.tag.high { background:var(--tag); color:#fff }
+.st.pass { border-color:var(--good); color:var(--good) }
+.chip { font:600 12px var(--mono) }
+.card,.ov,.item,.score,.pg-card,.kv div,.pg-win,.pg-hero,.pg-cta,.side,main { box-shadow:var(--shadow) }
+.pg-hero,.pg-cta,.card,.score,.pg-win,.side,main { border-radius:18px }
+.code { background:#0F0F12; color:#FAFAFA; border-color:#26262B }
+.pg-bubble { background:var(--osoft); border:0; color:var(--ink) }
+.pg-step { font:600 12px var(--mono); background:var(--osoft); border:0; color:var(--chip) } .pg-step[aria-pressed="true"] { background:var(--tag); color:#fff }
+.pg-hero .cov-h { font-size:clamp(28px,3.8vw,47px) }
+.wm { font:600 24px/1 var(--sans); letter-spacing:0 } .from { font:400 12px var(--sans); color:var(--muted); text-align:right; margin-top:-2px }
+.lock { display:flex; flex-direction:column; align-items:flex-end; gap:2px }
+.tagline { font:500 15px/1.3 var(--serif); color:var(--ink); margin-top:14px; letter-spacing:-.01em }
+.ins { position:relative; display:inline-block; width:0; height:1em; vertical-align:baseline } .ins .bw { position:absolute; left:.1em; bottom:.95em; transform:translateX(-50%) rotate(-9deg); white-space:nowrap; font:italic 500 .9em var(--serif); color:var(--orange) }
+.ins .cr { position:absolute; left:.1em; bottom:.55em; transform:translateX(-50%) rotate(-9deg); font:italic 500 .8em var(--serif); color:var(--orange); line-height:1 }
+.illus { display:inline-block; vertical-align:middle; margin-left:10px; font:600 12px var(--mono); color:var(--chip); background:var(--osoft); border-radius:999px; padding:3px 11px }
+.cov-h { gap:0 .3em }
+
+.grp { font:600 12px var(--mono); letter-spacing:.02em; color:var(--muted); padding:16px 12px 4px; cursor:default; user-select:none }
+.side button.sub { padding:9px 12px 9px 40px; font-weight:400 } .side button.sub[aria-selected="true"] { font-weight:500 }
+.shell[data-collapsed="true"] .grp { font-size:0; padding:0; margin:6px 14px; border-top:1px solid var(--rule); height:0 }
+.shell[data-collapsed="true"] .side button.sub { padding:9px 0 } .shell[data-collapsed="true"] .side button.sub b { display:inline }
+.shell[data-collapsed="true"] .side button.sub .nl { display:none }
+@media (max-width:820px) { .grp { display:none } .side button.sub { padding:11px 12px } }
+
+body { font:14px/1.55 var(--sans); font-variant-numeric:tabular-nums }
+h1,h2,h3 { line-height:1.15 } h2 { font-size:22px } .pane > h2 { font-size:28px; margin-bottom:4px } h3 { font-size:16px }
+.blurb { font-size:14px } .muted { font-size:13px } .item .ttl { font-size:14px }
+.eyebrow,.kick { font:500 11.5px var(--mono); color:var(--muted); letter-spacing:.02em } th { font:500 11px var(--mono); letter-spacing:.04em }
+.topbar { position:relative; isolation:isolate; border-radius:14px; display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px 24px; padding:20px 8px 18px }
+.topbar::before,.cover2::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background-image:radial-gradient(rgba(250,250,250,.28) .9px, transparent 1.3px); background-size:12px 12px; background-position:center top }
+.topbar::before { -webkit-mask-image:radial-gradient(75% 110% at 50% 40%, transparent 20%, #000 80%); mask-image:radial-gradient(75% 110% at 50% 40%, transparent 20%, #000 80%) }
+.cover2::before { -webkit-mask-image:radial-gradient(75% 70% at 30% 40%, transparent 20%, #000 75%); mask-image:radial-gradient(75% 70% at 30% 40%, transparent 20%, #000 75%) }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .topbar::before, :root:not([data-theme="dark"]) .cover2::before { background-image:radial-gradient(rgba(9,9,11,.24) .8px, transparent 1.2px) } }
+:root[data-theme="light"] .topbar::before, :root[data-theme="light"] .cover2::before { background-image:radial-gradient(rgba(9,9,11,.24) .8px, transparent 1.2px) }
+.ttlh { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font:500 30px/1.15 var(--serif); letter-spacing:-.025em; color:var(--ink); padding:4px 8px 0; margin:0 }
+.brandlogo { width:30px; height:30px; display:inline-block; vertical-align:middle; background:none; border:0; border-radius:0; box-shadow:none }
+.hdr-r2 { display:flex; flex-direction:column; align-items:flex-end; gap:6px; text-align:right }
+.meta { display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:flex-end; color:var(--body); font-size:13px } .meta b { font:600 13px var(--mono); color:var(--ink) }
+.built { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:baseline; gap:2px 4px } .wordmark { font:600 15px var(--sans); color:var(--ink) } .wordmark b { color:var(--orange); font-weight:600 }
+.tagline2 { flex-basis:100%; text-align:right; font:400 11px/1.35 var(--sans); color:var(--body) } .best2 { font:italic 400 1.05em var(--serif); color:var(--orange) }
+.cover2 { position:relative; isolation:isolate; border:1px solid var(--rule); border-radius:16px; padding:28px 26px; background:var(--bg); overflow:hidden; display:flex; flex-direction:column; gap:12px }
+.cover2 .cov-h { font:500 40px/1.1 var(--serif); letter-spacing:-.025em; color:var(--ink); margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:0 12px } .cover2 .brandlogo { width:36px; height:36px }
+.cov-p { max-width:68ch; color:var(--body); margin:0 }
+.pane-head { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 28px; align-items:start; margin-bottom:6px } .pane-head .srcline { margin-bottom:6px }
+.pane-head h2 { font-size:36px; margin-bottom:6px } .pane-head .bar-row { margin:12px 0 0 }
+.scorebox { display:flex; align-items:center; gap:20px; min-width:320px; background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:16px 24px; box-shadow:var(--shadow) }
+.scorebox .sv { font:500 46px/1 var(--serif); color:var(--ink) } .scorebox .sv small { font:400 14px var(--sans); color:var(--muted); margin-left:2px } .scorebox .sb { flex:1; min-width:0 } .scorebox .sl { font-weight:600; color:var(--ink) } .scorebox .sn { font-size:12.5px; color:var(--muted) }
+.sbar { display:block; height:6px; border-radius:3px; background:var(--rule); margin-top:8px; overflow:hidden } .sbar i { display:block; height:100% }
+@media (max-width:820px) { .pane-head { grid-template-columns:minmax(0,1fr) } .scorebox { min-width:0 } }
+.rail,.shell[data-collapsed="false"] .rail { width:216px } .shell[data-collapsed="true"] .rail { width:64px }
+@media (max-width:820px) { .rail,.shell[data-collapsed] .rail { width:auto; min-width:0 } .side { max-width:100% } }
+@media (max-width:820px) { .rail,.shell[data-collapsed] .rail { width:auto; min-width:0 } .side { align-self:stretch; max-width:100% } }
+.gb { display:flex; flex-direction:column; gap:2px; margin:0 0 4px 14px; padding-left:2px; border-left:1px solid var(--rule) }
+.shell[data-collapsed="true"] .gb { margin-left:0; padding-left:0; border-left:0 }
+.side button { font:500 14px var(--sans) } .side button.sub,.side button.sub[aria-selected="true"] { padding:11px 12px; font-weight:500 }
+.shell[data-collapsed="true"] .side button.sub b { display:none } .shell[data-collapsed="true"] .side button.sub { padding:11px 0 }
+@media (min-width:821px) { .stp:last-child { clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%, 16px 50%); border-radius:0 12px 12px 0; padding-right:20px } }
+@media (max-width:820px) { .gb { display:contents } .topbar { flex-direction:column } .hdr-r2 { align-items:flex-start; text-align:left } .meta,.built { justify-content:flex-start } .tagline2 { text-align:left } .ttlh { font-size:26px } .cover2 .cov-h { font-size:30px } }
+
+.tag.crit{background:#B91C1C;color:#fff;border:0}.tag.high{background:#C2410C;color:#fff;border:0}
+.tag.med{background:rgba(217,119,6,.16);color:var(--mid);border:1px solid var(--mid)}
+.tag.low{background:rgba(71,85,105,.14);color:var(--body);border:1px solid var(--muted)}
+.wf{display:block}.wf-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-bottom:14px;font:600 12px var(--sans);color:var(--muted)}.wk{display:inline-flex;align-items:center;gap:7px}
+.wk3{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wf{margin-top:6px;padding-top:16px;border-top:1px solid var(--rule)}
+.wf-i{flex:none;width:17px;height:17px;border-radius:50%;margin-top:1px;display:inline-grid;place-items:center;font:700 10px/1 var(--sans);font-style:normal;position:relative;z-index:1}
+.wfs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.wfs li{position:relative;display:flex;flex-direction:column;gap:8px;padding-right:14px;color:var(--ink);font-size:13.5px;line-height:1.4}
+.wfs li::after{content:"";position:absolute;top:8px;left:25px;right:6px;height:2px;background:var(--rule)}
+.wfs li.done::after{background:var(--good)}.wfs li:last-child::after{display:none}
+.wfs .wf-i{width:18px;height:18px;margin:0}.wfs .done .wf-i{background:var(--good);color:#fff}.wfs .todo{color:var(--body)}.wfs .todo .wf-i{border:1.5px solid var(--muted);background:var(--bg)}
+@media(max-width:820px){.wfs{grid-template-columns:1fr!important;gap:0}.wfs li{flex-direction:row;padding:6px 0}.wfs li::after{top:26px;bottom:-6px;left:8px;right:auto;width:2px;height:auto}.wf-keys{grid-template-columns:1fr;gap:8px}}
+.cpx{display:grid;column-gap:0;margin-top:0}
+.cpx-con{grid-column:1/-1;display:grid;height:34px;position:relative}
+.cpx-con i{justify-self:center;width:2px;height:18px;background:var(--rule);border-radius:2px}
+.cpx-con .join{grid-row:2;height:3px;margin:0 10%;background:var(--rule);align-self:start;position:relative;top:-16px}
+.cpx-con .join::after{content:"";position:absolute;left:50%;top:3px;height:13px;margin-left:-1px;width:2px;background:var(--rule)}
+.cpx-g{padding:0 6px;display:flex;flex-direction:column;gap:8px}
+.cpx-c{flex:1;padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.cpx-sub{flex:none}
+.cpx-c strong{display:block;color:var(--ink);font-weight:600;font-size:14.5px;line-height:1.35}.cpx-c span{display:block;margin-top:4px;font-size:13.5px;line-height:1.45}
+@media(max-width:820px){.cpx{display:flex!important;flex-direction:column;gap:10px;margin-top:12px}.cpx-con{display:none!important}.cpx-g{padding:0}}
+.who2{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font:normal 13px/1.4 var(--sans);color:var(--ink)}.who2 b{display:block;font:500 11.5px var(--mono);color:var(--muted);margin-bottom:6px}
+.who2 .lbl{display:inline-block;text-decoration:none;margin:0 6px 6px 0;padding:3px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--frame);color:var(--ink);font:500 12px/1.4 var(--sans)}
+.pg-why{margin:0 0 16px;font-size:14px;color:var(--body)}.pg-why b{font:500 11.5px var(--mono);color:var(--muted);margin-right:8px}
+.pg-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--rule)}.pg-act .pg-btn{border:0;font-family:inherit;cursor:pointer}.pg-ln{color:var(--chip);font-weight:600;text-decoration:none}.pg-ln:hover{text-decoration:underline}
+.wf-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:16px}
+.wf-ctas .wf-cta{display:block;text-align:center;margin:0 14px 0 0;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.5;text-decoration:none;color:var(--chip);border:1px solid var(--chip);background:transparent}
+.wf-ctas .wf-cta:hover{background:var(--osoft)}.wf-ctas .wf-cta-b{margin-right:0;background:var(--ofill);border-color:var(--ofill);color:#fff}.wf-ctas .wf-cta-b:hover{filter:brightness(1.12);background:var(--ofill)}
+@media(max-width:820px){.wf-ctas{grid-template-columns:1fr;gap:8px}.wf-ctas .wf-cta{margin:0}}
+.sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.sortbar button,th.sortable{font:inherit;cursor:pointer}
+.sortbar button{color:var(--body);background:var(--frame);border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.sortbar button[aria-pressed="true"]{border-color:var(--chip);color:var(--ink)}
+th.sortable{user-select:none}th.sortable::after{content:" \2195";color:var(--muted)}th.sortable[data-dir="1"]::after{content:" \2191";color:var(--ink)}th.sortable[data-dir="-1"]::after{content:" \2193";color:var(--ink)}
+.lockrow{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;color:var(--muted)}
+.pg-hero{align-items:center;text-align:center;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:none}.pg-hero .cov-h{text-align:center}.pg-steps{justify-content:center}
+.pg-win{margin-top:0;border-top:0;border-radius:0 0 18px 18px;box-shadow:none}
+.pg-unit{border:1px solid var(--rule);border-radius:18px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;padding-bottom:28px}
+.pg-unit .pg-hero{border:0;border-radius:0;box-shadow:none;background-color:transparent}
+.pg-unit .pg-win{width:min(92%,980px);margin:0 auto;border:1px solid var(--rule);border-radius:14px}
+
+/* technical list: aligned priority and status badges, neutral role badge, Fix with AI menu, code copy button */
+.item summary .tag,.lockrow .tag{min-width:54px;text-align:center;font-size:10px;letter-spacing:.04em;padding:3px 6px;margin-top:3px}
+.item summary .st,.lockrow .st{min-width:42px;text-align:center;font-size:10px;letter-spacing:.04em;padding:3px 6px;margin-top:3px}
+.rolechip{flex:none;margin-top:2px;font:500 11px/1 var(--mono);letter-spacing:.01em;padding:4px 9px;border-radius:999px;background:var(--frame);border:1px solid var(--rule);color:var(--body);white-space:nowrap}
+.fixrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:14px 0 0}
+.fixon{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--body);overflow-wrap:anywhere}.fixon h4{margin:0;font:600 12px var(--mono);letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.fixwrap{position:relative;margin-left:auto}
+.fixbtn{display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--sans);color:#fff;background:var(--ofill);border:0;border-radius:999px;padding:6px 12px 6px 14px;cursor:pointer}
+.fixbtn:hover{filter:brightness(1.12)}.fixbtn i{font-style:normal;font-size:10px}
+.fixmenu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:176px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fixwrap.on .fixmenu{display:block}
+.fixmenu a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font:500 13px var(--sans)}.fixmenu a:hover{background:var(--frame)}
+.fixbtn:focus-visible,.fixmenu a:focus-visible{outline:2px solid var(--chip);outline-offset:2px}
+.blk h4.sc{margin-top:14px}
+/* small neutral bar before each section title (grey follows the light and dark theme) */
+.tech .blk h4,.tech .fixon h4{border-left:2px solid var(--muted);padding-left:8px;line-height:1.25}
+/* body text lines up with the title text: bar 2px + gap 8px */
+.tech .blk>:not(h4):not(summary):not(.handrow),.tech .detc>:not(summary){margin-left:10px}
+.codewrap .copy{top:8px;background:#1E1E22;color:#D4D4D8;border-color:#33333A}.codewrap .copy:hover{color:#fff}
+.fixtoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.fixtoast.on{opacity:1}
+@media (max-width:600px){.item summary{flex-wrap:wrap}.item summary .ttl{flex:1 1 150px}.rolechip{order:5;margin-left:74px}}
+
+/* content items: cited pages, other cited sites, Create with AI, collapsed details */
+.lg{width:16px;height:16px;flex:none;object-fit:contain}
+.tech .blk .evl{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.pg,.cl{list-style:none;margin:6px 0 0;padding:0;max-width:680px}
+.pg li,.cl li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--ink);min-width:0}
+.pg li:last-child,.cl li:last-child{border-bottom:0}
+.pg a{display:flex;align-items:center;gap:10px;min-width:0;width:100%;color:var(--ink);text-decoration:none}.pg a:hover .pt{text-decoration:underline}
+.pt{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd{color:var(--muted);font:12px var(--mono);white-space:nowrap;max-width:38%;overflow:hidden;text-overflow:ellipsis}
+.cl .n{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.tg{flex:none;font:500 11px/1 var(--mono);color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+.cl li .tg{margin-left:2px}
+.more>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:8px 0}
+.srcc{display:flex;align-items:center;gap:10px;margin-top:6px;max-width:680px;border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.srcc .si{min-width:0;flex:1}.srcc .sh{font-size:13px;font-weight:500;color:var(--ink)}.srcc .sp{font:11.5px var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srcc a{font-size:12.5px;font-weight:500;color:var(--orange);text-decoration:none;white-space:nowrap}.srcc a:hover{text-decoration:underline}
+.handrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}.handrow h4{margin:0}
+.fixwrap.l{margin-left:0}.fixwrap.l .fixmenu{left:0;right:auto}
+.handbox pre.code{max-height:240px;overflow:auto}
+.detc{margin-top:16px}.tech .detc>summary{cursor:pointer;list-style:none;font:600 12px var(--mono);letter-spacing:.02em;color:var(--muted);border-left:2px solid var(--muted);padding-left:8px;line-height:1.25}
+.tech .cbk>summary{cursor:pointer;list-style:none;font:600 12px var(--mono);letter-spacing:.02em;color:var(--muted);border-left:2px solid var(--muted);padding-left:8px;line-height:1.25;margin-bottom:6px}
+.detc>summary::-webkit-details-marker,.cbk>summary::-webkit-details-marker{display:none}.detc>summary::after,.cbk>summary::after{content:" +"}.detc[open]>summary::after,.cbk[open]>summary::after{content:" \2212"}
+@media (max-width:600px){.pd{display:none}}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="topbar" id="top"></header>
+<div class="shell" data-collapsed="false"><div class="rail"><button type="button" class="navtog" id="navtog" aria-expanded="true" aria-controls="side-nav" aria-label="Collapse menu">&lsaquo;</button>
+<nav class="side" id="side-nav" role="tablist" aria-orientation="vertical" aria-label="Pages"></nav></div>
+<main id="main"><noscript>This report needs script to draw its pages. Turn script on and reload.</noscript></main></div>
+</div>
+<script>
+(function(){
+/*==== REPORT DATA START: replace everything between START and END, and nothing else ====*/
+// How each field is filled. Every value comes from a MoltMentions tool result, except the fields marked SUGGESTED,
+// which your assistant writes itself and the page labels as suggestions. Write every text value as a quoted string
+// with each < written as \u003c and each \ as \\, so nothing in a tool result can end this script early.
+// BRAND   {name, domain}: from get_brand_preferences or the audit. The domain is the one the tools take.
+// LOGO    the brand's logo as 'data:image/png;base64,...' from get_brand_logos. Leave '' when it has none.
+// DATE    the audit date as text, from get_audit (completed_at).
+// AUDIT   {status, finished, pages, scores}. status and finished come from get_audit, pages says what was audited
+//         (for example '1 (homepage)'), scores is [[label, value, note]] read from get_audit (its score summary). For a page audit or
+//         Crawl Insights alone, pages is the page address and scores holds the score, the passed, warned and failed counts and the
+//         tech stack, as the tool returned them (never counted by hand). Leave [] when none.
+// CHECKS  one object per check of get_audit_recommendations, get_crawl_insights or get_page_audit (all three return checks in
+//         the same shape; use the ones you ran), in the order the tools return them:
+//         {g: 'crawl' | 'entity' | 'seo', t: check_name, p: priority, s: status (PASS, WARN or FAIL), what: what_this_checks,
+//          why: why_fix_it, code: fix_code, url: fix_url, pu: page_url, pl: page_label, lock: true when locked,
+//          own: owner, the tool's own value for who should fix it (for example 'Web Developer'; never invent one, leave it empty when the tool gave none), where: SUGGESTED where in the site to change it}
+//         g is 'entity' when phase_id is entity, 'seo' when phase_id is content, 'crawl' for a site-wide crawl check (every check
+//         of get_crawl_insights). A page audit alone has no 'crawl' checks, so the Crawl page stays hidden.
+//         The Crawl page and its menu item show only when at least one check has g 'crawl'.
+// RECS    one object per item of list_content_recommendations, in the order the tool returns them:
+//         {k: 'owned' when channel_type is onsite, 'earned' when it is earned, t: title, topic, p: priority, pr: priority_reason,
+//          ch: channel, role, ct: content_type, ev: evidence_type, pid: prompt_id,
+//          our: our_citations, tot: total_citations, win: competitors_winning as a list of domains, why: rationale,
+//          stype: source_type, su: source_url (earned only), lock: true when locked,
+//          ol: outline for an owned item {tpl: template name, struct: [bullet, ...], schema: 'JSON-LD types'}: you write it from the
+//          brief create_outline_briefs returned for that item (schema from its schema_types); the page labels it a suggested outline}
+// CITES   cited pages per owned recommendation, keyed by its prompt_id: {pid: [[title, domain, url], ...]}, at most 5 each, from
+//         get_prompt_answers (the citations of its answers). Leave {} when you did not read them: the block is then hidden.
+// TOPSRC  the most-cited sites of the run, from get_cited_domains: [[domain, citations, type]], at most 8. type is 'Competitor' for a rival.
+// LG      logos by domain, from get_brand_logos, only for the domains the page shows (the top 5 of each list): {domain: 'data:image/png;base64,...'}
+// WHO     who fixes what, in the overview: {audit: [roles], owned: [roles], earned: [roles]}. Change only if the report calls for it.
+// INTRO   optional one sentence under the overview title. Leave '' for the standard sentence.
+// WF      the progress list of the overview, only steps that really happened or are still to do: [[text, true when done]]
+// WFCTA   up to two links under the progress list: [[label, page key, playground step number or 0]]
+// PLAY    the playground steps: [{tab: 'Answers', why, ask, ans, cards: [[label, value, hint]]}]. ans and cards use only tool results.
+// PLAYURL the playground link. The server fills it (dev or prod): leave it as it is. Set '' to hide it.
+// SPEND   {rows: [[kind, label, amount]], total, note, illustrative, facts: [[label, value]]} from the amounts the tools
+//         returned (get_cost_estimate, get_usage, get_wallet_ledger). illustrative is true when they are list prices.
+var BRAND={name:'',domain:''};
+var LOGO='';
+var DATE='';
+var AUDIT={status:'',finished:'',pages:'',scores:[]};
+var CHECKS=[];
+var RECS=[];
+var WHO={audit:['Web developers','Engineering','SEO','Content managers'],owned:['Web developers','Content managers','SEO'],earned:['PR','Media','Communications']};
+var INTRO='';
+var WF=[];
+var WFCTA=[];
+var PLAY=[];
+var PLAYURL='{{PLAYGROUND_URL}}';
+var SPEND={rows:[],total:'',note:'',illustrative:false,facts:[]};
+var CITES={};
+var TOPSRC=[];
+var LG={};
+/*==== REPORT DATA END ====*/
+
+/*==== DRAW: every value is escaped before it reaches the page ====*/
+function arr(x){return Array.isArray(x)?x:[]}
+function str(x){return x==null?'':String(x)}
+function e(s){return str(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function link(u){u=str(u).trim();return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:''}
+function logo(d){d=str(d);return /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(d)?d:''}
+function num(x){var n=parseFloat(str(x).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n}
+function has(x){return x!==''&&x!=null&&!(Array.isArray(x)&&!x.length)}
+CHECKS=arr(CHECKS);RECS=arr(RECS);WF=arr(WF);WFCTA=arr(WFCTA);PLAY=arr(PLAY);
+var DOM=str(BRAND&&BRAND.domain),NAME=str(BRAND&&BRAND.name)||DOM;
+SPEND=SPEND||{};AUDIT=AUDIT||{};WHO=WHO||{};
+
+var PRI={CRITICAL:['crit','CRITICAL'],HIGH:['high','HIGH'],MED:['med','MEDIUM'],MEDIUM:['med','MEDIUM'],LOW:['low','LOW']};
+function tag(p){var k=str(p).toUpperCase(),v=PRI[k]||['low',k];return '<span class="tag '+v[0]+'">'+e(v[1])+'</span>'}
+function stat(s){var k=str(s).toUpperCase(),c={FAIL:'fail',WARN:'warn',PASS:'pass'}[k]||'';return '<span class="st '+c+'">'+e(k)+'</span>'}
+function blk(h,inner){return inner?'<section class="blk"><h4>'+e(h)+'</h4>'+inner+'</section>':''}
+function cblk(h,inner){return inner?'<details class="blk cbk" open><summary>'+e(h)+'</summary>'+inner+'</details>':''}
+function para(t){return has(t)?'<p>'+e(t)+'</p>':''}
+function dl(pairs){var r='';pairs.forEach(function(p){if(has(p[1]))r+='<div class="f"><dt>'+e(p[0])+'</dt><dd>'+e(p[1])+'</dd></div>'});return r?'<dl class="grid">'+r+'</dl>':''}
+function item(p,ttl,st,body,locked,extra){
+  if(locked)return '<li class="item"><div class="lockrow">'+tag(p)+'<span class="ttl">'+e(ttl)+'</span><span class="st">LOCKED</span></div></li>';
+  return '<li class="item"><details><summary>'+tag(p)+'<span class="ttl">'+e(ttl)+'</span>'+(extra||'')+st+'</summary><div class="body">'+body+'</div></details></li>';
+}
+function agent(text){return blk('Hand it to your agent','<p class="muted">Paste this into your AI tool.</p><div class="agent"><pre class="code" data-prompt>'+e(text)+'</pre><button type="button" class="copy" data-copy>Copy</button></div>')}
+function empty(t){return '<p class="muted">'+e(t)+'</p>'}
+var NEXTP={
+  crawl:['Crawl Insights was not run for this report.','Run Crawl Insights for '+DOM+' with MoltMentions, then rebuild my Recommended Actions Report with it.'],
+  page:['No page was audited for this report.','Run a page audit of https://'+DOM+'/ (or tell me another page of '+DOM+') with MoltMentions, then rebuild my Recommended Actions Report with it.'],
+  content:['No content recommendations were generated for this report.','Generate content recommendations for '+DOM+' with MoltMentions: 5 on-site and 5 earned, with an outline for each on-site one, then rebuild my Recommended Actions Report with them.']
+};
+function nextStep(k){var n=NEXTP[k];return '<div class="next"><p class="next-h">Next step &#10140;</p><p>'+e(n[0])+'</p>'+agent(n[1])+'</div>'}
+function who(label,list){list=arr(list);return list.length?'<em class="who2"><b>'+e(label)+'</b>'+list.map(function(x){return '<u class="lbl">'+e(x)+'</u>'}).join('')+'</em>':''}
+function goto(k,text){return '<a href="#'+e(k)+'" data-goto="'+e(k)+'">'+e(text)+'</a>'}
+
+var G={
+  crawl:{n:'Crawl',s:'Crawl Insights',h:'Crawl insights',score:'Crawl readiness',blurb:'Can AI crawlers reach and read '+DOM+'. Ordered by priority.',c:'--s1',ico:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'},
+  entity:{n:'Entity',s:'Entity Signals',h:'Entity signals',score:'Entity signals',blurb:'Schema and entity signals that tell AI engines who '+DOM+' is. Ordered by priority.',c:'--s2',ico:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'},
+  seo:{n:'Content and SEO',s:'Content and SEO',h:'Content and SEO',score:'Content and SEO',blurb:'How the audited pages are structured and written for answer engines. Ordered by priority.',c:'--s3',ico:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'},
+  owned:{n:'Owned',s:'Owned',h:'Owned',c:'--s4',ico:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h4"/>'},
+  earned:{n:'Earned',s:'Earned',h:'Earned',c:'--s5',ico:'<path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>'}
+};
+function checks(g){return CHECKS.filter(function(c){return c&&c.g===g})}
+function recs(k){return RECS.filter(function(r){return r&&r.k===k})}
+function todo(g){return checks(g).filter(function(c){return str(c.s).toUpperCase()!=='PASS'})}
+var TECH=['crawl','entity','seo'];
+var STAGES=TECH.concat(['owned','earned']);
+function count(g){return g==='owned'||g==='earned'?recs(g).length:todo(g).length}
+var TOTAL=STAGES.reduce(function(a,g){return a+count(g)},0);
+
+/* Fix with AI: the prompt starts with the ask, so a chat link that cuts it short loses only the end of the code. */
+function fixPrompt(c,at){
+  var area=c.g==='crawl'?'crawl':c.g==='entity'?'entity':'content and SEO';
+  return 'Fix this '+area+' check from my MoltMentions audit of '+DOM+'. Apply it in my codebase: list the files you would change and show me the diff before you edit anything. Use my real content, not the placeholders.\n\n'+
+    'CHECK: '+str(c.t)+' ('+str(c.p)+' priority, '+str(c.s).toUpperCase()+')\nFIX IT ON: '+at+'\n\n'+
+    (has(c.what)?'WHAT THIS CHECKS: '+c.what+'\n\n':'')+(has(c.why)?'WHY FIX IT: '+c.why+'\n\n':'')+(has(c.where)?'HOW TO FIX IT: '+c.where+'\n\n':'')+
+    (has(c.code)?'SUGGESTED CODE (the tool\'s generic example, adapt it to my real files):\n```\n'+c.code+'\n```':'');
+}
+function fixHref(base,p){
+  var q=p;
+  if(q.length>1500){q=q.slice(0,1500);var i=q.lastIndexOf('\n');if(i>800)q=q.slice(0,i);q+='\n\n(Cut short here. The full prompt is on my clipboard and I will paste it.)'}
+  return base+encodeURIComponent(q);
+}
+function checkItem(c){
+  var us=(Array.isArray(c.pu)?c.pu:[c.pu]).map(link).filter(Boolean);
+  if(!us.length&&/^home/i.test(str(c.pl)))us=['https://'+DOM+'/'];
+  var pgl=str(c.pl||'');
+  var at=us.length?(pgl&&us.length===1?pgl+' ('+us[0]+')':us.join(', ')):(pgl||'the whole site ('+DOM+')');
+  var on=us.length?us.map(function(u,i){return '<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(i===0&&pgl&&us.length===1?pgl+' · '+u:u)+'</a>'}).join(', '):e(pgl||'Whole site · '+DOM);
+  var pr=fixPrompt(c,at);
+  var menu='<div class="fixwrap"><button type="button" class="fixbtn" data-fixtoggle aria-haspopup="menu" aria-expanded="false">Fix with AI <i aria-hidden="true">&#9662;</i></button><div class="fixmenu" role="menu">'+
+    '<a role="menuitem" href="'+e(fixHref('https://claude.ai/new?q=',pr))+'" target="_blank" rel="noopener noreferrer" data-fixprompt="'+e(pr)+'">Fix with Claude</a>'+
+    '<a role="menuitem" href="'+e(fixHref('https://chatgpt.com/?q=',pr))+'" target="_blank" rel="noopener noreferrer" data-fixprompt="'+e(pr)+'">Fix with ChatGPT</a></div></div>';
+  var fix='';
+  if(has(c.where))fix+='<p><strong>Where (suggested):</strong> '+e(c.where)+'</p>';
+  if(link(c.url))fix+='<p><a href="'+e(link(c.url))+'" target="_blank" rel="noopener noreferrer">Open the guide</a></p>';
+  if(has(c.code))fix+='<h4 class="sc">Suggested code</h4><div class="agent codewrap"><pre class="code" data-prompt>'+e(c.code)+'</pre><button type="button" class="copy" data-copy>Copy</button></div>';
+  var body='<div class="tech"><div class="fixrow"><div class="fixon"><h4>Fix on</h4><span>'+on+'</span></div>'+menu+'</div>'+
+    blk('What this checks',para(c.what))+blk('Why fix it',para(c.why))+blk('How to fix',fix)+'</div>';
+  return item(c.p,c.t,stat(c.s),body,c.lock,has(c.own)?'<span class="rolechip">'+e(c.own)+'</span>':'');
+}
+function techPane(g){
+  var m=G[g],all=checks(g),open=todo(g),pass=all.filter(function(c){return str(c.s).toUpperCase()==='PASS'}),
+      warn=all.filter(function(c){return str(c.s).toUpperCase()==='WARN'}).length,fail=all.filter(function(c){return str(c.s).toUpperCase()==='FAIL'}).length,
+      tot=all.length,pct=tot?Math.round(pass.length*100/tot):0,col=pct>=70?'var(--good)':pct>=40?'var(--mid)':'var(--bad)';
+  var head='<div class="pane-head"><div><h2>'+e(m.h)+'</h2><p class="blurb">'+e(m.blurb)+'</p>'+(tot?'<div class="bar-row"><span class="bar"><i class="p" style="width:'+(pass.length*100/tot)+'%"></i><i class="w" style="width:'+(warn*100/tot)+'%"></i><i class="f" style="width:'+(fail*100/tot)+'%"></i></span><span class="ovs">'+pass.length+' pass · '+warn+' warn · '+fail+' fail</span></div>':'')+'</div>'+
+    (tot?'<div class="scorebox"><div class="sv">'+pass.length+'<small>/'+tot+'</small></div><div class="sb"><div class="sl">'+e(m.score)+'</div><div class="sn">Checks passing</div><span class="sbar"><i style="width:'+pct+'%;background:'+col+'"></i></span></div></div>':'')+'</div>';
+  var list=open.length?'<ol class="items">'+open.map(checkItem).join('')+'</ol>':(tot?empty('Every check passes.'):nextStep(g==='crawl'?'crawl':'page'));
+  var ok=pass.length?'<details class="okl"><summary>'+pass.length+(pass.length===1?' check passes':' checks pass')+'</summary><ul>'+pass.map(function(c){return '<li><span class="st pass">PASS</span>'+e(c.t)+'</li>'}).join('')+'</ul></details>':'';
+  return head+list+ok;
+}
+/* content items: logos come from LG (data addresses), cited pages from CITES, other cited sites from TOPSRC */
+function host(u){var m=/^https?:\/\/([^\/?#]+)/i.exec(str(u));return m?m[1].replace(/^www\./i,''):''}
+function cleanUrl(u){return str(u).replace(/#.*$/,'').replace(/([^:])\/{2,}/g,'$1/')}
+function shortUrl(u){return cleanUrl(u).replace(/^https?:\/\/(www\.)?/i,'')}
+function lgo(d){var u=logo(typeof LG==='object'&&LG?LG[d]:'');return u?'<img class="lg" src="'+u+'" alt="" width="16" height="16">':''}
+function pgLabel(c){var t=str(c[0]).trim();return t&&t.charAt(0)!=='<'?t:shortUrl(c[2])}
+function citedPages(r){return arr(typeof CITES==='object'&&CITES?CITES[r.pid]:[])}
+function otherSites(r,k){
+  var skip={},out=[],seen={};skip[DOM]=1;
+  if(k==='earned'&&link(r.su))skip[host(r.su)]=1;
+  var top=arr(typeof TOPSRC!=='undefined'?TOPSRC:[]);
+  if(k==='owned')arr(r.win).forEach(function(w){
+    var n=str(w).toLowerCase(),m=null;
+    top.forEach(function(t){if(!m&&(t[0]===n||t[0].indexOf(n+'.')===0))m=t});
+    var d=m?m[0]:n;if(seen[d])return;seen[d]=1;out.push(m||[d,0,'Competitor']);
+  });
+  top.forEach(function(t){if(out.length>=5||skip[t[0]]||seen[t[0]])return;seen[t[0]]=1;out.push(t)});
+  return out.slice(0,5);
+}
+function evLine(r,k){
+  if(str(r.ev)==='citation_backed'&&has(r.tot))return e(NAME)+' is cited '+e(str(r.our))+' of '+e(str(r.tot))+' times '+(k==='owned'?'for this question.':'on this topic.');
+  return 'No citation evidence yet. Proposed from your category.';
+}
+function evText(r,k){return evLine(r,k).replace(/&amp;/g,'&')}
+function draftMsg(r){
+  var b=NAME,t=str(r.topic)||'[the topic]',h=host(r.su);
+  switch(str(r.stype)){
+    case 'UGC':return 'Disclosure: I work at '+b+'.\n\n[One line on what you do and for whom.]\n\nOn '+t+': [one concrete example or number from a customer].\n\nHappy to answer questions here.';
+    case 'Reference':return 'Hi,\n\nWe\'d like '+b+' listed'+(h?' on '+h:'')+' for '+t+'. You can verify us here: [docs, pricing or case study link].\n\nThanks,\n[Your name]';
+    case 'Institutional':return 'Hello,\n\n'+b+' [what you do, for whom]. We\'d like to be added to your '+t+' resources. [Link to a page that supports it.]\n\nThanks,\n[Your name]';
+    default:return 'Hi [name],\n\nI read your piece'+(h?' on '+h:'')+' about '+t+'. I\'m at '+b+': [what you do, for whom].\n\nIf it helps an update, I can share [a data point or customer story].\n\nThanks,\n[Your name]';
+  }
+}
+function recPrompt(r,k){
+  var sites=otherSites(r,k).map(function(s){return s[0]}).join(', ');
+  var head='TITLE: '+str(r.t)+'\n';
+  if(k==='owned'){
+    var o=r.ol&&typeof r.ol==='object'?r.ol:null,pg=citedPages(r).slice(0,5).map(function(c){return '- '+pgLabel(c)+' ('+cleanUrl(c[2])+')'}).join('\n');
+    return 'Write the content piece below for '+DOM+', from my MoltMentions recommendation. Use my Brand Kit and my real product details, not placeholders. Start with an answer-first outline, then draft it, and show me both before anything is published.\n\n'+head+
+      'FORMAT: '+(str(r.ct)||'Page')+(has(r.ch)?' ('+str(r.ch)+')':'')+'\n'+(has(r.topic)?'TOPIC: '+str(r.topic)+'\n':'')+(has(r.role)?'OWNER: '+str(r.role)+'\n':'')+
+      '\nWHY THIS MATTERS: '+str(r.why)+'\n\nPRIORITY: '+(has(r.pr)?str(r.pr):str(r.p))+'\nEVIDENCE: '+evText(r,k)+'\n'+
+      (arr(r.win).length?'CITED INSTEAD: '+arr(r.win).join(', ')+'\n':'')+(sites?'OTHER SITES AI CITES: '+sites+'\n':'')+
+      (o&&arr(o.struct).length?'\nOUTLINE TO START FROM'+(has(o.tpl)?' ('+o.tpl+')':'')+':\n'+arr(o.struct).map(function(x){return '- '+x}).join('\n')+(has(o.schema)?'\nSCHEMA: '+o.schema:'')+'\n':'')+
+      (pg?'\nPAGES AI CITES TODAY (read these first):\n'+pg:'');
+  }
+  var u=link(r.su);
+  return 'Plan and draft the outreach below for '+DOM+', from my MoltMentions earned-media recommendation. Use my Brand Kit and my real details, not placeholders. Show me the message before anything is sent or posted.\n\n'+head+
+    'WHERE: '+(str(r.ch)||'outside sites')+(u?' ('+cleanUrl(u)+')':'')+'\n'+(has(r.stype)?'SOURCE TYPE: '+str(r.stype)+'\n':'')+(has(r.topic)?'TOPIC: '+str(r.topic)+'\n':'')+(has(r.role)?'OWNER: '+str(r.role)+'\n':'')+
+    '\nWHY THIS MATTERS: '+str(r.why)+'\n\nPRIORITY: '+(has(r.pr)?str(r.pr):str(r.p))+'\nEVIDENCE: '+evText(r,k)+'\n'+(sites?'OTHER SITES AI CITES: '+sites+'\n':'')+
+    '\nDRAFT TO START FROM (fill the brackets):\n'+draftMsg(r);
+}
+var ASK={Editorial:'Pitch the writer or editor a quote, data point or customer story they can add to the piece.',UGC:'Answer the thread as your company, plainly disclosed: what you do, for whom, with one concrete example.',Reference:'Request a listing or edit with a source they accept (docs, pricing page, a public case study).',Institutional:'Contact the organisation to be added to their list, directory or resources page.'};
+function recoBlk(r,k,hasOutline){
+  var ask,steps,w=arr(r.win);
+  if(k==='earned'){
+    ask=ASK[str(r.stype)]||'Decide the ask: a mention, a quote, an inclusion or a collaboration.';
+    steps=[link(r.su)?'Open the page AI cites and find the right thread or piece.':'Find where this topic is discussed.','Fill the [brackets] in the draft below so it fits.','Send or post it. The next run checks it.'];
+  }else{
+    ask='Write and publish the '+(str(r.ct)||'page').toLowerCase()+' on '+DOM+(w.length?', answering more directly than '+w.slice(0,2).join(' and '):'')+'.';
+    steps=[hasOutline?'Fill out the outline below, answer first.':'Write it, answer first.','Publish it on '+DOM+'.','The next run shows whether AI cites the page.'];
+  }
+  return blk('Recommendation','<p>'+e(ask)+'</p><ol class="outl">'+steps.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ol>');
+}
+function aiMenu(label,verb,pr,cls){
+  return '<div class="fixwrap'+(cls?' '+cls:'')+'"><button type="button" class="fixbtn" data-fixtoggle aria-haspopup="menu" aria-expanded="false">'+e(label)+' <i aria-hidden="true">&#9662;</i></button><div class="fixmenu" role="menu">'+
+    '<a role="menuitem" href="'+e(fixHref('https://claude.ai/new?q=',pr))+'" target="_blank" rel="noopener noreferrer" data-fixprompt="'+e(pr)+'">'+e(verb)+' with Claude</a>'+
+    '<a role="menuitem" href="'+e(fixHref('https://chatgpt.com/?q=',pr))+'" target="_blank" rel="noopener noreferrer" data-fixprompt="'+e(pr)+'">'+e(verb)+' with ChatGPT</a></div></div>';
+}
+function winList(r){
+  var w=arr(r.win);if(!w.length)return '';
+  return '<ul class="cl">'+w.slice(0,5).map(function(d){return '<li>'+lgo(d)+'<span>'+e(d)+'</span></li>'}).join('')+'</ul>';
+}
+function topList(r,k){
+  var w={};arr(r.win).forEach(function(d){w[str(d).toLowerCase()]=1});
+  var os=otherSites(r,k).filter(function(s){return !w[s[0]]});
+  return os.length?'<ul class="cl">'+os.map(function(s){return '<li>'+lgo(s[0])+'<span>'+e(s[0])+'</span>'+(s[2]==='Competitor'?'<span class="tg">Competitor</span>':'')+(s[1]?'<span class="n">'+e(String(s[1]))+' citations</span>':'')+'</li>'}).join('')+'</ul>':'';
+}
+function recItem(r,k){
+  var stat='<div class="kv statk"><div><span>Your AI citations</span><b>'+(has(r.tot)?e(str(r.our))+' of '+e(str(r.tot)):'None yet')+'</b></div>'+
+    (arr(r.win).length?'<div><span>Cited instead</span><b>'+arr(r.win).length+' rival'+(arr(r.win).length===1?'':'s')+'</b></div>':'')+'</div>';
+  var why=stat+blk('Why this matters',para(r.why)+(has(r.pr)?'<p class="muted">'+e(r.pr)+'</p>':'')+'<p class="evl">'+evLine(r,k)+'</p>');
+  var cites='',u=link(r.su),pg=citedPages(r);
+  if(k==='earned'&&u){
+    cites='<div class="srcc">'+lgo(host(u))+'<div class="si"><div class="sh">'+e(host(u))+'</div><div class="sp">'+e(shortUrl(u))+'</div></div>'+(has(r.stype)?'<span class="tg">'+e(r.stype)+'</span>':'')+
+      '<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">Open &rsaquo;</a></div>';
+  }else if(k==='owned'&&pg.length){
+    var row=function(c){return '<li><a href="'+e(cleanUrl(c[2]))+'" target="_blank" rel="noopener noreferrer">'+lgo(c[1])+'<span class="pt">'+e(pgLabel(c))+'</span><span class="pd">'+e(c[1])+'</span></a></li>'};
+    cites='<ul class="pg">'+pg.slice(0,5).map(row).join('')+'</ul>';
+  }
+  var pr=recPrompt(r,k);
+  var hand='<section class="blk"><div class="handrow"><h4>Hand it to your agent</h4>'+aiMenu('Create with AI','Create',pr)+'</div><div class="agent codewrap handbox"><pre class="code" data-prompt>'+e(pr)+'</pre><button type="button" class="copy" data-copy>Copy</button></div></section>';
+  var out='';
+  if(k==='owned'){
+    var o=r.ol&&typeof r.ol==='object'?r.ol:null;
+    if(o&&(arr(o.struct).length||has(o.tpl))){
+      out=cblk('Suggested outline',(arr(o.struct).length?'<p><strong>H1 and structure</strong></p><ul class="outl">'+arr(o.struct).map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul>':'')+
+        (has(o.schema)?'<p><strong>Schema</strong> '+e(o.schema)+'</p>':''));
+    }
+  }else out=cblk('Message template','<p class="muted">A fixed template, not written by AI for you. Fill the [brackets] before you send it.</p><div class="agent codewrap"><pre class="code" data-prompt>'+e(draftMsg(r))+'</pre><button type="button" class="copy" data-copy>Copy</button></div>');
+  var det=dl([['Topic',r.topic],['Channel',r.ch],['Content type',r.ct]]);
+  var body='<div class="tech">'+why+blk('Where AI cites today',cites)+blk('Who AI cites instead',winList(r))+blk('Most-cited sites in this run',topList(r,k))+recoBlk(r,k,!!out)+hand+out+(det?'<details class="detc"><summary>Details</summary>'+det+'</details>':'')+'</div>';
+  return item(r.p,r.t,'',body,r.lock,has(r.role)?'<span class="rolechip">'+e(r.role)+'</span>':'');
+}
+function recPane(k){
+  var l=recs(k),m=G[k];
+  var blurb=k==='owned'?'Pages to publish on '+DOM+'. '+l.length+' recommendation'+(l.length===1?'':'s')+(l.length?', each with a prompt to draft it.':'.'):'Placements on other sites the engines cite. '+l.length+' recommendation'+(l.length===1?'':'s')+'.';
+  return '<h2>'+e(m.h)+'</h2><p class="blurb">'+e(blurb)+'</p>'+(l.length?'<ol class="items">'+l.map(function(r){return recItem(r,k)}).join('')+'</ol>':(recs('owned').length||recs('earned').length?empty('No '+k+' recommendations were returned for this report.'):nextStep('content')));
+}
+function overview(){
+  var cover='<section class="cover2"><h2 class="cov-h">Recommended Actions</h2><p class="cov-p">'+e(has(INTRO)?INTRO:'How '+DOM+' reads to AI engines, in the order an engine meets a brand: '+(TECH.indexOf('crawl')>-1?'crawl, ':'')+'entity, page, then what to publish. '+TOTAL+' action'+(TOTAL===1?'':'s')+' in all.')+'</p>';
+  var miss=[];
+  if(!checks('crawl').length)miss.push(goto('crawl','Crawl Insights'));
+  if(!checks('entity').length&&!checks('seo').length)miss.push(goto('entity','a page audit'));
+  if(!recs('owned').length&&!recs('earned').length)miss.push(goto('owned','content recommendations'));
+  if(miss.length)cover+='<p class="cov-p"><strong>Next step &#10140;</strong> Not run yet: '+miss.join(', ')+'. Each tab has the prompt to run it.</p>';
+  var sc=arr(AUDIT.scores);
+  if(sc.length)cover+='<div class="kv">'+sc.map(function(s){return '<div><span>'+e(s[0])+'</span><b>'+e(s[1])+'</b>'+(has(s[2])?'<span>'+e(s[2])+'</span>':'')+'</div>'}).join('')+'</div>';
+  if(WF.length){
+    cover+='<div class="wf" aria-label="Workflow progress"><div class="wf-keys"><div class="wk3"><span class="wk"><i class="wf-i" style="background:var(--good);color:#fff">&#10003;</i>Completed</span></div><div class="wk3"><span class="wk"><i class="wf-i" style="border:1.5px solid var(--muted)"></i>Still to do</span></div></div>'+
+      '<ol class="wfs" style="grid-template-columns:repeat('+WF.length+',minmax(0,1fr))">'+WF.map(function(w){var d=w[1]===true;return '<li class="'+(d?'done':'todo')+'"><i class="wf-i">'+(d?'&#10003;':'')+'</i><span class="wf-t">'+e(w[0])+'</span></li>'}).join('')+'</ol>';
+    var cta=WFCTA.slice(0,2);
+    if(cta.length)cover+='<div class="wf-ctas">'+cta.map(function(c,i){return '<a class="wf-cta'+(i?' wf-cta-b':' wf-cta-a')+'" href="#'+e(c[1])+'" data-goto="'+e(c[1])+'"'+(num(c[2])?' data-step="'+(num(c[2])-1)+'"':'')+'>'+e(c[0])+' &rarr;</a>'}).join('')+'</div>';
+    cover+='</div>';
+  }
+  cover+='</section>';
+  var stepper='<div class="flow-head"><h3>How AI engines reach your brand</h3><span class="muted">Copy-paste ready fixes. Pick a stage to open its list.</span></div><div class="stepper" role="group" aria-label="Stages">'+
+    STAGES.map(function(g,i){return '<button type="button" class="stp" style="--c:var('+G[g].c+')" data-goto="'+g+'"><span class="sn1"><i>'+(i+1)+'</i> '+e(G[g].s)+'</span><span class="sn2">'+count(g)+' action'+(count(g)===1?'':'s')+'</span></button>'}).join('')+'</div>';
+  var t=TECH.length,cols='repeat('+STAGES.length+',minmax(0,1fr))';
+  var cpx='<div class="cpx" style="grid-template-columns:'+cols+'" aria-label="What each stage produced"><div class="cpx-con" style="grid-template-columns:'+cols+'" aria-hidden="true">'+
+    STAGES.map(function(g,i){return '<i style="--c:var('+G[g].c+')'+(i>=t?';height:34px':'')+'"></i>'}).join('')+'<span class="join" style="grid-column:1 / '+(t+1)+'"></span></div>'+
+    '<div class="cpx-g cpx-a" style="grid-column:1 / '+(t+1)+'"><div class="cpx-c" style="--c:var(--s3)"><strong>Audited your site</strong><span>'+(TECH.indexOf('crawl')>-1?'AI crawlability, entity':'Entity')+' signals (schema), snippets and answer-ready content (AEO), and SEO structure.</span>'+who('Who fixes it',WHO.audit)+'</div>'+
+    '<div class="cpx-c cpx-sub" style="--c:var(--s1)"><strong>'+(has(AUDIT.pages)?'Audited '+e(AUDIT.pages):'Audited your site')+'</strong>'+(PLAY.length?'<span>Want more pages covered? '+goto('playground','Audit more pages in the playground')+'.</span>':'')+'</div></div>'+
+    '<div class="cpx-g cpx-b" style="grid-column:'+(t+1)+'"><div class="cpx-c" style="--c:var(--s4)"><strong>'+count('owned')+' owned media piece'+(count('owned')===1?'':'s')+' for your website</strong><span>Pages to publish on your site.</span>'+who('Who fixes it',WHO.owned)+'</div></div>'+
+    '<div class="cpx-g cpx-d" style="grid-column:'+(t+2)+'"><div class="cpx-c" style="--c:var(--s5)"><strong>'+count('earned')+' earned media piece'+(count('earned')===1?'':'s')+'</strong><span>Placements on other sites the engines cite.</span>'+who('Who fixes it',WHO.earned)+'</div></div></div>';
+  return cover+stepper+cpx;
+}
+function spend(){
+  var rows=arr(SPEND.rows),max=rows.reduce(function(a,r){return Math.max(a,num(r[2]))},0);
+  var tb=rows.map(function(r){return '<tr><td>'+(has(r[0])?'<span class="pre">'+e(r[0])+'</span> ':'')+'<span class="rest">'+e(r[1])+'</span></td><td class="r"><div class="cbar"><i style="width:'+(max?Math.round(num(r[2])*100/max):0)+'%"></i></div>'+e(r[2])+'</td></tr>'}).join('');
+  var out='<h2>Spend'+(SPEND.illustrative===true?'<span class="illus">Illustrative</span>':'')+'</h2><p class="blurb">What each paid step cost, then the facts of the runs.</p>';
+  out+=rows.length?'<div class="tw"><table class="cost"><thead><tr><th>Step</th><th class="r">Billed</th></tr></thead><tbody>'+tb+(has(SPEND.total)?'<tr class="total"><td>Total</td><td class="r">'+e(SPEND.total)+'</td></tr>':'')+'</tbody></table></div>':empty('Not measured: no amounts were returned.');
+  if(has(SPEND.note))out+='<p class="muted">'+e(SPEND.note)+'</p>';
+  var f=arr(SPEND.facts).filter(function(x){return has(x[1])});
+  if(AUDIT&&has(AUDIT.status))f.unshift(['Audit status',AUDIT.status]);
+  if(has(AUDIT.finished))f.splice(1,0,['Audit finished',AUDIT.finished]);
+  if(f.length)out+='<section class="card"><h3>The runs</h3><div class="lgrid">'+f.map(function(x){return '<div><span>'+e(x[0])+'</span><b>'+e(x[1])+'</b></div>'}).join('')+'</div></section>';
+  return out;
+}
+function play(){
+  var tabs=PLAY.map(function(p,i){return '<button type="button" class="pg-step" data-pg="'+i+'" aria-pressed="'+(i===0)+'">'+(i+1)+' '+e(p.tab)+'</button>'}).join('');
+  var ln=link(PLAYURL)?'<a class="pg-ln" href="'+e(link(PLAYURL))+'" target="_blank" rel="noopener noreferrer">Run it in the playground &rarr;</a>':'';
+  var panels=PLAY.map(function(p,i){
+    var cards=arr(p.cards).length?'<div class="pg-cards">'+p.cards.map(function(c){return '<div class="pg-card"><span class="kick">'+e(c[0])+'</span><b>'+e(c[1])+'</b><span class="hint">'+e(c[2])+'</span></div>'}).join('')+'</div>':'';
+    return '<div class="pgb" data-i="'+i+'"'+(i?' hidden':'')+'><p class="pg-why"><b>What it does</b> '+e(p.why)+'</p><div class="pg-bubble">'+e(p.ask)+'</div><p class="pg-tool">&#10003; Used MoltMentions</p><p class="pg-ans">'+e(p.ans)+'</p>'+cards+'<div class="pg-act"><button type="button" class="pg-btn pg-btn-sm" data-cp>Copy this prompt</button>'+ln+'</div></div>';
+  }).join('');
+  var cta=link(PLAYURL)?'<section class="pg-cta"><h3>Check the entire Prompt Library</h3><p class="muted">Open the Prompt Library Playground to see the prompts MoltMentions runs and try them on your own brand.</p><a class="pg-btn" href="'+e(link(PLAYURL))+'" target="_blank" rel="noopener noreferrer">Open Prompt Library Playground &rarr;</a></section>':'';
+  return '<div class="pg-unit"><section class="pg-hero dot"><h2 class="cov-h">Connect it to your AI assistant:<br>See it. Fix it. Prove it. Automate it.</h2>'+(tabs?'<div class="pg-steps">'+tabs+'</div>':'')+'</section>'+
+    (panels?'<div class="pg-win"><div class="pg-chrome"><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-dot"></span><span class="pg-url">claude.ai/new</span></div><div class="pg-body">'+panels+'</div></div>':empty('No playground steps in this report.'))+'</div>'+cta;
+}
+function ni(path){return '<span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg></span>'}
+function nb(k,label,ico,n,sub){return '<button type="button" role="tab" id="t-'+k+'" data-tab="'+k+'" title="'+e(label)+'" aria-controls="p-'+k+'" aria-selected="false"'+(sub?' class="sub"':'')+'>'+ni(ico)+'<span class="nl">'+e(label)+'</span>'+(n==null?'':'<b>'+n+'</b>')+'</button>'}
+var lg=logo(LOGO);
+var spent=has(SPEND.total)?SPEND.total:'';
+document.getElementById('top').innerHTML='<h1 class="ttlh"><span>Close citation gaps for</span>'+(lg?'<img class="brandlogo" src="'+lg+'" alt="" width="48" height="48">':'')+'<span>'+e(NAME)+'</span></h1>'+
+  '<div class="hdr-r2"><div class="meta">'+(has(DATE)?'<span>Audited <b>'+e(DATE)+'</b></span>':'')+(spent?'<span>Spent <b>'+e(spent)+'</b></span>':'')+'<button type="button" class="switch" id="theme" aria-label="Switch between light and dark mode"><span>&#9790;</span><span>&#9728;</span></button></div>'+
+  '<div class="built"><span class="kick">Built with</span><span class="wordmark">Molt<b>Mentions</b></span><span class="tagline2">The <span class="best2">best</span> AI search API for Brand Visibility &amp; Attribution</span></div></div>';
+var nav=nb('overview','Overview','<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',null,false)+
+  '<div class="grp" role="presentation">Technical recommendations</div><div class="gb">'+TECH.map(function(g){return nb(g,G[g].n,G[g].ico,count(g),true)}).join('')+'</div>'+
+  '<div class="grp" role="presentation">Content recommendations</div><div class="gb">'+['owned','earned'].map(function(g){return nb(g,G[g].n,G[g].ico,count(g),true)}).join('')+'</div>'+
+  nb('spend','Spend','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',null,false)+nb('playground','Try Playground','<path d="M7 4l13 8-13 8z"/>',null,false);
+document.getElementById('side-nav').innerHTML=nav;
+function pane(k,inner){return '<section class="pane" id="p-'+k+'" role="tabpanel" aria-labelledby="t-'+k+'" hidden>'+inner+'</section>'}
+document.getElementById('main').innerHTML=pane('overview',overview())+TECH.map(function(g){return pane(g,techPane(g))}).join('')+pane('owned',recPane('owned'))+pane('earned',recPane('earned'))+pane('spend',spend())+pane('playground',play())+
+  '<footer>Generated by MoltMentions from ThriveStack'+(has(DATE)?' · '+e(DATE):'')+'</footer>';
+
+var tabs=[].slice.call(document.querySelectorAll('[data-tab]')),panes=[].slice.call(document.querySelectorAll('.pane'));
+function show(k,push){
+  if(!document.getElementById('p-'+k))k='overview';
+  tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===k?'true':'false')});
+  panes.forEach(function(p){p.hidden=p.id!=='p-'+k});
+  if(push&&location.hash!=='#'+k){try{history.replaceState(null,'','#'+k)}catch(x){location.hash=k}}
+}
+function flash(b,ok,label){b.textContent=ok?'Copied':'Press Ctrl or Cmd+C';setTimeout(function(){b.textContent=label},1800)}
+function copy(text,b,label){
+  function fb(){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);flash(b,ok,label)}catch(x){flash(b,false,label)}}
+  try{navigator.clipboard.writeText(text).then(function(){flash(b,true,label)},fb)}catch(x){fb()}
+}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-tab],[data-goto]');
+  if(t){show(t.dataset.tab||t.dataset.goto,true);window.scrollTo(0,0);if(t.dataset.step!=null){var sb=document.querySelector('.pg-step[data-pg="'+t.dataset.step+'"]');if(sb)sb.click()}ev.preventDefault();return}
+  var pg=ev.target.closest('[data-pg]');
+  if(pg){document.querySelectorAll('[data-pg]').forEach(function(x){x.setAttribute('aria-pressed',x===pg?'true':'false')});document.querySelectorAll('.pgb').forEach(function(x){x.hidden=x.dataset.i!==pg.dataset.pg});return}
+  var nt=ev.target.closest('#navtog');
+  if(nt){var sh=document.querySelector('.shell'),c=sh.dataset.collapsed!=='true';sh.dataset.collapsed=c;nt.setAttribute('aria-expanded',!c);nt.setAttribute('aria-label',c?'Expand menu':'Collapse menu');return}
+  var cb=ev.target.closest('[data-copy]');
+  if(cb){copy(cb.parentNode.querySelector('[data-prompt]').textContent,cb,'Copy');return}
+  var cp=ev.target.closest('[data-cp]');
+  if(cp){copy(cp.closest('.pgb').querySelector('.pg-bubble').textContent,cp,'Copy this prompt')}
+});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1),false)});
+show(location.hash.slice(1)||'overview',false);
+var btn=document.getElementById('theme'),root=document.documentElement;
+function dark(){var a=root.getAttribute('data-theme');return a?a==='dark':!matchMedia('(prefers-color-scheme: light)').matches}
+function label(){var d=dark();btn.children[0].className=d?'on':'';btn.children[1].className=d?'':'on'}
+var mq=matchMedia('(prefers-color-scheme: dark)'),sv=null;
+try{sv=localStorage.getItem('mm-theme')}catch(x){}
+root.setAttribute('data-theme',sv==='light'||sv==='dark'?sv:(mq.matches?'dark':'light'));
+function follow(){var s=null;try{s=localStorage.getItem('mm-theme')}catch(x){}if(!s){root.setAttribute('data-theme',mq.matches?'dark':'light');label()}}
+if(mq.addEventListener)mq.addEventListener('change',follow);else if(mq.addListener)mq.addListener(follow);
+btn.addEventListener('click',function(){var n=dark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('mm-theme',n)}catch(x){}label()});
+label();
+var PR={CRITICAL:0,HIGH:1,MEDIUM:2,MED:2,LOW:3},ST={FAIL:0,WARN:1,PASS:2};
+function key(el,k){var t=el.querySelector('.tag'),s=el.querySelector('.st'),n=el.querySelector('.ttl');
+  if(k==='priority')return t?(PR[t.textContent.trim().toUpperCase()]||0):9;
+  if(k==='status')return s?(ST[s.textContent.trim().toUpperCase()]):9;
+  return n?n.textContent.trim().toLowerCase():''}
+[].forEach.call(document.querySelectorAll('ol.items'),function(list){
+  var items=[].slice.call(list.children);items.forEach(function(x,i){x.dataset.o=i});
+  var bar=document.createElement('div');bar.className='sortbar';
+  bar.innerHTML='Sort by <button type="button" data-k="priority">Priority</button><button type="button" data-k="status">Status</button><button type="button" data-k="name">Name</button><button type="button" data-k="order" aria-pressed="true">Default</button>';
+  if(!list.querySelector('.st.fail,.st.warn,.st.pass')){var s2=bar.querySelector('[data-k="status"]');if(s2)s2.remove()}
+  list.parentNode.insertBefore(bar,list);var cur='order',dir=1;
+  bar.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var k=b.dataset.k;
+    if(k===cur&&k!=='order')dir=-dir;else{cur=k;dir=1}
+    [].forEach.call(bar.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');x.textContent=x.textContent.replace(/ [↑↓]$/,'')});
+    if(k!=='order')b.textContent+=dir===1?' ↑':' ↓';
+    var rows=[].slice.call(list.children);
+    rows.sort(function(a,c){if(k==='order')return a.dataset.o-c.dataset.o;var x=key(a,k),y=key(c,k);return x<y?-dir:x>y?dir:(a.dataset.o-c.dataset.o)});
+    rows.forEach(function(r){list.appendChild(r)});
+  });
+});
+[].forEach.call(document.querySelectorAll('table'),function(t){
+  var ths=t.querySelectorAll('thead th'),tb=t.tBodies[0];if(!tb)return;
+  [].forEach.call(ths,function(th,ci){th.classList.add('sortable');th.tabIndex=0;
+    function go(){var d=th.dataset.dir==='1'?-1:1;[].forEach.call(ths,function(x){x.removeAttribute('data-dir')});th.dataset.dir=d;
+      var rows=[].slice.call(tb.rows),fixed=rows.filter(function(r){return r.classList.contains('total')}),body=rows.filter(function(r){return fixed.indexOf(r)<0});
+      function v(r){var tx=r.cells[ci].textContent.trim(),n=parseFloat(tx.replace(/[^0-9.\-]/g,''));return isNaN(n)||!/\d/.test(tx)?tx.toLowerCase():n}
+      body.sort(function(a,b){var x=v(a),y=v(b);return (x<y?-1:x>y?1:0)*d});
+      body.concat(fixed).forEach(function(r){tb.appendChild(r)});}
+    th.addEventListener('click',go);th.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}});
+  });
+});
+/* Fix with AI menu: the link opens a new tab with the prompt, and the full prompt is copied at the same click. */
+var fixT;
+function fixToast(m){var t=document.getElementById('fixtoast');if(!t){t=document.createElement('div');t.id='fixtoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.className='fixtoast on';clearTimeout(fixT);fixT=setTimeout(function(){t.className='fixtoast'},2600)}
+function closeFix(){[].forEach.call(document.querySelectorAll('.fixwrap.on'),function(w){w.classList.remove('on');var b=w.querySelector('.fixbtn');if(b)b.setAttribute('aria-expanded','false')})}
+document.addEventListener('click',function(ev){
+  var tg=ev.target.closest('[data-fixtoggle]');
+  if(tg){var w=tg.parentNode,on=!w.classList.contains('on');closeFix();if(on){w.classList.add('on');tg.setAttribute('aria-expanded','true')}return}
+  var a=ev.target.closest('a[data-fixprompt]');
+  if(a){var t=a.getAttribute('data-fixprompt');try{navigator.clipboard.writeText(t).then(function(){fixToast('Prompt copied. Paste it if the chat opens without it.')},function(){fixToast('Could not copy the prompt.')})}catch(x){fixToast('Could not copy the prompt.')}closeFix();return}
+  if(!ev.target.closest('.fixwrap'))closeFix();
+});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeFix()});
+})();
+</script>
+</body>
+</html>
